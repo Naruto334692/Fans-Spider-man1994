@@ -1,21 +1,23 @@
 # CHANGELOG
 
-## 0.4
-- Добавлен нативный экранный HUD: здоровье, текущая цель, Spider-Sense и подсказки управления.
-- Добавлена пауза/продолжение по Escape с курсором мыши.
-- GameMode подключает класс HUD.
-- Исправлена синтаксическая ошибка скрипта структурной проверки.
-- Проверены JSON проекта, структура C++, порядок generated includes и связи HUD/паузы.
+## 0.5 — local save/load
+- Versioned save model stores map, hero transform, controller rotation, health and mission progress.
+- F5 quick-save and F9 quick-load use Unreal SaveGameToSlot/LoadGameFromSlot.
+- Load validates save version, map identity, transform and health.
+- Restoring progress normalizes objective state and rejects invalid objective indexes.
+- Added automation tests for save object defaults and mission progress round-trip.
+- Updated HUD hints, README and manual test plan.
+- Static structural validator passes; Unreal build/runtime tests remain unverified.
 
-## 0.3
-- Добавлен импульс Spider-Sense и индикатор перезарядки.
+## 0.4 — native HUD and pause
+- Added mission title, current objective, health bar and Spider-Sense cooldown HUD.
+- Added Escape pause/resume.
 
-## 0.2
-- Добавлены здоровье, получение урона, возрождение, враг с преследованием и атакой.
-- Цель спасения требует трёх отдельных гражданских.
-- Добавлен тест последовательности миссии.
+## 0.3 — Spider-Sense threat scan
+- Added Q-key threat scan and temporary enemy highlight.
 
-## 0.1
-- Начальный C++ каркас UE 5.3, персонаж, прототип паутины, цели миссии и блокинг города.
+## 0.2 — combat and rescue loop
+- Added player health, enemy pursuit/attack, civilian rescue and mission progression tests.
 
-> Статические проверки не подтверждают компиляцию или запуск в Unreal Engine. UE 5.3 build/runtime тесты пока не выполнялись.
+## 0.1 — initial UE 5.3 C++ scaffold
+- Added third-person hero, prototype web swing, mission objectives and city blockout.
