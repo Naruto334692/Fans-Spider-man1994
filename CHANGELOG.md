@@ -1,24 +1,24 @@
 # CHANGELOG
 
+## 0.7 — boss and combat update
+- Added original Armored Enforcer boss with 600 HP and three health-driven phases.
+- Boss phases increase chase speed and attack damage and reduce attack cooldown.
+- Added three-hit player combo with 1.0x / 1.25x / 1.70x damage scaling and 1.05-second chain window.
+- Added R-key web snare for regular enemies and a shorter resistance window for the boss.
+- Boss health/phase HUD and Spider-Sense boss highlighting.
+- Added Unreal Automation Test sources for boss phase resolution and combo scaling.
+- Updated input config, validator, README and manual test plan.
+- Cumulative TAR.XZ: 31,108 bytes; SHA-256 1d9dd8b732d94b0d292c7ce20c434b5aba90dba66fbd0bac99ab72d01843b145; 4 archive chunks.
+
 ## 0.6 — traversal update
 - Refined pendulum swing using bounded substeps and tangential acceleration.
-- Rope tension removes outward radial velocity without cancelling tangential momentum.
-- Added custom Wall Run movement mode and Wall Jump.
-- E enters/holds wall run near a valid vertical wall; releasing E exits.
-- Space during wall run launches away from the contact surface.
-- Added movement tuning parameters and traversal automation tests.
-- Updated HUD, README and manual test plan.
-- Full source archive stored in 21 binary parts; reconstruction verifies 30,532 bytes and SHA-256 before writing the TAR.XZ file.
-- Local archive SHA-256: 6177341ba560ddff8ceb825217f3c2f8334734074868ed5a67b19ede0bf26b88.
+- Added Wall Run and Wall Jump with traversal tests.
 
 ## 0.5 — local save/load
 - Versioned SaveGame stores map, hero transform, controller rotation, health and mission progress.
-- F5 quick-save / F9 quick-load; validates save version, map, transform and health.
-- Added automation test sources for save defaults and mission progress round-trip.
 
 ## 0.4 — native HUD and pause
-- Added mission title, current objective, health bar and Spider-Sense HUD.
-- Added Escape pause/resume.
+- Added mission/health HUD and Escape pause.
 
 ## 0.3 — Spider-Sense threat scan
 - Added Q-key threat scan and temporary enemy highlight.
@@ -27,6 +27,6 @@
 - Added player health, enemy pursuit/attack, civilian rescue and mission progression tests.
 
 ## 0.1 — initial UE 5.3 C++ scaffold
-- Added third-person hero, prototype web swing, mission objectives and city blockout.
+- Added third-person hero, prototype web swing, objectives and city blockout.
 
 > Static validation does not confirm an Unreal Engine build or runtime. UE 5.3 compilation and in-editor testing remain unverified.
