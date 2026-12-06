@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "units": {
+    "health": "HP",
+    "distance": "Unreal centimeters",
+    "speed": "centimeters per second",
+    "time": "seconds"
+  },
+  "archetypes": [
+    {
+      "id": "StreetRunner",
+      "role": "melee_pressure",
+      "maxHealth": 90,
+      "damage": 8,
+      "moveSpeed": 480,
+      "attackRange": 175,
+      "attackCooldown": 1.25,
+      "webSnareResistance": 0.0,
+      "spawnCost": 1
+    },
+    {
+      "id": "TechShooter",
+      "role": "ranged_support",
+      "maxHealth": 80,
+      "damage": 12,
+      "moveSpeed": 300,
+      "attackRange": 850,
+      "attackCooldown": 2.1,
+      "webSnareResistance": 0.25,
+      "spawnCost": 2
+    },
+    {
+      "id": "ArmoredBruiser",
+      "role": "heavy_melee",
+      "maxHealth": 250,
+      "damage": 22,
+      "moveSpeed": 210,
+      "attackRange": 210,
+      "attackCooldown": 2.6,
+      "webSnareResistance": 1.0,
+      "spawnCost": 3
+    },
+    {
+      "id": "WebDisruptor",
+      "role": "anti_web_support",
+      "maxHealth": 130,
+      "damage": 15,
+      "moveSpeed": 340,
+      "attackRange": 600,
+      "attackCooldown": 1.8,
+      "webSnareResistance": 1.65,
+      "spawnCost": 3
+    }
+  ]
+}

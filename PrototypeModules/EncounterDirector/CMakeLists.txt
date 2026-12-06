@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.16)
+project(WebCityEncounterDirector LANGUAGES CXX)
+
+add_library(EncounterDirector src/EncounterDirector.cpp)
+target_include_directories(EncounterDirector PUBLIC include)
+target_compile_features(EncounterDirector PUBLIC cxx_std_17)
+
+add_executable(EncounterDirectorTests tests/EncounterDirectorTests.cpp)
+target_link_libraries(EncounterDirectorTests PRIVATE EncounterDirector)
+
+enable_testing()
+add_test(NAME EncounterDirectorTests COMMAND EncounterDirectorTests)

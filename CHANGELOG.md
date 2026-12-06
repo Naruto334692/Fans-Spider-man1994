@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 0.8 — standalone encounter director core
+- Added a portable C++17 Encounter Director for deterministic enemy-wave scheduling.
+- Added active-enemy caps and paused spawn timers at the cap.
+- Added retry handling for failed spawn callbacks without dropping pending enemies.
+- Added wave-clear checks, intermissions, and a final Complete state.
+- Added four configurable enemy archetypes in JSON.
+- Added CMake test target and five automated test groups.
+- Verified with CMake/CTest, strict compiler warnings, AddressSanitizer, UndefinedBehaviorSanitizer, and JSON parsing.
+- Not yet integrated into the Unreal Engine 5.3 project. The full UE project snapshot remains v0.7.
+- Published as an incremental module update, not as a replacement cumulative Unreal project archive.
+
 ## 0.7 — boss and combat update
 - Added original Armored Enforcer boss with 600 HP and three health-driven phases.
 - Boss phases increase chase speed and attack damage and reduce attack cooldown.
