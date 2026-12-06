@@ -1,13 +1,20 @@
 # CHANGELOG
 
+## 0.6 — traversal update
+- Refined pendulum swing using bounded substeps and tangential acceleration.
+- Rope tension removes outward radial velocity without cancelling tangential momentum.
+- Added custom Wall Run movement mode and Wall Jump.
+- E enters/holds wall run near a valid vertical wall; releasing E exits.
+- Space during wall run launches away from the contact surface.
+- Added movement tuning parameters and traversal automation tests.
+- Updated HUD, README and manual test plan.
+- Full source archive stored in 21 binary parts; reconstruction verifies 30,532 bytes and SHA-256 before writing the TAR.XZ file.
+- Local archive SHA-256: 6177341ba560ddff8ceb825217f3c2f8334734074868ed5a67b19ede0bf26b88.
+
 ## 0.5 — local save/load
 - Versioned SaveGame stores map, hero transform, controller rotation, health and mission progress.
 - F5 quick-save / F9 quick-load; validates save version, map, transform and health.
-- Restores partial mission progress and broadcasts updated objective state.
 - Added automation test sources for save defaults and mission progress round-trip.
-- Updated HUD hints, README and manual test plan.
-- Archive is stored as four binary Git blobs and reconstructed with Scripts/reassemble_archive.py.
-- Local archive SHA-256: b84f4e58350a224e4a87cc95f81efdf2888b238029fcfe5354e6ab1e67daf5f6.
 
 ## 0.4 — native HUD and pause
 - Added mission title, current objective, health bar and Spider-Sense HUD.
