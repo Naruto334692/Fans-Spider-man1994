@@ -1,25 +1,28 @@
 # CHANGELOG
 
-## 0.8 — standalone encounter director core
-- Added a portable C++17 Encounter Director for deterministic enemy-wave scheduling.
-- Added active-enemy caps and paused spawn timers at the cap.
-- Added retry handling for failed spawn callbacks without dropping pending enemies.
-- Added wave-clear checks, intermissions, and a final Complete state.
-- Added four configurable enemy archetypes in JSON.
-- Added CMake test target and five automated test groups.
-- Verified with CMake/CTest, strict compiler warnings, AddressSanitizer, UndefinedBehaviorSanitizer, and JSON parsing.
-- Not yet integrated into the Unreal Engine 5.3 project. The full UE project snapshot remains v0.7.
-- Published as an incremental module update, not as a replacement cumulative Unreal project archive.
+## 0.9 — city incidents and campaign progression
+- Added Unreal-specific CityIncidentDirector, auto-created by the game mode when absent from the level.
+- Director waits for Chapter 1 completion, then starts the Chapter 2 incident objective.
+- Added three randomized incident compositions: street robbery, armored patrol, and ambush.
+- Added Scout, Bruiser, and Ranged enemy archetypes with distinct combat stats.
+- Added a physical projectile actor for ranged enemy attacks with pawn damage and world blocking.
+- Starts the Armored Enforcer boss encounter after two incidents are completed.
+- Restores completed-incident count from saved mission objective progress.
+- Added incident and campaign progression automation test sources, static validator checks, documentation and cumulative archive.
+- Bundles portable C++17 Encounter Director module from v0.8; it remains a separate core and is not directly wired to the Unreal-specific incident director.
+- Full cumulative TAR.XZ: 43,764 bytes; SHA-256 06d798f00e0a30739e29354e7196c5cf1526153419eff7f2606d3da682065707; 15 binary parts.
+
+## 0.8 — standalone Encounter Director core
+- Added portable C++17 core for deterministic enemy-wave scheduling.
+- Added active-enemy caps, retry handling, intermissions and final completion state.
+- Added four configurable enemy archetypes and CMake/CTest tests.
+- This module is independent and is not yet a compiled Unreal plugin.
 
 ## 0.7 — boss and combat update
 - Added original Armored Enforcer boss with 600 HP and three health-driven phases.
-- Boss phases increase chase speed and attack damage and reduce attack cooldown.
-- Added three-hit player combo with 1.0x / 1.25x / 1.70x damage scaling and 1.05-second chain window.
-- Added R-key web snare for regular enemies and a shorter resistance window for the boss.
-- Boss health/phase HUD and Spider-Sense boss highlighting.
-- Added Unreal Automation Test sources for boss phase resolution and combo scaling.
-- Updated input config, validator, README and manual test plan.
-- Cumulative TAR.XZ: 31,108 bytes; SHA-256 1d9dd8b732d94b0d292c7ce20c434b5aba90dba66fbd0bac99ab72d01843b145; 4 archive chunks.
+- Added three-hit player combo with 1.0x / 1.25x / 1.70x damage scaling.
+- Added R-key web snare for enemies and boss, plus boss health/phase HUD.
+- Added automation test sources for boss phase resolution and combo scaling.
 
 ## 0.6 — traversal update
 - Refined pendulum swing using bounded substeps and tangential acceleration.
