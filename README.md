@@ -1,50 +1,38 @@
-# WEB CITY CHRONICLES — Unreal Engine 5.3
+# Fans-Spider-man1994 — Web City Chronicles
 
-Неофициальный фанатский прототип приключенческого экшена от третьего лица для ПК. Это не официальный продукт Marvel; защищённые модели, музыка и голоса не включены.
+Unofficial fan-made Unreal Engine 5.3 source prototype for PC. This is not an official Marvel product and does not include protected character models, voices or music.
 
-## Последняя полная версия: Prototype 1.0
+## Latest cumulative source snapshot: v1.3
 
-Полный накопительный TAR.XZ: **49 912 байт**; SHA-256:
+The complete cumulative UE source project is stored under `release/v1.3/` in ten binary chunks (`archive.part01.bin` … `archive.part10.bin`). The repository root's historical source files remain the v1.0 baseline; the v1.3 archive is the authoritative full project snapshot and includes the intervening v1.1 and v1.2 work.
 
-`553b0d947748e3c6ad66ac75fb1fef7821889e66e147483443e41d7271513d0a`
-
-Архив содержит Unreal Engine проект и portable Encounter Director C++17 core. Он разбит на 13 бинарных частей в `release/v1.0/`. После клонирования репозитория выполните из корня:
+Download all ten parts into `release/v1.3/`, then run from the repository root:
 
 ```bash
-python Scripts/reassemble_v10_archive.py
+python Scripts/reassemble_v13_archive.py --parts release/v1.3 --output WebCityChronicles_UE5_3_Prototype_v1.3.tar.xz
 ```
 
-Скрипт проверяет размер, SHA-256, .uproject и ключевые файлы интеграции перед созданием архива.
+The script verifies the archive SHA-256, XZ/TAR integrity and required project files. Expected SHA-256:
 
-## Что нового в v1.0
+`6ac17905494a2cf57d7e9391fc3d8413a00779a5169059b6c40eea573da7dbc0`
 
-- Переносимый C++17 Encounter Director интегрирован в UE runtime через `UEncounterWorldSubsystem : UTickableWorldSubsystem`.
-- Subsystem управляет очередями волн, таймерами спавна, лимитом активных врагов, повтором неудачного создания и межволновой паузой.
-- Городские происшествия теперь передают двухволновые сценарии в subsystem; директор обновляет HUD и продвигает цель только после завершения финальной волны.
-- Добавлена очистка делегатов и врагов при отмене встречи и выгрузке директора.
-- Сохранены три вида происшествий, типы врагов, физические снаряды, сюжетный босс, комбо, захват паутиной, перемещение и локальные сохранения.
+See [v1.3 release notes](release/v1.3/RELEASE_NOTES_v1.3_RU.md), [test results](release/v1.3/TEST_RESULTS_v1.3.md) and [checksum](release/v1.3/SHA256SUMS).
 
-## Архитектура
+## v1.3 gameplay update
 
-- `UEncounterWorldSubsystem` владеет C++17 ядром через Pimpl, не раскрывая немаркированный C++ тип UnrealHeaderTool.
-- `ACityIncidentDirector` строит волны из состава происшествия и подписывается на события прогресса/завершения.
-- Portable core сохранён в `PrototypeModules/EncounterDirector/`; его исходники синхронизированы с UE runtime-копией в `Source/WebCityChronicles/Private/EncounterRuntime/`.
-- Компиляция проекта переключена на C++17 в Build.cs.
+- Phase-specific boss attacks with visible telegraph and dodge window.
+- Phase 1 heavy strike; phase 2 alternating sweep/heavy strike; phase 3 ground slam/sweep/heavy strike sequence.
+- Impact checks range and line of sight again; jumping avoids the ground slam.
+- Web snare cancels a pending boss attack.
+- HUD displays the prepared attack and countdown.
+- Portable C++17 boss-combat policy shared with Unreal runtime, with CTest and Unreal Automation test source.
 
-## Проверки
+The cumulative source keeps traversal, web swing, wall run/jump, save/load, missions, city incidents, civilians, enemy archetypes, patrol/search/flanking, cover behavior, group attack slots, Spider-Sense, combo and the three-phase boss.
 
-- Статический валидатор проекта: PASSED.
-- CMake Release build portable core: PASSED.
-- CTest: 1/1 test target passed.
-- Strict C++ warnings (-Wall -Wextra -Wpedantic -Werror): passed.
-- AddressSanitizer / UndefinedBehaviorSanitizer: passed.
-- ZIP/TAR.XZ integrity, .uproject and core presence: passed.
-- JSON archetype parsing: passed.
+## Validation scope
 
-**Важно:** Unreal Engine 5.3 не установлен в среде подготовки. UnrealBuildTool, UnrealHeaderTool, запуск Editor/PIE и Unreal Automation Tests не были выполнены. Исполняемый .exe не собран. UE integration is statically checked, not compiled or runtime-tested.
+Portable CMake/CTest, strict compiler warnings, AddressSanitizer/UndefinedBehaviorSanitizer, static project validation, source parity and archive integrity passed.
 
-## История версий
+**UnrealBuildTool/UnrealHeaderTool compilation, Unreal Editor/PIE playtesting and Unreal Automation Test execution have not been performed** because Unreal Engine 5.3 is not installed in the preparation environment. This repository release is source code, not a packaged Windows executable.
 
-0.1 — каркас героя и города; 0.2 — бой и спасение; 0.3 — Spider-Sense; 0.4 — HUD/пауза; 0.5 — сохранения; 0.6 — улучшенное раскачивание и Wall Run; 0.7 — босс/комбо/паутинный захват; 0.8 — portable wave core; 0.9 — городские происшествия; 1.0 — UTickableWorldSubsystem integration.
-
-Для публичного или коммерческого релиза с защищёнными персонажами и брендингом Marvel нужна лицензия либо замена на оригинальные элементы.
+For a public or commercial release using protected Marvel characters/branding, obtain the appropriate licence or replace those elements with original IP.

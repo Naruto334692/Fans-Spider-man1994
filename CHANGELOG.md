@@ -1,32 +1,43 @@
-# CHANGELOG
+# CHANGELOG — Web City Chronicles
 
-## 1.0 — Unreal Encounter Director integration
+## v1.3 — boss telegraph and phase-specific attacks
+- Added visible warning windows and recovery windows before boss attacks.
+- Added phase-specific heavy strike, sweep and ground-slam patterns.
+- Recheck distance and line of sight at impact; jumping avoids ground slam.
+- Web snare cancels an attack in preparation; HUD shows attack cue/countdown.
+- Added portable C++17 BossCombatPolicy, CTest and Unreal Automation test source.
+- Published a cumulative source snapshot under `release/v1.3/` (10 binary parts); SHA-256: 6ac17905494a2cf57d7e9391fc3d8413a00779a5169059b6c40eea573da7dbc0.
+- Portable tests and static validation passed; full UE build/PIE/Automation tests remain unrun.
+
+## v1.2 — tactical enemy behaviors
+- Added flanking decisions, telegraphed enemy attacks and recovery behavior.
+- Added cover-seeking for ranged enemies and richer civilian reactions.
+
+## v1.1 — patrol, search and civilian reactions
+- Added enemy patrol/search behaviors, NavMesh-based pursuit and group attack coordination.
+- Added civilian flee/reaction behaviors.
+
+## v1.0 — Unreal Encounter Director integration
 - Integrated portable C++17 Encounter Director into UE runtime through UTickableWorldSubsystem.
-- Added a Pimpl wrapper to keep the portable core out of reflected UCLASS headers.
-- City incident director now dispatches multi-wave encounters through the subsystem.
 - Added wave progress, live enemy tracking, retry, active caps, intermission and one-shot completion.
-- Added encounter cancellation / deinitialization cleanup and delegate unbinding.
-- Added incident-to-wave adapter automation test source and lifecycle scenarios in manual test plan.
-- Set Unreal module to C++17 and validate runtime/core source synchronization.
-- Full cumulative TAR.XZ: 49,912 bytes; SHA-256 553b0d947748e3c6ad66ac75fb1fef7821889e66e147483443e41d7271513d0a; 13 archive chunks.
-- Static validator, portable CMake/CTest, strict warnings, ASan/UBSan, JSON and archive integrity checks pass.
-- UE 5.3 build/editor/PIE/Automation tests are not performed; environment lacks Unreal Engine.
+- City incident director now dispatches multi-wave encounters through the subsystem.
+- Added encounter cancellation/deinitialization cleanup and delegate unbinding.
 
-## 0.9 — city incidents and campaign progression
+## v0.9 — city incidents and campaign progression
 - Added automatic city incidents, enemy archetypes, projectile attacks and boss progression.
 
-## 0.8 — standalone Encounter Director core
+## v0.8 — standalone Encounter Director core
 - Added portable C++17 core for deterministic enemy-wave scheduling and tests.
 
-## 0.7 — boss and combat update
+## v0.7 — boss and combat update
 - Added Armored Enforcer boss, three-hit combo and web snare.
 
-## 0.6 — traversal update
+## v0.6 — traversal update
 - Refined web swing; added Wall Run and Wall Jump.
 
-## 0.5 — local save/load
+## v0.5 — local save/load
 - Versioned save for hero transform, health and mission progress.
 
-## 0.4 — HUD and pause; 0.3 — Spider-Sense; 0.2 — combat and rescue; 0.1 — initial UE 5.3 scaffold.
+## v0.4 — HUD and pause; v0.3 — Spider-Sense; v0.2 — combat and rescue; v0.1 — initial UE 5.3 scaffold.
 
-> Static validation does not establish a successful UE build or runtime.
+> Static validation and portable tests do not establish a successful UE build or runtime.
