@@ -1,5 +1,9 @@
 # CHANGELOG — Web City Chronicles
 
+## v1.4 — combo, counter and web takedown policy
+- Added portable C++17 HeroCombatPolicy for combo chains, dodge counter windows, web snare, stun and takedown eligibility.
+- Added CMake/CTest and sanitizer coverage; this is a standalone module, not yet wired into Unreal runtime.
+
 ## v1.3 — boss telegraph and phase-specific attacks
 - Added visible warning windows and recovery windows before boss attacks.
 - Added phase-specific heavy strike, sweep and ground-slam patterns.
