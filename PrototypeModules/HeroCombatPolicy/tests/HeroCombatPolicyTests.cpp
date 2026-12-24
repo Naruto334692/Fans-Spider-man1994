@@ -10,6 +10,7 @@ int main() {
   check(p.register_hit(s, 100) == HitResult::Started, "first hit starts combo");
   check(p.register_hit(s, 500) == HitResult::Continued, "combo chains in window");
   check(p.register_hit(s, 800) == HitResult::Finisher, "third hit is finisher");
+  check(p.register_hit(s, 850) == HitResult::Started, "hit after finisher starts a fresh chain");
   check(p.register_hit(s, 1801) == HitResult::Started, "expired combo resets");
   p.register_dodge(s, 2000); check(p.can_counter(s, 2650), "counter window inclusive");
   check(!p.can_counter(s, 2651), "counter window expires");

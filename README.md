@@ -1,20 +1,21 @@
 # Fans-Spider-man1994 — Web City Chronicles
 
-Unofficial fan-made Unreal Engine 5.3 source prototype for PC. This is not an official Marvel product and does not include protected character models, voices or music.
+Unofficial fan-made Unreal Engine 5.3 source prototype for PC. Not an official Marvel product; protected character models, voices and music are not included.
 
-## Latest cumulative Unreal source snapshot: v1.3
-The complete cumulative UE source project through v1.3 is stored under `release/v1.3/` in ten binary chunks. Reassemble it with:
+## Source snapshots and updates
 
-```bash
-python Scripts/reassemble_v13_archive.py --parts release/v1.3 --output WebCityChronicles_UE5_3_Prototype_v1.3.tar.xz
-```
+- Full cumulative Unreal source snapshot through **v1.3**: ten chunks under `release/v1.3/`, reassembled by `Scripts/reassemble_v13_archive.py`.
+- **v1.4/v1.5**: additive updates on top of that snapshot. v1.5 includes the latest `HeroCombatPolicy` core and Blueprint-facing `UHeroCombatComponent`; see `Design/CombatIntegration_v1.5_RU.md` and `release/v1.5/`.
+- Download the v1.5 incremental patch bundle from the development report and extract it over a restored v1.3 source snapshot. It is not a standalone complete project archive.
 
-Expected SHA-256: `6ac17905494a2cf57d7e9391fc3d8413a00779a5169059b6c40eea573da7dbc0`.
+## v1.5 combat integration
 
-## Incremental v1.4 module
-The new standalone `PrototypeModules/HeroCombatPolicy/` adds portable C++17 rules for combo progression, dodge-counter windows, web snare, stun and web takedown eligibility. Build/test instructions are in that module's README. The v1.4 policy is not yet integrated into the Unreal runtime; the v1.3 archive remains the latest cumulative full-project snapshot.
+`UHeroCombatComponent` exposes Blueprint-callable APIs for confirmed combo hits, successful dodges, a consumable counter window, per-target web snare/stun and takedown eligibility. Blueprint events expose combo and control-state changes. The portable C++17 policy is mirrored in Unreal Private source and checked for byte-for-byte parity.
 
-## Validation limits
-Portable CMake/CTest and sanitizer tests are not a substitute for UnrealBuildTool/UnrealHeaderTool compilation, Unreal Editor/PIE playtesting or Unreal Automation Tests. No packaged Windows executable is included.
+Animation montages, actual damage, Enhanced Input mapping and Enemy AI responses still require Blueprint wiring. The component is not automatically attached to an unknown hero character class.
 
-For public/commercial release using protected Marvel characters or branding, obtain the appropriate licence or replace those elements with original IP.
+## Verification limits
+
+Portable CMake/CTest, strict-warning compilation, sanitizer checks and static adapter checks have been run. UnrealBuildTool/UnrealHeaderTool, Unreal Editor/PIE, Blueprint compilation, Unreal Automation Tests and a packaged Windows executable have not been run in the preparation environment. This repository contains source, not a verified executable.
+
+For public/commercial release involving protected Marvel IP, obtain the appropriate licence or replace those elements with original IP.
