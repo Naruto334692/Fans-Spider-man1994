@@ -1,10 +1,39 @@
 #pragma once
+
 #include <cstdint>
+
 namespace webcity {
-enum class PolicePhase : std::uint8_t { Monitoring, EnRoute, Containment, Investigating };
-enum class TrafficDirective : std::uint8_t { Resume, SlowDown, YieldToEmergency, Reroute, StopAndHold };
-enum class CivilianDirective : std::uint8_t { Resume, Cautious, Shelter, Flee };
-enum class MissionBranch : std::uint8_t { Active, Commended, Standard, Compromised, Escalated };
+
+enum class PolicePhase : std::uint8_t {
+    Monitoring,
+    EnRoute,
+    Containment,
+    Investigating
+};
+
+enum class TrafficDirective : std::uint8_t {
+    Resume,
+    SlowDown,
+    YieldToEmergency,
+    Reroute,
+    StopAndHold
+};
+
+enum class CivilianDirective : std::uint8_t {
+    Resume,
+    Cautious,
+    Shelter,
+    Flee
+};
+
+enum class MissionBranch : std::uint8_t {
+    Active,
+    Commended,
+    Standard,
+    Compromised,
+    Escalated
+};
+
 struct CityActivityConfig {
     std::uint32_t police_dispatch_after_ms{1800};
     std::uint32_t police_containment_after_ms{6500};
@@ -13,6 +42,7 @@ struct CityActivityConfig {
     std::uint8_t civilian_flee_pressure{75};
     std::uint8_t max_rescues_for_score{2};
 };
+
 struct IncidentSnapshot {
     bool active{false};
     std::uint64_t age_ms{0};
@@ -24,6 +54,7 @@ struct IncidentSnapshot {
     bool police_approaching{false};
     bool safe_route_available{true};
 };
+
 struct CityActivityResponse {
     PolicePhase police_phase{PolicePhase::Monitoring};
     TrafficDirective traffic{TrafficDirective::Resume};
@@ -31,6 +62,7 @@ struct CityActivityResponse {
     std::uint8_t dispatched_units{0};
     bool request_area_containment{false};
 };
+
 struct MissionLedger {
     bool completed{false};
     bool threat_neutralized{false};
@@ -38,13 +70,17 @@ struct MissionLedger {
     std::uint8_t collateral_events{0};
     bool incident_ignored{false};
 };
+
 class CityActivityPolicy {
 public:
     explicit CityActivityPolicy(CityActivityConfig config = {});
+
     CityActivityResponse evaluate(const IncidentSnapshot& incident) const;
     MissionBranch evaluate_mission(const MissionLedger& ledger) const;
     std::uint8_t mission_score(const MissionLedger& ledger) const;
+
 private:
     CityActivityConfig config_;
 };
+
 }  // namespace webcity
