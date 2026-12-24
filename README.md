@@ -6,7 +6,13 @@ Unofficial fan-made Unreal Engine 5.3 source prototype for PC. Not an official M
 
 - Full cumulative Unreal source snapshot through **v1.3**: ten chunks under `release/v1.3/`, reassembled by `Scripts/reassemble_v13_archive.py`.
 - **v1.4/v1.5**: additive updates on top of that snapshot. v1.5 includes the latest `HeroCombatPolicy` core and Blueprint-facing `UHeroCombatComponent`; see `Design/CombatIntegration_v1.5_RU.md` and `release/v1.5/`.
-- Download the v1.5 incremental patch bundle from the development report and extract it over a restored v1.3 source snapshot. It is not a standalone complete project archive.
+- The v1.5 TAR.XZ patch is split into four Base64 text parts under `release/v1.5/`. Reassemble from repository root:
+
+```bash
+python Scripts/reassemble_v15_patch.py --parts release/v1.5 --output WebCityChronicles_v1.5_incremental_patch.tar.xz
+```
+
+  The script checks the archive SHA-256 and required patch files. Apply it over a restored v1.3 source snapshot; it is not a standalone complete project archive.
 
 ## v1.5 combat integration
 
