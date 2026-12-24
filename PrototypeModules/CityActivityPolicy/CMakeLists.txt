@@ -1,10 +1,12 @@
 cmake_minimum_required(VERSION 3.16)
 project(WebCityCityActivityPolicy LANGUAGES CXX)
 include(CTest)
+
 add_library(CityActivityPolicy src/CityActivityPolicy.cpp)
 target_include_directories(CityActivityPolicy PUBLIC include)
 target_compile_features(CityActivityPolicy PUBLIC cxx_std_17)
 target_compile_options(CityActivityPolicy PRIVATE -Wall -Wextra -Wpedantic -Werror)
+
 if(BUILD_TESTING)
     add_executable(CityActivityPolicyTests tests/CityActivityPolicyTests.cpp)
     target_link_libraries(CityActivityPolicyTests PRIVATE CityActivityPolicy)
