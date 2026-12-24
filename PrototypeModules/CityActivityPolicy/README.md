@@ -1,13 +1,13 @@
 # City Activity Policy — v1.6
 
-Portable C++17 decision layer for city incident response. It converts a compact incident snapshot into deterministic outputs:
+Portable C++17 decision layer for city incident response. It converts a compact incident snapshot into four deterministic outputs:
 
 - police phase: monitoring, en route, containment or investigation;
 - traffic response: resume, slow down, yield to emergency vehicles, reroute or stop-and-hold;
 - civilian response: resume, cautious movement, shelter or flee;
 - mission branch: active, commended, standard, compromised or escalated.
 
-This module computes decisions only. It does not spawn police cars, move traffic actors, animate civilians, create NavMesh paths or trigger Unreal missions. Those effects require a future Unreal/Blueprint adapter.
+This module computes decisions only. It does not spawn police cars, move traffic actors, animate civilians, create NavMesh paths or trigger Unreal missions. Those effects are an integration responsibility for a future Unreal/Blueprint adapter.
 
 ## Build and test
 
