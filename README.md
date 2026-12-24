@@ -6,13 +6,21 @@ Unofficial fan-made Unreal Engine 5.3 source prototype for PC. Not an official M
 
 - Full cumulative Unreal source snapshot through **v1.3**: ten chunks under `release/v1.3/`, reassembled by `Scripts/reassemble_v13_archive.py`.
 - **v1.4/v1.5**: additive updates on top of that snapshot. v1.5 includes the latest `HeroCombatPolicy` core and Blueprint-facing `UHeroCombatComponent`; see `Design/CombatIntegration_v1.5_RU.md` and `release/v1.5/`.
-- The v1.5 TAR.XZ patch is split into four Base64 text parts under `release/v1.5/`. Reassemble from repository root:
+- **v1.6**: new portable `CityActivityPolicy` module in `PrototypeModules/CityActivityPolicy/`; see `Design/CityActivity_v1.6_RU.md` and `release/v1.6/`.
+
+## v1.6 city activity policy
+
+The policy returns deterministic decisions for police dispatch/containment, incident-zone traffic and civilian reactions. It also scores mission completion using threat neutralization, rescues, collateral events and ignored incidents.
+
+Build its portable test suite from the module directory:
 
 ```bash
-python Scripts/reassemble_v15_patch.py --parts release/v1.5 --output WebCityChronicles_v1.5_incremental_patch.tar.xz
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
 ```
 
-  The script checks the archive SHA-256 and required patch files. Apply it over a restored v1.3 source snapshot; it is not a standalone complete project archive.
+This version is a decision layer only. It does not yet spawn visible police vehicles, simulate moving traffic, animate civilians, generate NavMesh evacuation paths or automatically connect to the mission Blueprint.
 
 ## v1.5 combat integration
 

@@ -1,5 +1,14 @@
 # CHANGELOG — Web City Chronicles
 
+## v1.6 — City Activity Policy
+- Added a portable C++17 city incident response policy.
+- Added deterministic police phases: monitoring, en route, containment and investigation.
+- Added traffic decisions for emergency yielding, slowing, rerouting and stop-and-hold.
+- Added civilian cautious, shelter, flee and resume responses with safe-route checks.
+- Added mission outcome scoring for threat neutralization, civilian rescues, collateral and ignored incidents.
+- Added CMake/CTest, strict-warning and sanitizer verification.
+- This is a decision core only; visible Unreal actors and Blueprint wiring are not yet implemented.
+
 ## v1.5 — Blueprint-facing combat adapter
 - Added `UHeroCombatComponent` for combo progression, confirmed dodge/counter window, per-target web snare/stun and takedown eligibility.
 - Added Blueprint delegates for HUD and animation graph wiring.
