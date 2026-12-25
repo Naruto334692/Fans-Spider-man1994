@@ -1,5 +1,15 @@
 # CHANGELOG — Web City Chronicles
 
+## v1.7 — City Activity Runtime and Unreal subsystem adapter
+- Added portable C++17 CityActivityRuntime with change-only state notifications.
+- Added separate police phase and complete police-response change detection, including dispatch count and containment request.
+- Added mission event de-duplication by stable non-zero rescue/collateral IDs.
+- Added one-time mission finalization, frozen mission results and rejection of late events.
+- Added Blueprint-facing UCityActivitySubsystem as a UWorldSubsystem with response delegates and mission-ledger API.
+- Added static portable/runtime parity and adapter structure validation.
+- Verified Release, strict-warning, -fno-exceptions and ASan/UBSan builds; CTest 2/2.
+- Unreal UHT/UBT/PIE and packaged Windows build remain unrun; the repository snapshot lacks .uproject, Target.cs and Build.cs.
+
 ## v1.6 — City Activity Policy
 - Added a portable C++17 city incident response policy.
 - Added deterministic police phases: monitoring, en route, containment and investigation.
@@ -7,7 +17,7 @@
 - Added civilian cautious, shelter, flee and resume responses with safe-route checks.
 - Added mission outcome scoring for threat neutralization, civilian rescues, collateral and ignored incidents.
 - Added CMake/CTest, strict-warning and sanitizer verification.
-- This is a decision core only; visible Unreal actors and Blueprint wiring are not yet implemented.
+- This was a decision core; visible Unreal actors and Blueprint wiring were not yet implemented.
 
 ## v1.5 — Blueprint-facing combat adapter
 - Added `UHeroCombatComponent` for combo progression, confirmed dodge/counter window, per-target web snare/stun and takedown eligibility.
