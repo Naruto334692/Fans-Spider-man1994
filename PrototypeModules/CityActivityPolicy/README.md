@@ -7,8 +7,8 @@ Portable C++17 city-incident decision and runtime layer.
 ## Runtime guarantees
 
 - Repeated identical incident snapshots do not re-emit state-change events.
-- Police response changes (phase, dispatched-unit count or containment flag) are detected independently from phase-only changes.
 - Starting a new mission resets the mission ledger and causes the next city update to emit a fresh initial state.
+- Police response changes (phase, dispatched-unit count or containment flag) are detected independently from phase-only changes.
 - Rescue and collateral events are de-duplicated by stable, non-zero IDs.
 - Completed mission scores are frozen; late events are rejected and repeated completion returns the same result.
 - No engine, networking, world-clock or per-frame actor enumeration dependency exists in the portable library.
