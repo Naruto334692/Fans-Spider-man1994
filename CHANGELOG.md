@@ -1,5 +1,14 @@
 # CHANGELOG — Web City Chronicles
 
+## v1.8 — one-shot combat actions and exception-free policy
+- Added TryBeginCounterAttack(Target) and one-time counter-window consumption through the portable policy.
+- Added TryBeginWebTakedown(Target), a 1.2-second animation lock and one takedown per stun episode.
+- Added IsWebTakedownActive(Target) and Blueprint delegates for counter/takedown animation and HUD synchronization.
+- Reworked policy configuration validation to avoid exceptions; invalid configuration fails closed through is_valid().
+- Added strict-warning -fno-exceptions CMake build and regression tests.
+- v1.6/v1.7 City Activity policy/runtime changes are unchanged.
+- Portable CTest and sanitizer tests pass; Unreal UHT/UBT/PIE remain unverified.
+
 ## v1.7 — City Activity Runtime and Unreal subsystem adapter
 - Added portable C++17 CityActivityRuntime with change-only state notifications.
 - Added separate police phase and complete police-response change detection, including dispatch count and containment request.
@@ -20,7 +29,7 @@
 - This was a decision core; visible Unreal actors and Blueprint wiring were not yet implemented.
 
 ## v1.5 — Blueprint-facing combat adapter
-- Added `UHeroCombatComponent` for combo progression, confirmed dodge/counter window, per-target web snare/stun and takedown eligibility.
+- Added UHeroCombatComponent for combo progression, confirmed dodge/counter window, per-target web snare/stun and takedown eligibility.
 - Added Blueprint delegates for HUD and animation graph wiring.
 - Mirrored the portable combat policy into Unreal Private source and added a parity/static validator.
 - Fixed the combo boundary: a hit after Finisher starts a new series instead of emitting another Finisher.
@@ -36,11 +45,11 @@
 - Recheck distance and line of sight at impact; jumping avoids ground slam.
 - Web snare cancels an attack in preparation; HUD shows attack cue/countdown.
 - Added portable C++17 BossCombatPolicy, CTest and Unreal Automation test source.
-- Published a cumulative source snapshot under `release/v1.3/` (10 binary parts); SHA-256: `6ac17905494a2cf57d7e9391fc3d8413a00779a5169059b6c40eea573da7dbc0`.
+- Published a cumulative source snapshot under release/v1.3/ (10 binary parts); SHA-256: 6ac17905494a2cf57d7e9391fc3d8413a00779a5169059b6c40eea573da7dbc0.
 - Portable tests and static validation passed; full UE build/PIE/Automation tests remain unrun.
 
 ## v1.2 — tactical enemy behaviors
-- Added flanking decisions, telegraphed enemy attacks and recovery behavior.
+- Added flanking, telegraphed enemy attacks and recovery behavior.
 - Added cover-seeking for ranged enemies and richer civilian reactions.
 
 ## v1.1 — patrol, search and civilian reactions

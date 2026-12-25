@@ -1,13 +1,11 @@
-# Hero Combat Policy (v1.5)
+# Hero Combat Policy (v1.8)
 
-Portable C++17 combat rules shared byte-for-byte with the Unreal runtime adapter: combo progression, dodge-counter timing, web snare, stun and web-takedown eligibility.
+Portable C++17 rules shared byte-for-byte with Unreal Private source: combo progression, dodge-counter timing, web snare, stun, one-shot counter consumption and one-takedown-per-stun-episode protection.
 
-## Build and test
+Build and test:
 
-```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
-cmake --build build
-ctest --test-dir build --output-on-failure
-```
+    cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+    cmake --build build --parallel
+    ctest --test-dir build --output-on-failure
 
-All durations are milliseconds on a monotonic gameplay clock supplied by the caller. The Unreal adapter is exposed as `UHeroCombatComponent`; add it to the hero Blueprint, then call its Blueprint functions from confirmed hit/dodge/web-snare/stun events. Animation montages, actual damage, input mapping and enemy AI reaction still belong to the character/enemy Blueprints and are not automatically inferred by this component.
+GNU/Clang builds enable strict warnings and -fno-exceptions. Invalid configuration is reported via is_valid() and all actions fail closed. Animations, damage, input and Enemy AI effects remain Blueprint responsibilities.
