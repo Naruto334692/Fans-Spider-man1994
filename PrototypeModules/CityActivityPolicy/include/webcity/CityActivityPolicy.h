@@ -78,9 +78,11 @@ public:
     CityActivityResponse evaluate(const IncidentSnapshot& incident) const;
     MissionBranch evaluate_mission(const MissionLedger& ledger) const;
     std::uint8_t mission_score(const MissionLedger& ledger) const;
+    bool is_valid() const noexcept { return configuration_valid_; }
 
 private:
     CityActivityConfig config_;
+    bool configuration_valid_{true};
 };
 
 }  // namespace webcity
