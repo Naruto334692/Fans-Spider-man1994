@@ -1,13 +1,17 @@
-# City Activity Policy — v1.6
+# City Activity Policy and Runtime — v1.7
 
-Portable C++17 decision layer for city incident response. It converts a compact incident snapshot into four deterministic outputs:
+Portable C++17 city-incident decision and runtime layer.
 
-- police phase: monitoring, en route, containment or investigation;
-- traffic response: resume, slow down, yield to emergency vehicles, reroute or stop-and-hold;
-- civilian response: resume, cautious movement, shelter or flee;
-- mission branch: active, commended, standard, compromised or escalated.
+`CityActivityPolicy` maps an incident snapshot into deterministic police, traffic and civilian directives. `CityActivityRuntime` adds state-change detection and an idempotent mission event ledger.
 
-This module computes decisions only. It does not spawn police cars, move traffic actors, animate civilians, create NavMesh paths or trigger Unreal missions. Those effects are an integration responsibility for a future Unreal/Blueprint adapter.
+## Runtime guarantees
+
+- Repeated identical incident snapshots do not re-emit state-change events.
+- Starting a new mission resets the mission ledger and causes the next city update to emit a fresh initial state.
+- Police response changes (phase, dispatched-unit count or containment flag) are detected independently from phase-only changes.
+- Rescue and collateral events are de-duplicated by stable, non-zero IDs.
+- Completed mission scores are frozen; late events are rejected and repeated completion returns the same result.
+- No engine, networking, world-clock or per-frame actor enumeration dependency exists in the portable library.
 
 ## Build and test
 
@@ -17,4 +21,4 @@ cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ```
 
-Input pressure is normalized to 0–100. The policy is deterministic and has no engine, networking or wall-clock dependency; the caller owns incident age and gameplay time.
+The Blueprint-facing adapter is `UCityActivitySubsystem` in `Source/WebCityChronicles`. It forwards state-change delegates but does not spawn vehicles, move traffic, animate civilians or create NavMesh routes; those are connected by project Blueprints/actors.

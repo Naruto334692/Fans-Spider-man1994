@@ -1,7 +1,6 @@
 #include "webcity/CityActivityPolicy.h"
 
 #include <algorithm>
-#include <stdexcept>
 
 namespace webcity {
 namespace {
@@ -11,18 +10,16 @@ std::uint8_t clamp_pressure(std::uint8_t value) {
 }
 
 CityActivityPolicy::CityActivityPolicy(CityActivityConfig config) : config_(config) {
-    if (config_.police_dispatch_after_ms == 0 ||
-        config_.police_containment_after_ms <= config_.police_dispatch_after_ms ||
-        config_.civilian_cautious_pressure > config_.civilian_shelter_pressure ||
-        config_.civilian_shelter_pressure > config_.civilian_flee_pressure ||
-        config_.civilian_flee_pressure > 100 || config_.max_rescues_for_score == 0) {
-        throw std::invalid_argument("invalid city activity policy configuration");
-    }
+    configuration_valid_ = config_.police_dispatch_after_ms > 0 &&
+        config_.police_containment_after_ms > config_.police_dispatch_after_ms &&
+        config_.civilian_cautious_pressure <= config_.civilian_shelter_pressure &&
+        config_.civilian_shelter_pressure <= config_.civilian_flee_pressure &&
+        config_.civilian_flee_pressure <= 100 && config_.max_rescues_for_score > 0;
 }
 
 CityActivityResponse CityActivityPolicy::evaluate(const IncidentSnapshot& incident) const {
     CityActivityResponse response;
-    if (!incident.active) {
+    if (!configuration_valid_ || !incident.active) {
         return response;
     }
 
@@ -70,7 +67,7 @@ CityActivityResponse CityActivityPolicy::evaluate(const IncidentSnapshot& incide
 }
 
 std::uint8_t CityActivityPolicy::mission_score(const MissionLedger& ledger) const {
-    if (!ledger.completed) {
+    if (!configuration_valid_ || !ledger.completed) {
         return 0;
     }
 
