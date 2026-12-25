@@ -61,6 +61,6 @@ else:
 print("PASS: portable/runtime policy byte parity")
 print("PASS: Blueprint subsystem API and state-change delegates")
 print("PASS: duplicate mission-finalization notification guard")
-print("PASS: generated-header include order and source delimiter sanity")
+print("PASS: generated-header include order and delimiter sanity")
 print(project_note)
 print("NOTE: static checks do not replace UnrealBuildTool/UnrealHeaderTool compilation")
