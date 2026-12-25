@@ -6,8 +6,7 @@
 
 Подсистема предоставляет:
 - `UpdateIncident` — передаёт снимок происшествия и возвращает решения полиции, транспорта и гражданских;
-- события `OnPolicePhaseChanged` и `OnPoliceResponseChanged` — отдельно сообщают о смене фазы и изменении полного ответа полиции (число подразделений/запрос оцепления);
-- `OnTrafficDirectiveChanged` и `OnCivilianDirectiveChanged` — срабатывают только при смене соответствующих состояний;
+- события `OnPolicePhaseChanged` и `OnPoliceResponseChanged` — отдельно сообщают о смене фазы и изменении полного ответа полиции (число подразделений/запрос оцепления); `OnTrafficDirectiveChanged` и `OnCivilianDirectiveChanged` срабатывают только при смене соответствующих состояний;
 - `BeginMission`, `RecordCivilianRescue`, `RecordCollateralEvent`, `MarkThreatNeutralized`, `MarkIncidentIgnored`, `CompleteMission` — ведут журнал результата миссии.
 
 ## Подключение в Blueprint
