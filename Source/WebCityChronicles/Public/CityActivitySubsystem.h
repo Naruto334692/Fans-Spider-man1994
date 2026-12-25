@@ -119,6 +119,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnCityMissionFinalized, FCityMissio
 
 struct FCityActivitySubsystemImpl;
 
+/** Blueprint bridge for the portable CityActivityPolicy/runtime state machine. */
 UCLASS()
 class WEBCITYCHRONICLES_API UCityActivitySubsystem : public UWorldSubsystem
 {
@@ -130,15 +131,18 @@ public:
     virtual void Initialize(FSubsystemCollectionBase& Collection) override;
     virtual void Deinitialize() override;
 
+    /** Call from one city manager on state changes or a fixed update interval, not once per NPC. */
     UFUNCTION(BlueprintCallable, Category = "City Activity")
     FCityActivityResponse UpdateIncident(const FCityIncidentInput& Incident);
 
     UFUNCTION(BlueprintCallable, Category = "City Activity|Mission")
     void BeginMission();
 
+    /** Stable non-zero IDs make rescue events idempotent. */
     UFUNCTION(BlueprintCallable, Category = "City Activity|Mission")
     bool RecordCivilianRescue(int64 CivilianId);
 
+    /** Stable non-zero IDs make collateral events idempotent. */
     UFUNCTION(BlueprintCallable, Category = "City Activity|Mission")
     bool RecordCollateralEvent(int64 EventId);
 
