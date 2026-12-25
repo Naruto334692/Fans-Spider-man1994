@@ -3,6 +3,8 @@
 
 #include "Math/UnrealMathUtility.h"
 
+#include <cmath>
+
 namespace
 {
     ECityPolicePhase ToBlueprint(webcity::PolicePhase Value)
