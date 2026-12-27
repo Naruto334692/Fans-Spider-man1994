@@ -10,7 +10,7 @@ import sys
 import tarfile
 
 ARCHIVE_NAME = "WebCityChronicles_v1.10_city_agents_patch.tar.xz"
-PART_PATTERN = re.compile(r"patch\\.part(\\d{2})\\.b64$")
+PART_PATTERN = re.compile(r"patch\.part(\d{2})\.b64$")
 
 
 def main() -> int:
