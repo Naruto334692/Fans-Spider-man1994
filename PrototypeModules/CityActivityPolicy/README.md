@@ -1,17 +1,20 @@
-# City Activity Policy and Runtime — v1.7
+# City Activity and Agent Policy — v1.10
 
-Portable C++17 city-incident decision and runtime layer.
+Portable C++17 city simulation decisions, mission tracking and agent routing.
 
-`CityActivityPolicy` maps an incident snapshot into deterministic police, traffic and civilian directives. `CityActivityRuntime` adds state-change detection and an idempotent mission event ledger.
+## Included policy layers
 
-## Runtime guarantees
+- `CityActivityPolicy`: base police phase, traffic directive, civilian response and mission scoring rules (v1.6).
+- `CityActivityRuntime`: change-only state notifications and idempotent mission event ledger (v1.7).
+- `CityAgentPolicy`: police route selection, traffic speed/yield decisions and safe civilian shelter/evacuation route selection (v1.10).
 
-- Repeated identical incident snapshots do not re-emit state-change events.
-- Starting a new mission resets the mission ledger and causes the next city update to emit a fresh initial state.
-- Police response changes (phase, dispatched-unit count or containment flag) are detected independently from phase-only changes.
-- Rescue and collateral events are de-duplicated by stable, non-zero IDs.
-- Completed mission scores are frozen; late events are rejected and repeated completion returns the same result.
-- No engine, networking, world-clock or per-frame actor enumeration dependency exists in the portable library.
+## Safety rules
+
+- Police routes must be unblocked and marked `safe_for_police`.
+- Civilian routes must be unblocked, marked `safe_for_civilians`, and have available capacity.
+- When no safe route exists, police hold and civilians shelter in place.
+- Route scoring uses a 64-bit cost to avoid overflow and stable RouteId tie-breaking for equal scores.
+- Invalid policy configuration fails closed.
 
 ## Build and test
 
@@ -21,4 +24,8 @@ cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ```
 
-The Blueprint-facing adapter is `UCityActivitySubsystem` in `Source/WebCityChronicles`. It forwards state-change delegates but does not spawn vehicles, move traffic, animate civilians or create NavMesh routes; those are connected by project Blueprints/actors.
+CMake uses `/W4 /WX` on MSVC and `-Wall -Wextra -Wpedantic -Werror` on GCC/Clang. The module itself supports `-fno-exceptions` in GCC/Clang builds.
+
+## Unreal integration boundary
+
+`UCityAgentSubsystem` is a Blueprint-facing bridge. It consumes route candidates prepared by the game/nav layer and returns decisions. It does not create police cars, simulate vehicle physics, generate NavMesh paths, spawn shelters or animate NPCs. Those effects must be wired to existing Unreal actors and Blueprints.
