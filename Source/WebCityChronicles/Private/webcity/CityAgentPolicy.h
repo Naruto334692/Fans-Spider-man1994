@@ -1,202 +1,119 @@
 #pragma once
 
-#include "CoreMinimal.h"
-#include "Subsystems/WorldSubsystem.h"
-#include "CityAgentSubsystem.generated.h"
+#include <cstddef>
+#include <cstdint>
+#include <vector>
 
-UENUM(BlueprintType)
-enum class ECityPoliceMovement : uint8
-{
-    Patrol UMETA(DisplayName = "Patrol"),
-    Respond UMETA(DisplayName = "Respond"),
-    Contain UMETA(DisplayName = "Contain"),
-    Investigate UMETA(DisplayName = "Investigate"),
-    ReturnToPatrol UMETA(DisplayName = "Return To Patrol"),
-    Hold UMETA(DisplayName = "Hold")
+namespace webcity {
+
+enum class PoliceMovement : std::uint8_t {
+    Patrol,
+    Respond,
+    Contain,
+    Investigate,
+    ReturnToPatrol,
+    Hold
 };
 
-UENUM(BlueprintType)
-enum class ECityTrafficAction : uint8
-{
-    Proceed UMETA(DisplayName = "Proceed"),
-    SlowDown UMETA(DisplayName = "Slow Down"),
-    YieldToEmergency UMETA(DisplayName = "Yield To Emergency"),
-    Reroute UMETA(DisplayName = "Reroute"),
-    StopAndHold UMETA(DisplayName = "Stop And Hold")
+enum class TrafficAction : std::uint8_t {
+    Proceed,
+    SlowDown,
+    YieldToEmergency,
+    Reroute,
+    StopAndHold
 };
 
-UENUM(BlueprintType)
-enum class ECityCivilianAction : uint8
-{
-    Normal UMETA(DisplayName = "Normal"),
-    Cautious UMETA(DisplayName = "Cautious"),
-    SeekShelter UMETA(DisplayName = "Seek Shelter"),
-    Evacuate UMETA(DisplayName = "Evacuate"),
-    ShelterInPlace UMETA(DisplayName = "Shelter In Place")
+enum class CivilianAction : std::uint8_t {
+    Normal,
+    Cautious,
+    SeekShelter,
+    Evacuate,
+    ShelterInPlace
 };
 
-USTRUCT(BlueprintType)
-struct FCityAgentRouteCandidate
-{
-    GENERATED_BODY()
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "City Agents")
-    int32 RouteId = 0;
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "City Agents", meta = (ClampMin = "0"))
-    int64 TravelTimeMs = 0;
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "City Agents", meta = (ClampMin = "0", ClampMax = "100"))
-    uint8 HazardPressure = 0;
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "City Agents", meta = (ClampMin = "0", ClampMax = "255"))
-    uint8 RemainingCapacity = 0;
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "City Agents")
-    bool bBlocked = false;
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "City Agents")
-    bool bSafeForPolice = false;
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "City Agents")
-    bool bSafeForCivilians = false;
+struct RouteCandidate {
+    std::uint32_t route_id{0};
+    std::uint32_t travel_time_ms{0};
+    std::uint8_t hazard_pressure{0};
+    std::uint8_t remaining_capacity{0};
+    bool blocked{false};
+    bool safe_for_police{false};
+    bool safe_for_civilians{false};
 };
 
-USTRUCT(BlueprintType)
-struct FCityAgentIncidentInput
-{
-    GENERATED_BODY()
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "City Agents")
-    bool bIncidentActive = false;
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "City Agents", meta = (ClampMin = "0.0"))
-    float IncidentAgeSeconds = 0.0f;
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "City Agents")
-    bool bThreatsActive = false;
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "City Agents", meta = (ClampMin = "0", ClampMax = "255"))
-    uint8 ActiveThreats = 0;
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "City Agents")
-    bool bAssignedToIncident = false;
+struct CityAgentConfig {
+    std::uint32_t police_containment_after_ms{6500};
+    std::uint16_t traffic_slow_distance_m{160};
+    std::uint8_t civilian_cautious_pressure{20};
+    std::uint8_t civilian_shelter_pressure{40};
+    std::uint8_t civilian_flee_pressure{75};
+    std::uint16_t traffic_min_speed_permille{350};
 };
 
-USTRUCT(BlueprintType)
-struct FCityTrafficAgentInput
-{
-    GENERATED_BODY()
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "City Agents")
-    bool bIncidentActive = false;
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "City Agents", meta = (ClampMin = "0", ClampMax = "65535"))
-    uint16 DistanceToIncidentMeters = 65535;
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "City Agents", meta = (ClampMin = "0", ClampMax = "100"))
-    uint8 ThreatPressure = 0;
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "City Agents", meta = (ClampMin = "0", ClampMax = "255"))
-    uint8 BlockedLanes = 0;
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "City Agents")
-    bool bEmergencyVehicleNearby = false;
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "City Agents")
-    bool bSafeDetourAvailable = false;
+struct PoliceAgentInput {
+    bool incident_active{false};
+    std::uint64_t incident_age_ms{0};
+    bool threats_active{false};
+    std::uint8_t active_threats{0};
+    bool assigned_to_incident{false};
 };
 
-USTRUCT(BlueprintType)
-struct FCityCivilianAgentInput
-{
-    GENERATED_BODY()
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "City Agents")
-    bool bAtRisk = false;
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "City Agents")
-    bool bEvacuationRequired = false;
-
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "City Agents", meta = (ClampMin = "0", ClampMax = "100"))
-    uint8 ThreatPressure = 0;
+struct PoliceAgentDecision {
+    PoliceMovement movement{PoliceMovement::Patrol};
+    bool route_found{false};
+    std::uint32_t route_id{0};
+    bool use_siren{false};
+    std::uint16_t speed_permille{1000};
 };
 
-USTRUCT(BlueprintType)
-struct FCityPoliceAgentDecision
-{
-    GENERATED_BODY()
-
-    UPROPERTY(BlueprintReadOnly, Category = "City Agents")
-    ECityPoliceMovement Movement = ECityPoliceMovement::Patrol;
-
-    UPROPERTY(BlueprintReadOnly, Category = "City Agents")
-    bool bRouteFound = false;
-
-    UPROPERTY(BlueprintReadOnly, Category = "City Agents")
-    int32 RouteId = 0;
-
-    UPROPERTY(BlueprintReadOnly, Category = "City Agents")
-    bool bUseSiren = false;
-
-    UPROPERTY(BlueprintReadOnly, Category = "City Agents", meta = (ClampMin = "0", ClampMax = "2000"))
-    uint16 SpeedPermille = 1000;
+struct TrafficAgentInput {
+    bool incident_active{false};
+    std::uint16_t distance_to_incident_m{65535};
+    std::uint8_t threat_pressure{0};
+    std::uint8_t blocked_lanes{0};
+    bool emergency_vehicle_nearby{false};
+    bool safe_detour_available{false};
 };
 
-USTRUCT(BlueprintType)
-struct FCityTrafficAgentDecision
-{
-    GENERATED_BODY()
-
-    UPROPERTY(BlueprintReadOnly, Category = "City Agents")
-    ECityTrafficAction Action = ECityTrafficAction::Proceed;
-
-    UPROPERTY(BlueprintReadOnly, Category = "City Agents", meta = (ClampMin = "0", ClampMax = "1000"))
-    uint16 SpeedPermille = 1000;
+struct TrafficAgentDecision {
+    TrafficAction action{TrafficAction::Proceed};
+    std::uint16_t speed_permille{1000};
 };
 
-USTRUCT(BlueprintType)
-struct FCityCivilianAgentDecision
-{
-    GENERATED_BODY()
-
-    UPROPERTY(BlueprintReadOnly, Category = "City Agents")
-    ECityCivilianAction Action = ECityCivilianAction::Normal;
-
-    UPROPERTY(BlueprintReadOnly, Category = "City Agents")
-    bool bRouteFound = false;
-
-    UPROPERTY(BlueprintReadOnly, Category = "City Agents")
-    int32 RouteId = 0;
+struct CivilianAgentInput {
+    bool at_risk{false};
+    bool evacuation_required{false};
+    std::uint8_t threat_pressure{0};
 };
 
-struct FCityAgentSubsystemImpl;
+struct CivilianAgentDecision {
+    CivilianAction action{CivilianAction::Normal};
+    bool route_found{false};
+    std::uint32_t route_id{0};
+};
 
-/** Stateless Blueprint bridge for safe city-agent route and movement decisions. */
-UCLASS()
-class WEBCITYCHRONICLES_API UCityAgentSubsystem : public UWorldSubsystem
-{
-    GENERATED_BODY()
-
+class CityAgentPolicy {
 public:
-    UCityAgentSubsystem();
-    virtual ~UCityAgentSubsystem() override;
-    virtual void Initialize(FSubsystemCollectionBase& Collection) override;
-    virtual void Deinitialize() override;
+    explicit CityAgentPolicy(CityAgentConfig config = {});
 
-    UFUNCTION(BlueprintCallable, Category = "City Agents|Police")
-    FCityPoliceAgentDecision EvaluatePoliceAgent(
-        const FCityAgentIncidentInput& Incident,
-        const TArray<FCityAgentRouteCandidate>& Routes) const;
+    PoliceAgentDecision evaluate_police(
+        const PoliceAgentInput& input,
+        const std::vector<RouteCandidate>& routes) const;
+    TrafficAgentDecision evaluate_traffic(const TrafficAgentInput& input) const;
+    CivilianAgentDecision evaluate_civilian(
+        const CivilianAgentInput& input,
+        const std::vector<RouteCandidate>& routes) const;
 
-    UFUNCTION(BlueprintCallable, Category = "City Agents|Traffic")
-    FCityTrafficAgentDecision EvaluateTrafficAgent(const FCityTrafficAgentInput& Traffic) const;
-
-    UFUNCTION(BlueprintCallable, Category = "City Agents|Civilians")
-    FCityCivilianAgentDecision EvaluateCivilianAgent(
-        const FCityCivilianAgentInput& Civilian,
-        const TArray<FCityAgentRouteCandidate>& Routes) const;
+    bool is_valid() const noexcept { return configuration_valid_; }
 
 private:
-    TUniquePtr<FCityAgentSubsystemImpl> Runtime;
+    CityAgentConfig config_;
+    bool configuration_valid_{true};
+
+    bool select_police_route(const std::vector<RouteCandidate>& routes,
+                             std::uint32_t& route_id) const;
+    bool select_civilian_route(const std::vector<RouteCandidate>& routes,
+                               std::uint32_t& route_id) const;
 };
+
+}  // namespace webcity
