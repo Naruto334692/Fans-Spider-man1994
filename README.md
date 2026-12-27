@@ -18,6 +18,14 @@ ctest --test-dir build --output-on-failure
 
 CMake uses `/W4 /WX` for MSVC and strict GCC/Clang warnings. The tested Linux build also uses `-fno-exceptions`.
 
+Reassemble the v1.10 cumulative incremental TAR.XZ from the ten Base64 chunks and verify the SHA-256:
+
+```bash
+python Scripts/reassemble_v110_patch.py
+```
+
+The corresponding ZIP/TAR.XZ checksums are recorded in `release/v1.10/SHA256SUMS`.
+
 ## v1.9 combat animation routing
 
 The v1.9 combat-animation patch adds `UHeroCombatAnimationComponent`, configurable montage slots, confirmed target hit reactions, a portable `CombatPresentationPolicy` and `OnCombatPresentationCue` events. It is incremental over the v1.8 source state; see `Design/CombatAnimationIntegration_v1.9_RU.md` and `release/v1.9/`.
