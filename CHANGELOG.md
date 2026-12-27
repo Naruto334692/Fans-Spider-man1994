@@ -1,5 +1,17 @@
 # CHANGELOG — Web City Chronicles
 
+## v1.10 — City Agent Routing
+- Added portable C++17 police, traffic and civilian route/behavior decisions.
+- Added risk-aware safe police route selection and deterministic tie-breaking.
+- Added police respond, contain, investigate, return-to-patrol and fail-safe hold modes.
+- Added traffic slowdown, emergency yielding, safe detour and stop-and-hold outputs with speed profiles.
+- Added civilian cautious, shelter-seeking, evacuation and shelter-in-place decisions.
+- Civilian paths require safety, no blockage and remaining capacity.
+- Added Blueprint-facing UCityAgentSubsystem.
+- Added MSVC /W4 /WX and strict GCC/Clang warning support in CMake.
+- Portable Release, no-exceptions and ASan/UBSan CTest: 3/3 PASS; static adapter checks PASS.
+- Unreal UHT/UBT/PIE and packaged EXE remain unverified.
+
 ## v1.9 — combat animation routing and HUD cues
 - Added UHeroCombatAnimationComponent with BeginPlay delegate binding and EndPlay cleanup.
 - Added configurable montage slots for combo steps, finisher, counter-ready, counterattack, target hit reaction, web snare, stun and two-actor takedown.
