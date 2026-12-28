@@ -14,10 +14,19 @@ enum class EHeroCombatHitResult : uint8 {
     Finisher UMETA(DisplayName="Combo Finisher")
 };
 
+UENUM(BlueprintType)
+enum class EHeroAttackType : uint8 {
+    Light UMETA(DisplayName="Light"),
+    Heavy UMETA(DisplayName="Heavy"),
+    Aerial UMETA(DisplayName="Aerial"),
+    Web UMETA(DisplayName="Web")
+};
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnHeroComboChanged, int32, ComboCount, EHeroCombatHitResult, Result);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnHeroCounterWindowOpened);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnHeroTargetControlApplied, AActor*, Target, float, DurationSeconds);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FOnHeroHitConnected, AActor*, Target, EHeroCombatHitResult, Result, int32, ComboCount);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnHeroDamageApplied, AActor*, Target, float, AppliedDamage);
 
 UCLASS(ClassGroup=(Gameplay), meta=(BlueprintSpawnableComponent))
 class WEBCITYCHRONICLES_API UHeroCombatComponent : public UActorComponent {
@@ -55,6 +64,17 @@ public:
     UFUNCTION(BlueprintCallable, Category="Combat|Combo")
     void ResetCombo();
 
+    UFUNCTION(BlueprintCallable, Category="Combat|Hit Window")
+    int32 BeginAttackHitWindow(EHeroAttackType AttackType, float BaseDamage, float DamageMultiplier, int32 MaxTargets = 1);
+    UFUNCTION(BlueprintCallable, Category="Combat|Hit Window")
+    void EndAttackHitWindow(int32 WindowId);
+    UFUNCTION(BlueprintPure, Category="Combat|Hit Window")
+    int32 GetActiveAttackHitWindowId() const;
+    UFUNCTION(BlueprintCallable, Category="Combat|Hit Window")
+    bool TryApplyHitInWindow(AActor* Target, int32 WindowId, float& OutAppliedDamage);
+    UFUNCTION(BlueprintCallable, Category="Combat|Hit Window")
+    bool TryApplyHitInActiveWindow(AActor* Target, float& OutAppliedDamage);
+
     UPROPERTY(BlueprintAssignable, Category="Combat|Events")
     FOnHeroComboChanged OnComboChanged;
     UPROPERTY(BlueprintAssignable, Category="Combat|Events")
@@ -69,6 +89,8 @@ public:
     FOnHeroTargetControlApplied OnWebSnareApplied;
     UPROPERTY(BlueprintAssignable, Category="Combat|Events")
     FOnHeroTargetControlApplied OnStunApplied;
+    UPROPERTY(BlueprintAssignable, Category="Combat|Events")
+    FOnHeroDamageApplied OnHeroDamageApplied;
 private:
     TUniquePtr<FHeroCombatRuntimeImpl> Runtime;
 };

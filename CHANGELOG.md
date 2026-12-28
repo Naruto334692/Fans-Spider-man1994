@@ -1,5 +1,13 @@
 # CHANGELOG — Web City Chronicles
 
+## v2.0 — combat hit windows and damage registration
+- Added portable C++17 CombatHitPolicy for Notify State-driven hit windows, damage scaling, per-window target de-duplication and target caps.
+- Added UHeroCombatHitWindowNotifyState and Blueprint-facing Begin/End/TryApply APIs in UHeroCombatComponent.
+- Damage is applied through UGameplayStatics::ApplyDamage only on Authority; successful damage reuses combo/animation events.
+- Added Light/Heavy/Aerial/Web prototype damage scales and input bounds.
+- Portable Release, strict-warning, -fno-exceptions, CTest and ASan/UBSan checks pass; static adapter checks pass.
+- Actual Unreal build, Blueprint collision traces, enemy health integration, PIE and Windows packaging remain unverified.
+
 ## v1.10 — City Agent Routing
 - Added portable C++17 police, traffic and civilian route/behavior decisions.
 - Added risk-aware safe police route selection and deterministic tie-breaking.

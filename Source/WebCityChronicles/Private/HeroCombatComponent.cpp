@@ -1,29 +1,74 @@
 #include "HeroCombatComponent.h"
 #include "HeroCombatPolicy.h"
+#include "CombatHitPolicy.h"
 #include "HAL/PlatformTime.h"
 #include "GameFramework/Actor.h"
+#include "Kismet/GameplayStatics.h"
+#include "GameFramework/DamageType.h"
 #include <algorithm>
 #include <cmath>
+#include <unordered_map>
+#include <utility>
 
 struct FHeroCombatRuntimeImpl {
     webcity::HeroCombatPolicy Policy;
     webcity::CombatState HeroState;
     TMap<TWeakObjectPtr<AActor>, webcity::CombatState> Targets;
+    std::unordered_map<int32, webcity::AttackWindow> HitWindows;
+    TArray<int32> WindowOrder;
+    int32 NextWindowId{1};
+
     static uint64 NowMs() {
         const double Milliseconds = FPlatformTime::Seconds() * 1000.0;
         return Milliseconds > 0.0 ? static_cast<uint64>(Milliseconds) : 0;
     }
     webcity::CombatState* FindTarget(AActor* Target) {
         if (!IsValid(Target)) return nullptr;
-        for (auto It = Targets.CreateIterator(); It; ++It) {
-            if (!It.Key().IsValid()) It.RemoveCurrent();
-        }
+        for (auto It = Targets.CreateIterator(); It; ++It) if (!It.Key().IsValid()) It.RemoveCurrent();
         return &Targets.FindOrAdd(TWeakObjectPtr<AActor>(Target));
     }
     const webcity::CombatState* FindTarget(const AActor* Target) const {
         if (!IsValid(Target)) return nullptr;
         return Targets.Find(TWeakObjectPtr<AActor>(const_cast<AActor*>(Target)));
     }
+    int32 BeginWindow(EHeroAttackType Type, float BaseDamage, float Multiplier, int32 MaxTargets) {
+        // One active damage window per hero avoids ambiguous attribution when two Montage traces overlap.
+        for (auto& Entry : HitWindows) webcity::CombatHitPolicy::end_window(Entry.second);
+        HitWindows.clear();
+        WindowOrder.Reset();
+
+        webcity::AttackType CoreType = webcity::AttackType::Light;
+        switch (Type) {
+            case EHeroAttackType::Light: CoreType = webcity::AttackType::Light; break;
+            case EHeroAttackType::Heavy: CoreType = webcity::AttackType::Heavy; break;
+            case EHeroAttackType::Aerial: CoreType = webcity::AttackType::Aerial; break;
+            case EHeroAttackType::Web: CoreType = webcity::AttackType::Web; break;
+            default: return 0;
+        }
+        int32 Candidate = 0;
+        for (int32 Attempts = 0; Attempts < 1024; ++Attempts) {
+            Candidate = NextWindowId;
+            NextWindowId = (NextWindowId >= MAX_int32) ? 1 : NextWindowId + 1;
+            if (Candidate > 0 && HitWindows.find(Candidate) == HitWindows.end()) break;
+            Candidate = 0;
+        }
+        if (Candidate <= 0) return 0;
+        webcity::AttackWindow Window;
+        if (!webcity::CombatHitPolicy::begin_window(Window, static_cast<uint64>(Candidate), CoreType,
+                BaseDamage, Multiplier, static_cast<uint32>(FMath::Max(MaxTargets, 0)))) return 0;
+        HitWindows.emplace(Candidate, std::move(Window));
+        WindowOrder.Add(Candidate);
+        return Candidate;
+    }
+    void EndWindow(int32 Id) {
+        auto It = HitWindows.find(Id);
+        if (It != HitWindows.end()) {
+            webcity::CombatHitPolicy::end_window(It->second);
+            HitWindows.erase(It);
+        }
+        WindowOrder.Remove(Id);
+    }
+    int32 ActiveWindowId() const { return WindowOrder.Num() == 0 ? 0 : WindowOrder.Last(); }
 };
 
 UHeroCombatComponent::UHeroCombatComponent() {
@@ -45,7 +90,6 @@ EHeroCombatHitResult UHeroCombatComponent::RegisterHeroHit() {
     OnComboChanged.Broadcast(Runtime->HeroState.combo, Out);
     return Out;
 }
-
 EHeroCombatHitResult UHeroCombatComponent::RegisterHeroHitAgainst(AActor* Target) {
     if (!IsValid(Target)) return EHeroCombatHitResult::Ignored;
     const EHeroCombatHitResult Result = RegisterHeroHit();
@@ -53,7 +97,6 @@ EHeroCombatHitResult UHeroCombatComponent::RegisterHeroHitAgainst(AActor* Target
         OnHeroHitConnected.Broadcast(Target, Result, Runtime->HeroState.combo);
     return Result;
 }
-
 void UHeroCombatComponent::RegisterSuccessfulDodge() {
     if (!Runtime) return;
     Runtime->Policy.register_dodge(Runtime->HeroState, FHeroCombatRuntimeImpl::NowMs());
@@ -118,4 +161,41 @@ void UHeroCombatComponent::ResetCombo() {
     Runtime->HeroState.combo = 0;
     Runtime->HeroState.last_hit_ms = 0;
     OnComboChanged.Broadcast(0, EHeroCombatHitResult::Ignored);
+}
+int32 UHeroCombatComponent::BeginAttackHitWindow(EHeroAttackType AttackType, float BaseDamage,
+                                                 float DamageMultiplier, int32 MaxTargets) {
+    if (!Runtime || !GetOwner() || !GetOwner()->HasAuthority()) return 0;
+    if (!FMath::IsFinite(BaseDamage) || !FMath::IsFinite(DamageMultiplier) ||
+        BaseDamage <= 0.0f || BaseDamage > 10000.0f ||
+        DamageMultiplier <= 0.0f || DamageMultiplier > 10.0f ||
+        MaxTargets < 1 || MaxTargets > 32) return 0;
+    return Runtime->BeginWindow(AttackType, BaseDamage, DamageMultiplier, MaxTargets);
+}
+void UHeroCombatComponent::EndAttackHitWindow(int32 WindowId) {
+    if (Runtime && WindowId > 0) Runtime->EndWindow(WindowId);
+}
+int32 UHeroCombatComponent::GetActiveAttackHitWindowId() const {
+    return Runtime ? Runtime->ActiveWindowId() : 0;
+}
+bool UHeroCombatComponent::TryApplyHitInWindow(AActor* Target, int32 WindowId, float& OutAppliedDamage) {
+    OutAppliedDamage = 0.0f;
+    if (!Runtime || !IsValid(Target) || Target == GetOwner() || !GetOwner() ||
+        !GetOwner()->HasAuthority() || !Target->HasAuthority()) return false;
+    auto It = Runtime->HitWindows.find(WindowId);
+    if (WindowId <= 0 || It == Runtime->HitWindows.end()) return false;
+    const auto Registration = webcity::CombatHitPolicy::register_target(It->second, Target->GetUniqueID());
+    if (Registration != webcity::HitRegistration::Registered) return false;
+    const float Damage = webcity::CombatHitPolicy::damage_for_window(It->second);
+    if (Damage <= 0.0f) return false;
+    OutAppliedDamage = UGameplayStatics::ApplyDamage(Target, Damage, GetOwner()->GetInstigatorController(),
+                                                      GetOwner(), UDamageType::StaticClass());
+    if (OutAppliedDamage > 0.0f) {
+        RegisterHeroHitAgainst(Target);
+        OnHeroDamageApplied.Broadcast(Target, OutAppliedDamage);
+        return true;
+    }
+    return false;
+}
+bool UHeroCombatComponent::TryApplyHitInActiveWindow(AActor* Target, float& OutAppliedDamage) {
+    return TryApplyHitInWindow(Target, GetActiveAttackHitWindowId(), OutAppliedDamage);
 }
