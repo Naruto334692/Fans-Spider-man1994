@@ -1,8 +1,11 @@
 #include "HeroCombatComponent.h"
 #include "HeroCombatPolicy.h"
 #include "CombatHitPolicy.h"
+#include "AerialComboPolicy.h"
 #include "HAL/PlatformTime.h"
 #include "GameFramework/Actor.h"
+#include "GameFramework/Character.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/DamageType.h"
 #include <algorithm>
@@ -13,6 +16,7 @@
 struct FHeroCombatRuntimeImpl {
     webcity::HeroCombatPolicy Policy;
     webcity::CombatState HeroState;
+    webcity::AerialComboState AerialCombo;
     TMap<TWeakObjectPtr<AActor>, webcity::CombatState> Targets;
     std::unordered_map<int32, webcity::AttackWindow> HitWindows;
     TArray<int32> WindowOrder;
@@ -187,10 +191,28 @@ bool UHeroCombatComponent::TryApplyHitInWindow(AActor* Target, int32 WindowId, f
     if (Registration != webcity::HitRegistration::Registered) return false;
     const float Damage = webcity::CombatHitPolicy::damage_for_window(It->second);
     if (Damage <= 0.0f) return false;
+    const bool bAerialAttack = It->second.type == webcity::AttackType::Aerial;
     OutAppliedDamage = UGameplayStatics::ApplyDamage(Target, Damage, GetOwner()->GetInstigatorController(),
                                                       GetOwner(), UDamageType::StaticClass());
     if (OutAppliedDamage > 0.0f) {
         RegisterHeroHitAgainst(Target);
+        if (bAerialAttack) {
+            const ACharacter* Character = Cast<ACharacter>(GetOwner());
+            const UCharacterMovementComponent* Movement = Character ? Character->GetCharacterMovement() : nullptr;
+            const bool bAirborne = Movement && Movement->IsFalling();
+            const webcity::AerialComboResult ComboResult = webcity::AerialComboPolicy::register_hit(
+                Runtime->AerialCombo, FHeroCombatRuntimeImpl::NowMs(), bAirborne);
+            EHeroAerialComboResult OutComboResult = EHeroAerialComboResult::Ignored;
+            switch (ComboResult) {
+                case webcity::AerialComboResult::Started: OutComboResult = EHeroAerialComboResult::Started; break;
+                case webcity::AerialComboResult::Continued: OutComboResult = EHeroAerialComboResult::Continued; break;
+                case webcity::AerialComboResult::Finisher: OutComboResult = EHeroAerialComboResult::Finisher; break;
+                default: break;
+            }
+            if (OutComboResult != EHeroAerialComboResult::Ignored) {
+                OnAerialComboChanged.Broadcast(static_cast<int32>(Runtime->AerialCombo.step), OutComboResult);
+            }
+        }
         OnHeroDamageApplied.Broadcast(Target, OutAppliedDamage);
         return true;
     }
@@ -198,4 +220,32 @@ bool UHeroCombatComponent::TryApplyHitInWindow(AActor* Target, int32 WindowId, f
 }
 bool UHeroCombatComponent::TryApplyHitInActiveWindow(AActor* Target, float& OutAppliedDamage) {
     return TryApplyHitInWindow(Target, GetActiveAttackHitWindowId(), OutAppliedDamage);
+}
+
+
+bool UHeroCombatComponent::BeginAerialCombo(int32 MaxSteps, int32 ComboTimeoutMs, int32 MinIntervalMs) {
+    if (!Runtime || !GetOwner() || !GetOwner()->HasAuthority() ||
+        MaxSteps < 2 || MaxSteps > 8 || ComboTimeoutMs < 250 || ComboTimeoutMs > 5000 ||
+        MinIntervalMs < 0 || MinIntervalMs > 1000 || MinIntervalMs >= ComboTimeoutMs) return false;
+    const bool bStarted = webcity::AerialComboPolicy::begin(Runtime->AerialCombo,
+        FHeroCombatRuntimeImpl::NowMs(), static_cast<uint32>(MaxSteps),
+        static_cast<uint32>(ComboTimeoutMs), static_cast<uint32>(MinIntervalMs));
+    if (bStarted) OnAerialComboChanged.Broadcast(0, EHeroAerialComboResult::Ignored);
+    return bStarted;
+}
+
+void UHeroCombatComponent::EndAerialCombo() {
+    if (!Runtime || (GetOwner() && !GetOwner()->HasAuthority())) return;
+    webcity::AerialComboPolicy::end(Runtime->AerialCombo);
+    OnAerialComboChanged.Broadcast(0, EHeroAerialComboResult::Ignored);
+}
+
+int32 UHeroCombatComponent::GetAerialComboStep() const {
+    return Runtime ? static_cast<int32>(webcity::AerialComboPolicy::current_step(
+        Runtime->AerialCombo, FHeroCombatRuntimeImpl::NowMs())) : 0;
+}
+
+bool UHeroCombatComponent::IsAerialComboActive() const {
+    return Runtime && webcity::AerialComboPolicy::is_active(
+        Runtime->AerialCombo, FHeroCombatRuntimeImpl::NowMs());
 }

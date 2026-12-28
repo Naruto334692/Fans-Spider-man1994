@@ -1,5 +1,12 @@
 # CHANGELOG — Web City Chronicles
 
+## v2.1 — aerial combo chains
+- Added portable C++17 AerialComboPolicy with bounded combo length, timeout, minimum inter-hit interval and finisher state.
+- Added Blueprint-facing BeginAerialCombo, EndAerialCombo, GetAerialComboStep, IsAerialComboActive and OnAerialComboChanged.
+- Aerial combo advances only after positive ApplyDamage from an Aerial hit window while the owner CharacterMovementComponent reports IsFalling.
+- Added guarded adapter patch script, static source validator and Russian integration guide.
+- Portable Release C++17 build, strict warnings, -fno-exceptions, CTest and ASan/UBSan tests pass; UE runtime remains unverified.
+
 ## v2.0 — combat hit windows and damage registration
 - Added portable C++17 CombatHitPolicy for Notify State-driven hit windows, damage scaling, per-window target de-duplication and target caps.
 - Added UHeroCombatHitWindowNotifyState and Blueprint-facing Begin/End/TryApply APIs in UHeroCombatComponent.

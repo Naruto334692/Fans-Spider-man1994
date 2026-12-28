@@ -2,6 +2,22 @@
 
 Unofficial fan-made Unreal Engine 5.3 source prototype for PC. Not an official Marvel product; protected character models, voices and music are not included.
 
+## Latest incremental update: v2.1 aerial combos
+
+The v2.1 patch adds portable C++17 `AerialComboPolicy` and Blueprint-facing aerial-combo control in `UHeroCombatComponent`. A chain advances only after positive `ApplyDamage` from an `Aerial` hit window while the owning `ACharacter` is falling. It exposes `BeginAerialCombo`, `EndAerialCombo`, `GetAerialComboStep`, `IsAerialComboActive` and `OnAerialComboChanged`. The default chain is four successful hits, 1400 ms timeout and 100 ms minimum interval. See `release/v2.1/`.
+
+Apply the v2.1 adapter to a v2.0-compatible checkout with the scripts in the v2.1 package:
+
+```bash
+python Scripts/apply_v21_aerial_combo.py
+python Scripts/validate_v21_aerial_combo.py
+cmake -S PrototypeModules/AerialComboPolicy -B build-aerial -DCMAKE_BUILD_TYPE=Release
+cmake --build build-aerial --parallel
+ctest --test-dir build-aerial --output-on-failure
+```
+
+The archive is an incremental source overlay, not a standalone Unreal project. Download `release/v2.1/WebCityChronicles_v2.1_aerial_combo.tar.xz` from this repository.
+
 ## Latest incremental update: v2.0 combat hit windows
 
 The v2.0 patch adds portable C++17 `CombatHitPolicy`, `UHeroCombatHitWindowNotifyState`, and Blueprint-callable damage-window APIs in `UHeroCombatComponent`. A Notify State opens/closes a bounded hit window; Blueprint trace/sweep code calls `TryApplyHitInActiveWindow`. Each target can be damaged at most once per window. `ApplyDamage` is authority-gated. See `Design/CombatHitWindows_v2.0_RU.md` and `release/v2.0/`.

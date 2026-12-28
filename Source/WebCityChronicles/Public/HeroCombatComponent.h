@@ -22,11 +22,20 @@ enum class EHeroAttackType : uint8 {
     Web UMETA(DisplayName="Web")
 };
 
+UENUM(BlueprintType)
+enum class EHeroAerialComboResult : uint8 {
+    Ignored UMETA(DisplayName="Ignored"),
+    Started UMETA(DisplayName="Started"),
+    Continued UMETA(DisplayName="Continued"),
+    Finisher UMETA(DisplayName="Finisher")
+};
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnHeroComboChanged, int32, ComboCount, EHeroCombatHitResult, Result);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnHeroCounterWindowOpened);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnHeroTargetControlApplied, AActor*, Target, float, DurationSeconds);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FOnHeroHitConnected, AActor*, Target, EHeroCombatHitResult, Result, int32, ComboCount);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnHeroDamageApplied, AActor*, Target, float, AppliedDamage);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnHeroAerialComboChanged, int32, ComboStep, EHeroAerialComboResult, Result);
 
 UCLASS(ClassGroup=(Gameplay), meta=(BlueprintSpawnableComponent))
 class WEBCITYCHRONICLES_API UHeroCombatComponent : public UActorComponent {
@@ -75,6 +84,15 @@ public:
     UFUNCTION(BlueprintCallable, Category="Combat|Hit Window")
     bool TryApplyHitInActiveWindow(AActor* Target, float& OutAppliedDamage);
 
+    UFUNCTION(BlueprintCallable, Category="Combat|Aerial Combo")
+    bool BeginAerialCombo(int32 MaxSteps = 4, int32 ComboTimeoutMs = 1400, int32 MinIntervalMs = 100);
+    UFUNCTION(BlueprintCallable, Category="Combat|Aerial Combo")
+    void EndAerialCombo();
+    UFUNCTION(BlueprintPure, Category="Combat|Aerial Combo")
+    int32 GetAerialComboStep() const;
+    UFUNCTION(BlueprintPure, Category="Combat|Aerial Combo")
+    bool IsAerialComboActive() const;
+
     UPROPERTY(BlueprintAssignable, Category="Combat|Events")
     FOnHeroComboChanged OnComboChanged;
     UPROPERTY(BlueprintAssignable, Category="Combat|Events")
@@ -91,6 +109,8 @@ public:
     FOnHeroTargetControlApplied OnStunApplied;
     UPROPERTY(BlueprintAssignable, Category="Combat|Events")
     FOnHeroDamageApplied OnHeroDamageApplied;
+    UPROPERTY(BlueprintAssignable, Category="Combat|Events")
+    FOnHeroAerialComboChanged OnAerialComboChanged;
 private:
     TUniquePtr<FHeroCombatRuntimeImpl> Runtime;
 };
