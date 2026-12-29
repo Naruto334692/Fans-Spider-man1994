@@ -1,5 +1,16 @@
 # CHANGELOG — Web City Chronicles
 
+## v2.4 — enemy squad tactics
+- Added portable C++17 EnemySquadPolicy for deterministic group-level attack-slot allocation.
+- Added a default two-new-attacker budget, bounded queued-attack delay and one flanker slot.
+- Added attack prioritization by boss phase telegraph, threat priority, distance and stable member ID.
+- Preserved committed in-progress attacks without retriggering; stun/death still interrupt.
+- Added Flank, RangedSupport, Guard, Recover, Retreat and Reposition decisions.
+- Added Blueprint-facing UEnemySquadTacticsSubsystem for batch calls from Behavior Tree/StateTree/squad manager.
+- Added Release, strict-warning, -fno-exceptions, CTest, ASan/UBSan and portable/Unreal source-parity checks.
+- Portable and sanitizer CTest: 1/1 PASS; static adapter checks PASS.
+- Unreal UHT/UBT/PIE, BT/StateTree runtime and Windows packaging remain unverified.
+
 ## v2.3 — enemy combat AI and boss phases
 - Added portable C++17 EnemyCombatAIPolicy for four archetypes and eight tactical decisions: wait, recover, block, dodge, counter, attack, reposition and retreat.
 - Added attack/defense cooldowns, stamina-cost/recovery outputs, line-of-sight and range handling, stun recovery, airborne tracking and monotonic-clock validation.
