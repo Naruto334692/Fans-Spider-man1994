@@ -2,15 +2,29 @@
 
 Unofficial fan-made Unreal Engine 5.3 source prototype for PC. Not an official Marvel product; protected character models, voices and music are not included.
 
-## Latest incremental update: v2.3 enemy combat AI
+## Latest incremental update: v2.4 enemy squad tactics
 
-The v2.3 source overlay adds portable C++17 EnemyCombatAIPolicy and the Blueprint-facing UEnemyCombatAIComponent. Four archetypes are supported: Grunt, Ranged, Bruiser and Boss. The policy chooses Wait, Recover, Block, Dodge, Counter, Attack, Reposition or Retreat using distance, line of sight, hero attack telegraph/active state, threat type, stun, airborne state, health and stamina. Bosses use three health phases (66% and 33% thresholds) with phase-specific attack telegraphs and cooldowns. The component has no per-frame Tick; call EvaluateCombatDecision from a Behavior Tree Service or StateTree task and execute the returned decision in your AI Controller/Blueprint. See Design/EnemyCombatAI_v2.3_RU.md and release/v2.3/.
+The v2.4 patch adds portable C++17 `EnemySquadPolicy` and the Blueprint-facing `UEnemySquadTacticsSubsystem`. It coordinates attack slots for Grunt, Ranged, Bruiser and Boss members, queues excess attackers, selects flank/support roles and preserves attacks already in progress. It does not execute movement, Montages, stamina consumption or damage; Behavior Tree/StateTree/AI Controller logic must execute those decisions.
 
-The verified v2.3 ZIP and TAR.XZ source-overlay archives are provided with the v2.3 delivery. Compare their SHA-256 values with release/v2.3/SHA256SUMS. The archives contain the v2.2 enemy reaction patch plus v2.3 AI files. They are incremental overlays, not a standalone Unreal project or executable. Movement, stamina, montage playback and attacks are executed by Blueprint/AI Controller; UHT/UBT, BT/StateTree runtime and Windows packaging are not verified.
+Build the portable module from `PrototypeModules/EnemySquadPolicy`:
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
+
+See `Design/EnemySquadTactics_v2.4_RU.md` for the Blueprint and Behavior Tree/StateTree handoff. The local delivery includes ZIP/TAR.XZ incremental overlays with SHA-256 checksums; binary assets are not committed in the GitHub release folder.
+
+## v2.3 enemy combat AI and boss phases
+
+The v2.3 source overlay defines portable C++17 EnemyCombatAIPolicy and the Blueprint-facing UEnemyCombatAIComponent. Four archetypes are supported: Grunt, Ranged, Bruiser and Boss. The policy chooses Wait, Recover, Block, Dodge, Counter, Attack, Reposition or Retreat using distance, line of sight, hero attack telegraph/active state, threat type, stun, airborne state, health and stamina. Bosses use three health phases (66% and 33% thresholds) with phase-specific attack telegraphs and cooldowns. See Design/EnemyCombatAI_v2.3_RU.md and release/v2.3/.
+
+The historical v2.3 archive mirror was removed from the current branch after a reconstruction failed XZ/SHA-256 verification. Do not treat the old parts as a validated executable source archive. The v2.4 patch is an additive change over the current repository state and does not replace v2.3 code.
 
 ## v2.2 enemy reactions
 
-The v2.2 patch adds portable C++17 EnemyReactionPolicy for Flinch, HeavyStagger, AirLaunch, WebBind and Knockdown. Reaction selection runs after positive server-authoritative ApplyDamage and considers attack type, airborne targets and the Boss actor tag. The Blueprint event OnHeroEnemyReactionRequested carries bounded stun/knockback values and an animation-interruption flag; UHeroCombatAnimationComponent selects configurable enemy reaction Montages. Blueprint owns actual LaunchCharacter movement so AI/root motion/arena limits can be respected. See Design/EnemyReactions_v2.2_RU.md and release/v2.2/.
+The v2.2 patch adds portable C++17 EnemyReactionPolicy for Flinch, HeavyStagger, AirLaunch, WebBind and Knockdown. Reaction selection runs after positive server-authoritative ApplyDamage and considers attack type, airborne targets and the Boss actor tag. See Design/EnemyReactions_v2.2_RU.md and release/v2.2/.
 
 ## v2.1 aerial combos
 
