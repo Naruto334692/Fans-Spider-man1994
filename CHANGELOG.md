@@ -1,5 +1,13 @@
 # CHANGELOG — Web City Chronicles
 
+## v2.3 — enemy combat AI and boss phases
+- Added portable C++17 EnemyCombatAIPolicy for four archetypes and eight tactical decisions: wait, recover, block, dodge, counter, attack, reposition and retreat.
+- Added attack/defense cooldowns, stamina-cost/recovery outputs, line-of-sight and range handling, stun recovery, airborne tracking and monotonic-clock validation.
+- Added three boss health phases with phase-specific telegraphs, cooldowns and committed-attack counters.
+- Added Blueprint-facing UEnemyCombatAIComponent; no per-frame tick, direct movement or attack side-effects are performed by the policy adapter.
+- Added safe idempotent mirror installer, static validator, patcher fixture tests and Russian Behavior Tree/StateTree integration guide.
+- Portable C++17 Release, strict warnings, -fno-exceptions, CTest, ASan/UBSan, v2.2 reaction-policy regression, and patcher/static checks pass; Unreal runtime remains unverified.
+
 ## v2.2 — enemy reactions and animation routing
 - Added portable C++17 EnemyReactionPolicy for flinch, heavy stagger, aerial launch, web bind and knockdown selection.
 - Reaction selection is gated by positive confirmed damage and considers attack class, target airborne state and Boss actor tag.
