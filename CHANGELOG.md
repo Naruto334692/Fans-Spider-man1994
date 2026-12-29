@@ -1,5 +1,13 @@
 # CHANGELOG — Web City Chronicles
 
+## v2.2 — enemy reactions and animation routing
+- Added portable C++17 EnemyReactionPolicy for flinch, heavy stagger, aerial launch, web bind and knockdown selection.
+- Reaction selection is gated by positive confirmed damage and considers attack class, target airborne state and Boss actor tag.
+- Added bounded stun/knockback parameters and Blueprint event OnHeroEnemyReactionRequested.
+- Added configurable enemy reaction Montage slots and reaction-specific montage interruption.
+- Knockback is exposed as a scalar to enemy Blueprint movement logic; the adapter does not apply generic physics impulses.
+- Release/strict-warning/no-exceptions build, CTest, ASan/UBSan and patcher fixture/static validation pass; Unreal runtime remains unverified.
+
 ## v2.1 — aerial combo chains
 - Added portable C++17 AerialComboPolicy with bounded combo length, timeout, minimum inter-hit interval and finisher state.
 - Added Blueprint-facing BeginAerialCombo, EndAerialCombo, GetAerialComboStep, IsAerialComboActive and OnAerialComboChanged.

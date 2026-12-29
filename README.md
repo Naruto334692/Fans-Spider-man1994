@@ -2,6 +2,12 @@
 
 Unofficial fan-made Unreal Engine 5.3 source prototype for PC. Not an official Marvel product; protected character models, voices and music are not included.
 
+## Latest incremental update: v2.2 enemy reactions
+
+The v2.2 patch adds portable C++17 EnemyReactionPolicy for Flinch, HeavyStagger, AirLaunch, WebBind and Knockdown. Reaction selection runs after positive server-authoritative ApplyDamage and considers attack type, airborne targets and the Boss actor tag. The Blueprint event OnHeroEnemyReactionRequested carries bounded stun/knockback values and an animation-interruption flag; UHeroCombatAnimationComponent selects configurable enemy reaction Montages. Blueprint owns actual LaunchCharacter movement so AI/root motion/arena limits can be respected. See Design/EnemyReactions_v2.2_RU.md and release/v2.2/.
+
+Download the incremental archive: release/v2.2/WebCityChronicles_v2.2_enemy_reactions.tar.xz. Extract at the repository root, then run Scripts/apply_v22_reactions.py, Scripts/validate_v22_reactions.py and Scripts/test_v22_patcher.py. Build/test PrototypeModules/EnemyReactionPolicy with CMake. The archive is not a standalone Unreal project or executable.
+
 ## Latest incremental update: v2.1 aerial combos
 
 The v2.1 patch adds portable C++17 `AerialComboPolicy` and Blueprint-facing aerial-combo control in `UHeroCombatComponent`. A chain advances only after positive `ApplyDamage` from an `Aerial` hit window while the owning `ACharacter` is falling. It exposes `BeginAerialCombo`, `EndAerialCombo`, `GetAerialComboStep`, `IsAerialComboActive` and `OnAerialComboChanged`. The default chain is four successful hits, 1400 ms timeout and 100 ms minimum interval. See `release/v2.1/`.
