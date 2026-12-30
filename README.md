@@ -11,7 +11,7 @@ Portable C++17 `TerrainAlgorithms` includes deterministic Bridson Poisson-disk s
 Run both portable test suites and static Unreal adapter checks:
 
 ```bash
-./run_tests_v2.6.sh
+bash run_tests_v2.6.sh
 ```
 
 This is source/integration work, not a finished rendering/physics content package: actual Unreal materials, Chaos/Groom/Niagara assets, GPU profiling and project packaging are not verified in this repository snapshot.
