@@ -21,3 +21,13 @@ jobs:
         run: cmake --build build/v2.8 --parallel
       - name: Run regression tests
         run: ctest --test-dir build/v2.8 --output-on-failure
+
+      - name: Package cumulative repository source
+        run: git archive --format=zip --output=web-city-chronicles-v2.8-source.zip HEAD
+      - name: Upload source archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-city-chronicles-v2.8-source
+          path: web-city-chronicles-v2.8-source.zip
+          if-no-files-found: error
+          retention-days: 30
