@@ -29,9 +29,21 @@ void catalog_and_renderer_cadence() {
     const auto* ssr=find(r,115,WorldFeature::ScreenSpaceReflections);
     const auto* cloth=find(r,101,WorldFeature::Cloth);
     const auto* asphalt=find(r,105,WorldFeature::Asphalt);
+    const auto* shadows=find(r,116,WorldFeature::CubeShadowMaps);
+    const auto* dof=find(r,118,WorldFeature::DepthOfField);
+    const auto* erosion=find(r,119,WorldFeature::HydraulicErosion);
+    const auto* poisson=find(r,120,WorldFeature::PoissonDiskSampling);
+    const auto* shell=find(r,122,WorldFeature::ShellFur);
+    const auto* bt=find(r,124,WorldFeature::BehaviorTree);
     CHECK(ssr && ssr->enabled && ssr->update_interval_ms==0);
     CHECK(asphalt && asphalt->enabled && asphalt->update_interval_ms==0);
     CHECK(cloth && cloth->enabled && cloth->update_interval_ms==16);
+    CHECK(shadows && shadows->enabled && shadows->update_interval_ms==0);
+    CHECK(dof && dof->enabled && dof->update_interval_ms==0);
+    CHECK(erosion && erosion->enabled && erosion->update_interval_ms==0);
+    CHECK(poisson && poisson->enabled && poisson->update_interval_ms==0);
+    CHECK(shell && shell->enabled && shell->update_interval_ms==0);
+    CHECK(bt && bt->enabled && bt->update_interval_ms==33);
 }
 void budget_caps() {
     std::vector<WorldFeatureRequest> v{req(1,WorldFeature::ScreenSpaceReflections),req(2,WorldFeature::Cloth),
