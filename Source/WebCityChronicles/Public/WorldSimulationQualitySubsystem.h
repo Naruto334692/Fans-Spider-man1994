@@ -9,7 +9,9 @@ enum class EWorldSimulationFeature : uint8
 {
     InteriorMapping, Cloth, Skin, Grass, Hair, Asphalt, Clouds, Leaves, Flowers,
     Scales, EnemyQuality, Aerodynamics, BallPhysics, ActionPhysics,
-    EnvironmentPhysics, ScreenSpaceReflections
+    EnvironmentPhysics, ScreenSpaceReflections, CubeShadowMaps, MaterialPointMethod,
+    DepthOfField, HydraulicErosion, PoissonDiskSampling, GaitBlending,
+    ShellFur, SoftParticles, BehaviorTree
 };
 UENUM(BlueprintType)
 enum class EWorldSimulationQuality : uint8 { Off, Low, Medium, High, Ultra };
@@ -48,6 +50,15 @@ struct FWorldSimulationActorInput
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bActionPhysics = false;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bEnvironmentPhysics = false;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bScreenSpaceReflections = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bCubeShadowMaps = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bMaterialPointMethod = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bDepthOfField = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bHydraulicErosion = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bPoissonDiskSampling = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bGaitBlending = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bShellFur = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bSoftParticles = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bBehaviorTree = false;
 };
 USTRUCT(BlueprintType)
 struct FWorldSimulationBudgetInput
