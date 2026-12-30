@@ -1,5 +1,15 @@
 # CHANGELOG — Web City Chronicles
 
+## v2.5 — world visuals and physics budget
+- Added portable C++17 WorldSimulationPolicy for 16 visual/material and secondary-simulation feature requests.
+- Added Blueprint-facing UWorldSimulationQualitySubsystem for batched quality scheduling.
+- Added Off/Low/Medium/High/Ultra tiers, estimated cost units, active-feature caps and distance-based update cadence.
+- Added deterministic priority by gameplay-critical status, visibility, on-screen state, projected size, importance, actor class and stable IDs.
+- Added quality fallback before skipping optional effects, renderer-owned cadence for SSR/interior mapping/material passes, and fail-closed validation.
+- Kept authoritative gameplay collision/rigid-body physics separate from optional visual and secondary-effect budgets.
+- Added GCC/Clang strict-warning, no-exceptions, CTest, ASan/UBSan and static adapter/source parity checks.
+- Portable tests and sanitizer CTest: PASS; Unreal integration remains unverified.
+
 ## v2.4 — enemy squad tactics
 - Added portable C++17 EnemySquadPolicy for deterministic group-level attack-slot allocation.
 - Added a default two-new-attacker budget, bounded queued-attack delay and one flanker slot.
