@@ -2,7 +2,19 @@
 
 Unofficial fan-made Unreal Engine 5.3 source prototype for PC. Not an official Marvel product; protected character models, voices and music are not included.
 
-## Latest incremental update: v2.4 enemy squad tactics
+## Latest incremental update: v2.5 world visuals and physics budget
+
+The v2.5 patch adds portable C++17 `WorldSimulationPolicy` plus Blueprint-facing `UWorldSimulationQualitySubsystem`. It schedules quality and update cadence for interior mapping, cloth, skin shading, grass, hair, asphalt, clouds, leaves, flowers, scales, enemy presentation quality, aerodynamic effects, ball/action/environment secondary physics and screen-space reflections. It uses distance, projected size, visibility, importance and gameplay-critical priority, degrading quality before skipping optional effects. This is a quality/budget scheduler, not a replacement for Unreal shaders, SSR, Chaos, Groom, Niagara or authoritative collision simulation. See `Design/WorldVisualsAndPhysics_v2.5_RU.md` and `release/v2.5/`.
+
+Build the portable module from `PrototypeModules/WorldSimulationPolicy`:
+
+```bash
+cmake -S PrototypeModules/WorldSimulationPolicy -B build-world-sim -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+cmake --build build-world-sim --parallel
+ctest --test-dir build-world-sim --output-on-failure
+```
+
+## v2.4 enemy squad tactics
 
 The v2.4 patch adds portable C++17 `EnemySquadPolicy` and the Blueprint-facing `UEnemySquadTacticsSubsystem`. It coordinates attack slots for Grunt, Ranged, Bruiser and Boss members, queues excess attackers, selects flank/support roles and preserves attacks already in progress. It does not execute movement, Montages, stamina consumption or damage; Behavior Tree/StateTree/AI Controller logic must execute those decisions.
 
