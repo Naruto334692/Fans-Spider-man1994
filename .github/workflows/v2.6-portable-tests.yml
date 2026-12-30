@@ -1,0 +1,29 @@
+name: Web City Chronicles v2.6 portable tests
+
+on:
+  push:
+    branches:
+      - main
+      - feature/advanced-rendering-terrain-v2.6
+  pull_request:
+    branches: [main]
+
+jobs:
+  portable-cpp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure world feature policy
+        run: cmake -S PrototypeModules/WorldSimulationPolicy -B build/world-policy -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+      - name: Build world feature policy
+        run: cmake --build build/world-policy --parallel
+      - name: Test world feature policy
+        run: ctest --test-dir build/world-policy --output-on-failure
+      - name: Configure terrain algorithms
+        run: cmake -S PrototypeModules/TerrainAlgorithms -B build/terrain -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+      - name: Build terrain algorithms
+        run: cmake --build build/terrain --parallel
+      - name: Test terrain algorithms
+        run: ctest --test-dir build/terrain --output-on-failure
+      - name: Static Unreal source/adapter validation
+        run: python3 Scripts/validate_v26_terrain.py
