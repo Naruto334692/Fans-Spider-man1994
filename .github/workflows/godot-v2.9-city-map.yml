@@ -26,3 +26,18 @@ jobs:
           python-version: "3.12"
       - name: Validate Godot city map data
         run: python Tools/validate_godot_city_map.py
+      - name: Download Godot 4.8 Stable
+        run: |
+          curl --fail --location --silent --show-error \
+            "https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip" \
+            --output /tmp/godot-4.8.zip
+          echo "3b56f9fe8f0ea24c9af9ed820d6f7897664aef4aa0fba5fa8cfc2ed6022782bba1a7a1ca69b940e680b0e942b3e154c651db1609c9eb9c96f31f2fad8352193b  /tmp/godot-4.8.zip" | sha512sum --check
+          unzip -q /tmp/godot-4.8.zip -d /tmp/godot-4.8
+          chmod +x /tmp/godot-4.8/Godot_v4.8-stable_linux.x86_64
+          echo "/tmp/godot-4.8" >> "$GITHUB_PATH"
+      - name: Verify Godot version
+        run: Godot_v4.8-stable_linux.x86_64 --headless --version
+      - name: Import project and parse editor scripts
+        run: Godot_v4.8-stable_linux.x86_64 --headless --editor --path GodotProject --quit
+      - name: Start main scene headlessly
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path GodotProject --quit-after 3
