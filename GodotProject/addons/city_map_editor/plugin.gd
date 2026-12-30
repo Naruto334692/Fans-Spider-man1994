@@ -60,6 +60,4 @@ func _on_file_selected(path: String) -> void:
 	if result.get("ok", false):
 		_status.text = "PASS: карта корректна. Файл: %s" % path
 	else:
-		_status.text = "ОШИБКИ:
-%s" % "
-".join(result.get("errors", []))
+		_status.text = "ОШИБКИ:\n%s" % "\n".join(result.get("errors", []))
