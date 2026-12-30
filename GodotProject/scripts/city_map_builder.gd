@@ -1,9 +1,11 @@
+@tool
 class_name CityMapBuilder
 extends Node3D
 
 
 func build_from_document(data: Dictionary) -> void:
 	_build_roads(data.get("roads", []))
+	_build_sidewalks(data.get("roads", []))
 	_build_buildings(data.get("buildings", []))
 	_build_trees(data.get("foliage", []))
 	_build_props(data.get("props", []))
@@ -34,6 +36,34 @@ func _build_roads(roads: Array) -> void:
 			mesh_instance.rotation.y = -atan2(delta.z, delta.x)
 			mesh_instance.material_override = _make_material(Color(0.12, 0.14, 0.16), 0.92)
 			add_child(mesh_instance)
+
+
+func _build_sidewalks(roads: Array) -> void:
+	for road in roads:
+		var points: Array = road.get("polyline", [])
+		var sidewalk_width := float(road.get("sidewalkWidthMeters", 0.0))
+		if sidewalk_width <= 0.0:
+			continue
+		for index in range(points.size() - 1):
+			var start: Vector3 = _map_position(points[index], 0.09)
+			var finish: Vector3 = _map_position(points[index + 1], 0.09)
+			var delta := finish - start
+			var segment_length := Vector2(delta.x, delta.z).length()
+			if segment_length <= 0.01:
+				continue
+
+			var lateral := Vector3(-delta.z, 0.0, delta.x).normalized()
+			for side in [-1.0, 1.0]:
+				var sidewalk := MeshInstance3D.new()
+				sidewalk.name = "Sidewalk_%s_%d_%s" % [road.get("id", "unnamed"), index, str(side)]
+				var mesh := BoxMesh.new()
+				mesh.size = Vector3(segment_length, 0.16, sidewalk_width)
+				sidewalk.mesh = mesh
+				var offset := lateral * (float(road.get("widthMeters", 8.0)) * 0.5 + sidewalk_width * 0.5) * side
+				sidewalk.position = (start + finish) * 0.5 + offset
+				sidewalk.rotation.y = -atan2(delta.z, delta.x)
+				sidewalk.material_override = _make_material(Color(0.34, 0.36, 0.38), 0.88)
+				add_child(sidewalk)
 
 
 func _build_buildings(buildings: Array) -> void:
