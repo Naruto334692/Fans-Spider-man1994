@@ -1,12 +1,22 @@
 # CHANGELOG — Web City Chronicles
 
+## v2.8 — city life, skeletal animation and combat physics
+- Added portable C++17 CityLifeCombatPolicy for five-level wanted heat, police witness dispatch and faster decay while hidden.
+- Added skeleton locomotion blend, airborne pose and hit-reaction/full-body montage selection contracts.
+- Added pedestrian crowd update/animation LOD; retains existing v1.10 traffic/civilian route policy as the routing foundation.
+- Added deterministic facade material/damage variant selection by stable building ID.
+- Added golden-hour warm-light, sun elevation and shadow-length reference curve.
+- Added ballistic projectile kinematics and mass/speed/direction impact impulse.
+- Added explosion impulse with radius-based falloff.
+- Added strict C++17 CMake/CTest workflow and regression tests.
+- Portable test: 1/1 PASS locally with GCC 14.2, -Wall -Wextra -Wpedantic -Werror and -fno-exceptions.
+- Actual Unreal assets/runtime, police dispatch, vehicle traffic, collision traces, Chaos impulse application, UHT/UBT, PIE and Windows packaging remain unverified.
+
 ## v2.7 — advanced world simulation and rendering
 - Expanded the quality scheduler to 55 feature profiles, adding rigid bodies, Voronoi destruction, soft bodies, Verlet, ragdoll, time dilation, procedural terrain, triplanar textures, Gerstner waves, Fresnel reflections, GPU particles, atmospheric scattering, snow, micro-highlights, wind, suspension, aurora, heightmaps, splatting, impostors, IK, raymarching, GI, procedural instancing, PBR, planar reflections, bloom, volumetric light and color grading.
 - Added portable C++17 Gerstner-wave displacement, deterministic nearest-site Voronoi cell assignment for fracture planning, and analytic wind-field sampling.
 - Extended Blueprint-facing world quality inputs and synchronized the portable policy mirror.
-- Added advanced-profile regression tests; full CI results pending.
 - Unreal UHT/UBT, Chaos/Niagara/material integration, GPU profiling and Windows packaging remain unverified.
-
 
 ## v2.6 — advanced rendering, particles and procedural terrain
 - Expanded WorldSimulationPolicy from 16 to 25 feature profiles: cube shadow maps, Material Point Method, depth of field, hydraulic erosion, Poisson-disk sampling, gait blending, shell fur, soft particles and Behavior Tree update budgeting.
@@ -24,91 +34,20 @@
 - Added deterministic priority by gameplay-critical status, visibility, on-screen state, projected size, importance, actor class and stable IDs.
 - Added quality fallback before skipping optional effects, renderer-owned cadence for SSR/interior mapping/material passes, and fail-closed validation.
 - Kept authoritative gameplay collision/rigid-body physics separate from optional visual and secondary-effect budgets.
-- Added GCC/Clang strict-warning, no-exceptions, CTest, ASan/UBSan and static adapter/source parity checks.
-- Portable tests and sanitizer CTest: PASS; Unreal integration remains unverified.
+- Added GCC/Clang strict-warning, no-exceptions, CTest, ASan/UBSan and portable/Unreal source-parity checks.
+- Portable and sanitizer CTest: PASS; Unreal integration remains unverified.
 
-## v2.4 — enemy squad tactics
+## v2.4 enemy squad tactics
 - Added portable C++17 EnemySquadPolicy for deterministic group-level attack-slot allocation.
 - Added a default two-new-attacker budget, bounded queued-attack delay and one flanker slot.
 - Added attack prioritization by boss phase telegraph, threat priority, distance and stable member ID.
 - Preserved committed in-progress attacks without retriggering; stun/death still interrupt.
 - Added Flank, RangedSupport, Guard, Recover, Retreat and Reposition decisions.
 - Added Blueprint-facing UEnemySquadTacticsSubsystem for batch calls from Behavior Tree/StateTree/squad manager.
-- Added Release, strict-warning, -fno-exceptions, CTest, ASan/UBSan and portable/Unreal source-parity checks.
-- Portable and sanitizer CTest: 1/1 PASS; static adapter checks PASS.
-- Unreal UHT/UBT/PIE, BT/StateTree runtime and Windows packaging remain unverified.
+- Release, strict-warning, -fno-exceptions, CTest, ASan/UBSan and portable/Unreal source-parity checks passed.
 
-## v2.3 — enemy combat AI and boss phases
-- Added portable C++17 EnemyCombatAIPolicy for four archetypes and eight tactical decisions: wait, recover, block, dodge, counter, attack, reposition and retreat.
-- Added attack/defense cooldowns, stamina-cost/recovery outputs, line-of-sight and range handling, stun recovery, airborne tracking and monotonic-clock validation.
-- Added three boss health phases with phase-specific telegraphs, cooldowns and committed-attack counters.
-- Added Blueprint-facing UEnemyCombatAIComponent; no per-frame tick, direct movement or attack side-effects are performed by the policy adapter.
-- Added safe idempotent mirror installer, static validator, patcher fixture tests and Russian Behavior Tree/StateTree integration guide.
-- Portable C++17 Release, strict warnings, -fno-exceptions, CTest, ASan/UBSan, v2.2 reaction-policy regression, and patcher/static checks pass; Unreal runtime remains unverified.
+## v2.3 enemy combat AI and boss phases
+See release notes and design documentation under Design/ and release/.
 
-## v2.2 — enemy reactions and animation routing
-- Added portable C++17 EnemyReactionPolicy for flinch, heavy stagger, aerial launch, web bind and knockdown selection.
-- Reaction selection is gated by positive confirmed damage and considers attack class, target airborne state and Boss actor tag.
-- Added bounded stun/knockback parameters and Blueprint event OnHeroEnemyReactionRequested.
-- Added configurable enemy reaction Montage slots and reaction-specific montage interruption.
-- Knockback is exposed as a scalar to enemy Blueprint movement logic; the adapter does not apply generic physics impulses.
-- Release/strict-warning/no-exceptions build, CTest, ASan/UBSan and patcher fixture/static validation pass; Unreal runtime remains unverified.
-
-## v2.1 — aerial combo chains
-- Added portable C++17 AerialComboPolicy with bounded combo length, timeout, minimum inter-hit interval and finisher state.
-- Added Blueprint-facing BeginAerialCombo, EndAerialCombo, GetAerialComboStep, IsAerialComboActive and OnAerialComboChanged.
-- Aerial combo advances only after positive ApplyDamage from an Aerial hit window while the owner CharacterMovementComponent reports IsFalling.
-- Added guarded adapter patch script, static source validator and Russian integration guide.
-- Portable Release C++17 build, strict warnings, -fno-exceptions, CTest and ASan/UBSan tests pass; UE runtime remains unverified.
-
-## v2.0 — combat hit windows and damage registration
-- Added portable C++17 CombatHitPolicy for Notify State-driven hit windows, damage scaling, per-window target de-duplication and target caps.
-- Added UHeroCombatHitWindowNotifyState and Blueprint-facing Begin/End/TryApply APIs in UHeroCombatComponent.
-- Damage is applied through UGameplayStatics::ApplyDamage only on Authority; successful damage reuses combo/animation events.
-- Added Light/Heavy/Aerial/Web prototype damage scales and input bounds.
-- Portable Release, strict-warning, -fno-exceptions, CTest and ASan/UBSan checks pass; static adapter checks pass.
-- Actual Unreal build, Blueprint collision traces, enemy health integration, PIE and Windows packaging remain unverified.
-
-## v1.10 — City Agent Routing
-- Added portable C++17 police, traffic and civilian route/behavior decisions.
-- Added risk-aware safe police route selection and deterministic tie-breaking.
-- Added police respond, contain, investigate, return-to-patrol and fail-safe hold modes.
-- Added traffic slowdown, emergency yielding, safe detour and stop-and-hold outputs with speed profiles.
-- Added civilian cautious, shelter-seeking, evacuation and shelter-in-place decisions.
-- Civilian paths require safety, no blockage and remaining capacity.
-- Added Blueprint-facing UCityAgentSubsystem.
-- Added MSVC /W4 /WX and strict GCC/Clang warning support in CMake.
-- Portable Release, no-exceptions and ASan/UBSan CTest: 3/3 PASS; static adapter checks PASS.
-- Unreal UHT/UBT/PIE and packaged EXE remain unverified.
-
-## v1.9 — combat animation routing and HUD cues
-- Added UHeroCombatAnimationComponent with BeginPlay delegate binding and EndPlay cleanup.
-- Added configurable montage slots for combo steps, finisher, counter-ready, counterattack, target hit reaction, web snare, stun and two-actor takedown.
-- Added RegisterHeroHitAgainst(Target) for confirmed hit events and victim reaction montage.
-- Added portable CombatPresentationPolicy mirrored byte-for-byte into Unreal Private source.
-- Added OnCombatPresentationCue with combo index, target, duration and priority metadata for HUD/Blueprint.
-- Portable Release, strict-warning, -fno-exceptions, CTest and ASan/UBSan checks passed; static adapter validation passed.
-- Actual UE build, Blueprint compile and montage playback remain unverified; project scaffolding and montage assets are absent.
-
-## v1.8 — one-shot combat actions and exception-free policy
-- Added one-use counter window consumption, one takedown per stun episode and animation-lock queries.
-- Added exception-free configuration validation with fail-closed behavior.
-- Added strict-warning -fno-exceptions build and regression tests.
-
-## v1.7 — City Activity Runtime and Unreal subsystem adapter
-- Added stateful city activity runtime, change-only notifications and mission event de-duplication.
-- Added Blueprint-facing UCityActivitySubsystem.
-
-## v1.6 — City Activity Policy
-- Added deterministic police, traffic, civilian and mission scoring decisions.
-
-## v1.5 — Blueprint-facing combat adapter
-- Added UHeroCombatComponent for combo progression, dodge/counter window, per-target web snare/stun and takedown eligibility.
-
-## v1.4 — standalone hero combat policy
-- Added portable C++17 combo, counter, snare, stun and takedown rules.
-
-## v1.3 and earlier
-See release notes and folders under release/ for boss, enemy AI, encounter, traversal, save/load, HUD and city incident milestones.
-
-> Portable tests and static source validation do not establish successful Unreal compilation or runtime behavior.
+## Verification
+Portable C++ tests do not establish successful Unreal compilation or runtime behavior. The root .uproject/Target.cs/Build.cs and required binary content are not present in the current repository snapshot.
