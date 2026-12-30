@@ -1,0 +1,23 @@
+name: Web City Chronicles v2.8 portable checks
+on:
+  push:
+    branches: [main, feature/city-life-combat-v2.8]
+    paths:
+      - 'PrototypeModules/CityLifeCombatPolicy/**'
+      - '.github/workflows/v2.8-city-life-combat.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'PrototypeModules/CityLifeCombatPolicy/**'
+      - '.github/workflows/v2.8-city-life-combat.yml'
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S PrototypeModules/CityLifeCombatPolicy -B build/v2.8 -DCMAKE_BUILD_TYPE=Release
+      - name: Build strict C++17
+        run: cmake --build build/v2.8 --parallel
+      - name: Run regression tests
+        run: ctest --test-dir build/v2.8 --output-on-failure
