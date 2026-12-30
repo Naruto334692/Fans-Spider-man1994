@@ -12,8 +12,8 @@ func _ready() -> void:
 	var camera := Camera3D.new()
 	camera.name = "PreviewCamera"
 	camera.position = Vector3(155.0, 105.0, -185.0)
-	camera.look_at(Vector3(67.5, 0.0, -67.5), Vector3.UP)
 	add_child(camera)
+	camera.look_at(Vector3(67.5, 0.0, -67.5), Vector3.UP)
 	camera.current = true
 
 	var result: Dictionary = CityMapDocument.load_json(SAMPLE_MAP_PATH)
