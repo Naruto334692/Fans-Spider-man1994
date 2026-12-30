@@ -15,7 +15,8 @@ WantedDecision evaluateWanted(const WantedInput& in) noexcept {
 ImpactResult evaluateImpact(const ImpactInput& in) noexcept {
  ImpactResult out{}; if(!finite(in.massKg)||!finite(in.speedMps)||!finite(in.scale)||in.massKg<=0||in.speedMps<0||in.scale<0) return out;
  const double n=std::sqrt(in.directionX*in.directionX+in.directionY*in.directionY+in.directionZ*in.directionZ);
- if(!finite(n)||n<1e-9) return out; out.magnitudeNs=in.massKg*in.speedMps*in.scale;
+ if(!finite(n)||n<1e-9) return out;
+ out.magnitudeNs=in.massKg*in.speedMps*in.scale;
  out.impulseNs={in.directionX/n*out.magnitudeNs,in.directionY/n*out.magnitudeNs,in.directionZ/n*out.magnitudeNs}; out.valid=finite(out.magnitudeNs); return out;
 }
 ImpactResult evaluateExplosion(const ExplosionInput& in,const Vec3& dir) noexcept {
@@ -44,11 +45,15 @@ ProjectileResult evaluateProjectile(const ProjectileInput& in) noexcept {
 }
 CrowdDecision evaluateCrowd(const CrowdInput& in) noexcept {
  if(!finite(in.distanceM)||in.distanceM<0) return {};
- if(in.inCombat) return {16,true,true}; if(in.distanceM<15.0&&in.visible) return {33,true,true};
- if(in.distanceM<60.0) return {100,true,false}; if(in.distanceM<150.0) return {250,true,false}; return {1000,false,false};
+ if(in.inCombat) return {16,true,true};
+ if(in.distanceM<15.0&&in.visible) return {33,true,true};
+ if(in.distanceM<60.0) return {100,true,false};
+ if(in.distanceM<150.0) return {250,true,false};
+ return {1000,false,false};
 }
 FacadeVariant selectFacadeVariant(std::uint32_t id,std::uint8_t materials,std::uint8_t damage) noexcept {
- if(!materials||!damage) return {}; std::uint32_t x=id; x^=x>>16U; x*=0x7feb352dU; x^=x>>15U; x*=0x846ca68bU; x^=x>>16U;
+ if(!materials||!damage) return {};
+ std::uint32_t x=id; x^=x>>16U; x*=0x7feb352dU; x^=x>>15U; x*=0x846ca68bU; x^=x>>16U;
  return {static_cast<std::uint8_t>(x%materials),static_cast<std::uint8_t>((x>>8U)%damage)};
 }
 }
