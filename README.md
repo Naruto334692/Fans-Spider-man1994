@@ -2,7 +2,20 @@
 
 Unofficial fan-made Unreal Engine 5.3 source prototype for PC. Not an official Marvel product; protected character models, voices and music are not included.
 
-## Latest incremental update: v2.6 advanced rendering, particles and terrain
+## Latest incremental update: v2.7 advanced world simulation and rendering
+
+The v2.7 branch expands the world-quality scheduler from 25 to 55 profiles. New profiles cover rigid/soft bodies, Voronoi destruction, Verlet integration, ragdoll, time dilation, procedural terrain, triplanar materials, Gerstner waves, Fresnel reflections, GPU particles, atmospheric scattering, snow deformation/accumulation, micro-highlights, wind fields, suspension, aurora, heightmaps, texture splatting, impostors, inverse kinematics, raymarching, global illumination, procedural instancing, PBR textures, planar reflections, emissive bloom, volumetric light and color grading.
+
+A new portable C++17 WorldEffectsAlgorithms module supplies reference Gerstner surface displacement, nearest-site Voronoi cell assignment for fracture planning, and analytic wind-field sampling. These are reference algorithms; the Voronoi routine does not itself fracture Chaos geometry. The scheduler only allocates quality/cadence and does not implement GPU render passes or physics solvers.
+
+Run portable checks:
+```bash
+bash run_tests_v2.7.sh
+```
+
+Actual Chaos, Niagara, materials, animation graphs, GPU profiling, UHT/UBT and packaged Windows build remain unverified without a complete Unreal project and content assets.
+
+## v2.6 advanced rendering, particles and terrain
 
 The v2.6 update expands the quality scheduler to 25 feature profiles: v2.5 systems plus cube shadow maps, Material Point Method, depth of field, hydraulic erosion, Poisson-disk sampling, gait blending, shell fur, soft particles and Behavior Tree update budgeting. The repeated Material Point Method request is represented once.
 
