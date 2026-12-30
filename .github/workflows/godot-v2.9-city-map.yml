@@ -1,0 +1,28 @@
+name: Godot v2.9 city map validation
+
+on:
+  push:
+    branches: [main, feature/godot-migration-v2.9]
+    paths:
+      - "GodotProject/**"
+      - "Tools/validate_godot_city_map.py"
+      - ".github/workflows/godot-v2.9-city-map.yml"
+  pull_request:
+    paths:
+      - "GodotProject/**"
+      - "Tools/validate_godot_city_map.py"
+      - ".github/workflows/godot-v2.9-city-map.yml"
+  workflow_dispatch:
+
+jobs:
+  validate-city-map:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate Godot city map data
+        run: python Tools/validate_godot_city_map.py
