@@ -37,7 +37,7 @@ Build/test:
 These are portable policy/reference algorithms, not complete Unreal assets or runtime systems. Police spawning, actual traffic/vehicles, skeletal meshes/Animation Blueprints, facade materials, collision traces, damage application and Chaos impulses still require UE integration and content. See Design/CityLifeAnimationCombat_v2.8_RU.md.
 
 
-Unofficial fan-made Unreal Engine 5.3 source prototype for PC. Not an official Marvel product; protected character models, voices and music are not included.
+Legacy Unreal Engine 5.3 fan-prototype sources are retained for historical reference only. The active game target is Godot 4.8. This is not an official Marvel product; protected character models, voices and music are not included.
 
 ## Latest incremental update: v2.7 advanced world simulation and rendering
 
