@@ -141,7 +141,10 @@ PoissonDiskResult PoissonDiskSampler::generate(const PoissonDiskConfig& c) const
             bool valid=true;
             for(int gy=miny;gy<=maxy&&valid;++gy)for(int gx=minx;gx<=maxx;++gx){
                 const auto existing=grid[grid_index(static_cast<std::uint32_t>(gx),static_cast<std::uint32_t>(gy),cols)];
-                if(existing<0)continue;const auto& p=out.points[static_cast<std::size_t>(existing)];
+                if (existing < 0) {
+                    continue;
+                }
+                const auto& p = out.points[static_cast<std::size_t>(existing)];
                 const float dx=candidate.x-p.x,dy=candidate.y-p.y;
                 if(dx*dx+dy*dy<min_sq){valid=false;break;}}
             if(!valid)continue;
