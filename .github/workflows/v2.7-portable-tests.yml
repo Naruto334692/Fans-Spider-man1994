@@ -1,0 +1,21 @@
+name: Web City Chronicles v2.7 portable checks
+on:
+  push:
+    branches: [main, feature/advanced-world-v2.7]
+  pull_request:
+    branches: [main]
+jobs:
+  portable-cpp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure world policy
+        run: cmake -S PrototypeModules/WorldSimulationPolicy -B build/policy -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+      - name: Build and test world policy
+        run: cmake --build build/policy --parallel && ctest --test-dir build/policy --output-on-failure
+      - name: Configure world effect algorithms
+        run: cmake -S PrototypeModules/WorldEffectsAlgorithms -B build/effects -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+      - name: Build and test world effect algorithms
+        run: cmake --build build/effects --parallel && ctest --test-dir build/effects --output-on-failure
+      - name: Validate source mirrors and Blueprint mapping
+        run: python3 Scripts/validate_v27_world.py
