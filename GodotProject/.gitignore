@@ -1,0 +1,5 @@
+# Godot-generated editor/import cache
+.godot/
+
+# Local export presets may contain machine-specific paths.
+export_presets.cfg
