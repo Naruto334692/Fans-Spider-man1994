@@ -15,3 +15,6 @@ renderer/rendering_method="forward_plus"
 renderer/rendering_method.mobile="mobile"
 textures/default_filters/use_nearest_mipmap_filter=false
 environment/defaults/default_clear_color=Color(0.035, 0.045, 0.06, 1)
+
+[editor_plugins]
+enabled=PackedStringArray("res://addons/city_map_editor/plugin.cfg")
