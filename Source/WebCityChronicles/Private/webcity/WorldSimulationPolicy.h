@@ -41,7 +41,7 @@ struct WorldFeatureDecision {
     WorldFeature feature = WorldFeature::InteriorMapping;
     WorldQuality quality = WorldQuality::Off;
     std::uint16_t estimated_cost_units = 0;
-    std::uint16_t update_interval_ms = 0; // 0 = renderer/material-pass cadence
+    std::uint16_t update_interval_ms = 0; // 0 = renderer/procedural-job cadence (not Actor Tick)
     bool enabled = false;
 };
 struct WorldSimulationResult {
