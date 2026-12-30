@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.16)
+project(WebCityWorldSimulationPolicy LANGUAGES CXX)
+include(CTest)
+
+add_library(WorldSimulationPolicy src/WorldSimulationPolicy.cpp)
+target_include_directories(WorldSimulationPolicy PUBLIC include)
+target_compile_features(WorldSimulationPolicy PUBLIC cxx_std_17)
+
+if(MSVC)
+    set(WEB_CITY_WARNING_FLAGS /W4 /WX)
+else()
+    set(WEB_CITY_WARNING_FLAGS -Wall -Wextra -Wpedantic -Werror -fno-exceptions)
+endif()
+target_compile_options(WorldSimulationPolicy PRIVATE ${WEB_CITY_WARNING_FLAGS})
+
+if(BUILD_TESTING)
+    add_executable(WorldSimulationPolicyTests tests/WorldSimulationPolicyTests.cpp)
+    target_link_libraries(WorldSimulationPolicyTests PRIVATE WorldSimulationPolicy)
+    target_compile_options(WorldSimulationPolicyTests PRIVATE ${WEB_CITY_WARNING_FLAGS})
+    add_test(NAME WorldSimulationPolicyTests COMMAND WorldSimulationPolicyTests)
+endif()
