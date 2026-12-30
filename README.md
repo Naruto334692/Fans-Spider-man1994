@@ -7,8 +7,8 @@ The project target is now Godot 4.8 Stable for both the game and its integrated 
 Initial Godot project: `GodotProject/project.godot`.
 - Main scene and Forward+ rendering configuration.
 - City-map JSON loader and validator.
-- Procedural blockout for roads, building volumes, trees, props and local lights.
-- Editor dock plugin for validating city-map JSON files.
+- Procedural blockout for roads, sidewalks, building volumes, trees, props and 12 local test lights.
+- Editor dock plugin for validating a city-map JSON file and importing its blockout into the current 3D scene with Undo/Redo.
 - 135 × 135 meter sample city with 2-, 3-, 5- and 11-floor building examples.
 - Python contract validation in `Tools/validate_godot_city_map.py`.
 
