@@ -59,7 +59,7 @@ func _on_import_pressed() -> void:
 func _on_file_selected(path: String) -> void:
 	var result: Dictionary = CityMapDocument.load_json(path)
 	if not result.get("ok", false):
-		_status.text = "ОШИБКИ:\\n%s" % "\\n".join(result.get("errors", []))
+		_status.text = "ОШИБКИ:\n%s" % "\n".join(result.get("errors", []))
 		return
 
 	var scene_root := get_editor_interface().get_edited_scene_root()
