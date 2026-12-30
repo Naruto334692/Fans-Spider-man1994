@@ -1,0 +1,101 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Subsystems/WorldSubsystem.h"
+#include "WorldSimulationQualitySubsystem.generated.h"
+
+UENUM(BlueprintType)
+enum class EWorldSimulationFeature : uint8
+{
+    InteriorMapping, Cloth, Skin, Grass, Hair, Asphalt, Clouds, Leaves, Flowers,
+    Scales, EnemyQuality, Aerodynamics, BallPhysics, ActionPhysics,
+    EnvironmentPhysics, ScreenSpaceReflections
+};
+UENUM(BlueprintType)
+enum class EWorldSimulationQuality : uint8 { Off, Low, Medium, High, Ultra };
+UENUM(BlueprintType)
+enum class EWorldSimulationActorClass : uint8 {
+    StaticWorld, Player, Enemy, Foliage, Weather, Vehicle, Ball, Prop
+};
+
+USTRUCT(BlueprintType)
+struct FWorldSimulationActorInput
+{
+    GENERATED_BODY()
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation") int64 ActorId = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation") EWorldSimulationActorClass ActorClass = EWorldSimulationActorClass::Prop;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation", meta=(ClampMin="0", ClampMax="100")) uint8 Importance = 50;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation", meta=(ClampMin="0", ClampMax="65535")) uint16 DistanceToCameraCm = 0;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation", meta=(ClampMin="0", ClampMax="1000")) uint16 ProjectedSizePermille = 500;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation") bool bVisible = true;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation") bool bOnScreen = true;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation") bool bGameplayCritical = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation") bool bMoving = false;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bInteriorMapping = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bCloth = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bSkin = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bGrass = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bHair = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bAsphalt = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bClouds = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bLeaves = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bFlowers = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bScales = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bEnemyQuality = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bAerodynamics = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bBallPhysics = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bActionPhysics = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bEnvironmentPhysics = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bScreenSpaceReflections = false;
+};
+USTRUCT(BlueprintType)
+struct FWorldSimulationBudgetInput
+{
+    GENERATED_BODY()
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation", meta=(ClampMin="0")) uint32 MaxCostUnits = 320;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation", meta=(ClampMin="0")) uint16 MaxActiveFeatures = 64;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation") EWorldSimulationQuality QualityCap = EWorldSimulationQuality::High;
+};
+USTRUCT(BlueprintType)
+struct FWorldSimulationFeatureDecision
+{
+    GENERATED_BODY()
+    UPROPERTY(BlueprintReadOnly, Category="World Simulation") int64 ActorId = 0;
+    UPROPERTY(BlueprintReadOnly, Category="World Simulation") EWorldSimulationFeature Feature = EWorldSimulationFeature::InteriorMapping;
+    UPROPERTY(BlueprintReadOnly, Category="World Simulation") EWorldSimulationQuality Quality = EWorldSimulationQuality::Off;
+    UPROPERTY(BlueprintReadOnly, Category="World Simulation") bool bEnabled = false;
+    UPROPERTY(BlueprintReadOnly, Category="World Simulation") uint16 EstimatedCostUnits = 0;
+    UPROPERTY(BlueprintReadOnly, Category="World Simulation") uint16 UpdateIntervalMs = 0;
+};
+USTRUCT(BlueprintType)
+struct FWorldSimulationQualityResult
+{
+    GENERATED_BODY()
+    UPROPERTY(BlueprintReadOnly, Category="World Simulation") TArray<FWorldSimulationFeatureDecision> Decisions;
+    UPROPERTY(BlueprintReadOnly, Category="World Simulation") uint32 EstimatedCostUnits = 0;
+    UPROPERTY(BlueprintReadOnly, Category="World Simulation") uint16 ActiveFeatures = 0;
+    UPROPERTY(BlueprintReadOnly, Category="World Simulation") uint16 SkippedFeatures = 0;
+    UPROPERTY(BlueprintReadOnly, Category="World Simulation") bool bConfigurationValid = true;
+};
+
+struct FWorldSimulationQualitySubsystemImpl;
+
+/** Batch quality scheduler. Call from a quality/update manager, not every Actor Tick. */
+UCLASS()
+class WEBCITYCHRONICLES_API UWorldSimulationQualitySubsystem : public UWorldSubsystem
+{
+    GENERATED_BODY()
+public:
+    UWorldSimulationQualitySubsystem();
+    virtual ~UWorldSimulationQualitySubsystem() override;
+    virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+    virtual void Deinitialize() override;
+
+    UFUNCTION(BlueprintCallable, Category="World Simulation|Quality")
+    FWorldSimulationQualityResult EvaluateWorldSimulation(
+        const TArray<FWorldSimulationActorInput>& Actors,
+        const FWorldSimulationBudgetInput& Budget) const;
+private:
+    TUniquePtr<FWorldSimulationQualitySubsystemImpl> Runtime;
+};
