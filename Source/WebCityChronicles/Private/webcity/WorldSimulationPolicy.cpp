@@ -66,6 +66,11 @@ std::uint16_t update_interval(const WorldFeatureRequest& r, WorldFeature f) noex
         f == WorldFeature::CubeShadowMaps || f == WorldFeature::DepthOfField ||
         f == WorldFeature::PoissonDiskSampling || f == WorldFeature::ShellFur ||
         f == WorldFeature::SoftParticles) return 0;
+    if (f == WorldFeature::BehaviorTree) {
+        if (r.distance_cm <= 1500u) return 33u;
+        if (r.distance_cm <= 6000u) return 66u;
+        return 100u;
+    }
     if (r.gameplay_critical) return r.distance_cm <= 1800u ? 16u : 33u;
     if (!r.moving) return 250u;
     if (r.distance_cm <= 1500u) return 16u;
