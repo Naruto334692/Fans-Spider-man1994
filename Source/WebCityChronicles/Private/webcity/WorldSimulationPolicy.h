@@ -11,7 +11,37 @@ enum class WorldFeature : std::uint8_t {
     Flowers, Scales, EnemyQuality, Aerodynamics, BallPhysics, ActionPhysics,
     EnvironmentPhysics, ScreenSpaceReflections, CubeShadowMaps, MaterialPointMethod,
     DepthOfField, HydraulicErosion, PoissonDiskSampling, GaitBlending,
-    ShellFur, SoftParticles, BehaviorTree, Count
+    ShellFur, SoftParticles, BehaviorTree,
+    RigidBodies,
+    VoronoiDestruction,
+    SoftBodies,
+    VerletIntegration,
+    Ragdoll,
+    TimeDilation,
+    ProceduralTerrain,
+    TriplanarTextures,
+    GerstnerWaves,
+    FresnelReflections,
+    GpuParticles,
+    AtmosphericScattering,
+    SnowDeformation,
+    SnowAccumulation,
+    MicroHighlights,
+    WindField,
+    Suspension,
+    Aurora,
+    Heightmap,
+    TextureSplatting,
+    Impostors,
+    InverseKinematics,
+    Raymarching,
+    GlobalIllumination,
+    ProceduralInstancing,
+    PBRTextures,
+    PlanarReflections,
+    EmissiveBloom,
+    VolumetricLight,
+    ColorGrading, Count
 };
 enum class WorldQuality : std::uint8_t { Off = 0, Low, Medium, High, Ultra };
 enum class WorldActorClass : std::uint8_t {
@@ -57,8 +87,8 @@ public:
     WorldSimulationResult evaluate(
         const std::vector<WorldFeatureRequest>& requests,
         const WorldSimulationBudget& budget) const noexcept;
-    static constexpr std::uint32_t valid_feature_mask() noexcept {
-        return (1u << static_cast<std::uint8_t>(WorldFeature::Count)) - 1u;
+    static constexpr std::uint64_t valid_feature_mask() noexcept {
+        return (std::uint64_t{1} << static_cast<std::uint8_t>(WorldFeature::Count)) - 1u;
     }
 };
 

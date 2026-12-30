@@ -1,5 +1,13 @@
 # CHANGELOG — Web City Chronicles
 
+## v2.7 — advanced world simulation and rendering
+- Expanded the quality scheduler to 55 feature profiles, adding rigid bodies, Voronoi destruction, soft bodies, Verlet, ragdoll, time dilation, procedural terrain, triplanar textures, Gerstner waves, Fresnel reflections, GPU particles, atmospheric scattering, snow, micro-highlights, wind, suspension, aurora, heightmaps, splatting, impostors, IK, raymarching, GI, procedural instancing, PBR, planar reflections, bloom, volumetric light and color grading.
+- Added portable C++17 Gerstner-wave displacement, deterministic nearest-site Voronoi cell assignment for fracture planning, and analytic wind-field sampling.
+- Extended Blueprint-facing world quality inputs and synchronized the portable policy mirror.
+- Added advanced-profile regression tests; full CI results pending.
+- Unreal UHT/UBT, Chaos/Niagara/material integration, GPU profiling and Windows packaging remain unverified.
+
+
 ## v2.6 — advanced rendering, particles and procedural terrain
 - Expanded WorldSimulationPolicy from 16 to 25 feature profiles: cube shadow maps, Material Point Method, depth of field, hydraulic erosion, Poisson-disk sampling, gait blending, shell fur, soft particles and Behavior Tree update budgeting.
 - Added deterministic Bridson-style PoissonDiskSampler with minimum separation, bounded grid dimensions, seed support and maximum-sample cap.

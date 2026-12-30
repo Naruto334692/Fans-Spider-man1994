@@ -10,7 +10,7 @@ namespace {
 constexpr std::size_t kFeatureCount = static_cast<std::size_t>(WorldFeature::Count);
 constexpr std::array<std::uint8_t, kFeatureCount> kBaseCosts{{
     3, 8, 7, 5, 9, 4, 6, 4, 3, 7, 8, 8, 5, 7, 8, 12,
-    13, 14, 9, 10, 5, 6, 11, 5, 8
+    13, 14, 9, 10, 5, 6, 11, 5, 8, 7, 18, 8, 6, 12, 2, 12, 6, 8, 5, 12, 14, 9, 7, 3, 6, 10, 9, 8, 6, 5, 8, 14, 16, 7, 6, 9, 8, 10, 5
 }};
 constexpr std::array<std::uint8_t, 5> kQualityMultipliers{{0, 1, 2, 3, 5}};
 
@@ -65,7 +65,11 @@ std::uint16_t update_interval(const WorldFeatureRequest& r, WorldFeature f) noex
         f == WorldFeature::Asphalt || f == WorldFeature::ScreenSpaceReflections ||
         f == WorldFeature::CubeShadowMaps || f == WorldFeature::DepthOfField ||
         f == WorldFeature::PoissonDiskSampling || f == WorldFeature::HydraulicErosion ||
-        f == WorldFeature::ShellFur || f == WorldFeature::SoftParticles) return 0;
+        f == WorldFeature::ShellFur || f == WorldFeature::SoftParticles ||
+        f == WorldFeature::VoronoiDestruction || f == WorldFeature::ProceduralTerrain ||
+        f == WorldFeature::Heightmap || f == WorldFeature::TextureSplatting ||
+        f == WorldFeature::Impostors || f == WorldFeature::PBRTextures ||
+        f == WorldFeature::ColorGrading) return 0;
     if (f == WorldFeature::BehaviorTree) {
         if (r.distance_cm <= 1500u) return 33u;
         if (r.distance_cm <= 6000u) return 66u;

@@ -11,7 +11,37 @@ enum class EWorldSimulationFeature : uint8
     Scales, EnemyQuality, Aerodynamics, BallPhysics, ActionPhysics,
     EnvironmentPhysics, ScreenSpaceReflections, CubeShadowMaps, MaterialPointMethod,
     DepthOfField, HydraulicErosion, PoissonDiskSampling, GaitBlending,
-    ShellFur, SoftParticles, BehaviorTree
+    ShellFur, SoftParticles, BehaviorTree,
+    RigidBodies,
+    VoronoiDestruction,
+    SoftBodies,
+    VerletIntegration,
+    Ragdoll,
+    TimeDilation,
+    ProceduralTerrain,
+    TriplanarTextures,
+    GerstnerWaves,
+    FresnelReflections,
+    GpuParticles,
+    AtmosphericScattering,
+    SnowDeformation,
+    SnowAccumulation,
+    MicroHighlights,
+    WindField,
+    Suspension,
+    Aurora,
+    Heightmap,
+    TextureSplatting,
+    Impostors,
+    InverseKinematics,
+    Raymarching,
+    GlobalIllumination,
+    ProceduralInstancing,
+    PBRTextures,
+    PlanarReflections,
+    EmissiveBloom,
+    VolumetricLight,
+    ColorGrading
 };
 UENUM(BlueprintType)
 enum class EWorldSimulationQuality : uint8 { Off, Low, Medium, High, Ultra };
@@ -59,6 +89,36 @@ struct FWorldSimulationActorInput
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bShellFur = false;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bSoftParticles = false;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bBehaviorTree = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bRigidBodies = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bVoronoiDestruction = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bSoftBodies = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bVerletIntegration = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bRagdoll = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bTimeDilation = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bProceduralTerrain = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bTriplanarTextures = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bGerstnerWaves = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bFresnelReflections = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bGpuParticles = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bAtmosphericScattering = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bSnowDeformation = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bSnowAccumulation = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bMicroHighlights = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bWindField = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bSuspension = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bAurora = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bHeightmap = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bTextureSplatting = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bImpostors = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bInverseKinematics = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bRaymarching = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bGlobalIllumination = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bProceduralInstancing = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bPBRTextures = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bPlanarReflections = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bEmissiveBloom = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bVolumetricLight = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="World Simulation|Features") bool bColorGrading = false;
 };
 USTRUCT(BlueprintType)
 struct FWorldSimulationBudgetInput
