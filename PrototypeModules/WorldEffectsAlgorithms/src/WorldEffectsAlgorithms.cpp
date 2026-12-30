@@ -1,4 +1,5 @@
 #include "webcity/WorldEffectsAlgorithms.h"
+#include <algorithm>
 #include <cmath>
 #include <limits>
 namespace webcity {
