@@ -41,3 +41,18 @@ jobs:
         run: Godot_v4.8-stable_linux.x86_64 --headless --editor --path GodotProject --quit
       - name: Start main scene headlessly
         run: Godot_v4.8-stable_linux.x86_64 --headless --path GodotProject --quit-after 3
+      - name: Build and verify cumulative source ZIP
+        run: |
+          git archive --format=zip --output=web-city-chronicles-v2.9-source.zip HEAD
+          unzip -tq web-city-chronicles-v2.9-source.zip
+          sha256sum web-city-chronicles-v2.9-source.zip | tee web-city-chronicles-v2.9-source.zip.sha256
+          sha256sum --check web-city-chronicles-v2.9-source.zip.sha256
+      - name: Upload cumulative source archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-city-chronicles-v2.9-source
+          path: |
+            web-city-chronicles-v2.9-source.zip
+            web-city-chronicles-v2.9-source.zip.sha256
+          if-no-files-found: error
+          retention-days: 30
