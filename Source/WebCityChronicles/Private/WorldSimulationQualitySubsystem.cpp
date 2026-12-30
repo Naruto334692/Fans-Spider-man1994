@@ -10,7 +10,10 @@ void AddFeatureRequests(const FWorldSimulationActorInput& Actor,
         Actor.bHair, Actor.bAsphalt, Actor.bClouds, Actor.bLeaves,
         Actor.bFlowers, Actor.bScales, Actor.bEnemyQuality, Actor.bAerodynamics,
         Actor.bBallPhysics, Actor.bActionPhysics, Actor.bEnvironmentPhysics,
-        Actor.bScreenSpaceReflections
+        Actor.bScreenSpaceReflections, Actor.bCubeShadowMaps,
+        Actor.bMaterialPointMethod, Actor.bDepthOfField, Actor.bHydraulicErosion,
+        Actor.bPoissonDiskSampling, Actor.bGaitBlending, Actor.bShellFur,
+        Actor.bSoftParticles, Actor.bBehaviorTree
     };
     for (uint8 Index = 0; Index < UE_ARRAY_COUNT(Requested); ++Index) {
         if (!Requested[Index]) continue;

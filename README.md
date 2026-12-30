@@ -2,17 +2,19 @@
 
 Unofficial fan-made Unreal Engine 5.3 source prototype for PC. Not an official Marvel product; protected character models, voices and music are not included.
 
-## Latest incremental update: v2.5 world visuals and physics budget
+## Latest incremental update: v2.6 advanced rendering, particles and terrain
 
-The v2.5 patch adds portable C++17 `WorldSimulationPolicy` plus Blueprint-facing `UWorldSimulationQualitySubsystem`. It schedules quality and update cadence for interior mapping, cloth, skin shading, grass, hair, asphalt, clouds, leaves, flowers, scales, enemy presentation quality, aerodynamic effects, ball/action/environment secondary physics and screen-space reflections. It uses distance, projected size, visibility, importance and gameplay-critical priority, degrading quality before skipping optional effects. This is a quality/budget scheduler, not a replacement for Unreal shaders, SSR, Chaos, Groom, Niagara or authoritative collision simulation. See `Design/WorldVisualsAndPhysics_v2.5_RU.md` and `release/v2.5/`.
+The v2.6 update expands the quality scheduler to 25 feature profiles: v2.5 systems plus cube shadow maps, Material Point Method, depth of field, hydraulic erosion, Poisson-disk sampling, gait blending, shell fur, soft particles and Behavior Tree update budgeting. The repeated Material Point Method request is represented once.
 
-Build the portable module from `PrototypeModules/WorldSimulationPolicy`:
+Portable C++17 `TerrainAlgorithms` includes deterministic Bridson Poisson-disk sampling, droplet-based hydraulic erosion on heightmaps and a 2D MLS-MPM reference time-step (quadratic B-spline P2G/G2P, elastic stress, APIC affine velocity, gravity and boundary collisions). `UTerrainGenerationSubsystem` exposes corresponding Blueprint calls. See `Design/WorldVisualsPhysicsAndTerrain_v2.6_RU.md`.
+
+Run both portable test suites and static Unreal adapter checks:
 
 ```bash
-cmake -S PrototypeModules/WorldSimulationPolicy -B build-world-sim -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
-cmake --build build-world-sim --parallel
-ctest --test-dir build-world-sim --output-on-failure
+bash run_tests_v2.6.sh
 ```
+
+This is source/integration work, not a finished rendering/physics content package: actual Unreal materials, Chaos/Groom/Niagara assets, GPU profiling and project packaging are not verified in this repository snapshot.
 
 ## v2.4 enemy squad tactics
 

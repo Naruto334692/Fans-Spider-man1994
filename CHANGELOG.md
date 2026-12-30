@@ -1,5 +1,14 @@
 # CHANGELOG — Web City Chronicles
 
+## v2.6 — advanced rendering, particles and procedural terrain
+- Expanded WorldSimulationPolicy from 16 to 25 feature profiles: cube shadow maps, Material Point Method, depth of field, hydraulic erosion, Poisson-disk sampling, gait blending, shell fur, soft particles and Behavior Tree update budgeting.
+- Added deterministic Bridson-style PoissonDiskSampler with minimum separation, bounded grid dimensions, seed support and maximum-sample cap.
+- Added droplet-based HydraulicErosion heightmap processing with bilinear gradients, sediment capacity, radial erosion brush, deposition, gravity and evaporation.
+- Added 2D MLS-MPM reference step with quadratic B-spline P2G/G2P, corotated elastic stress, APIC affine velocity, gravity and boundary collision.
+- Added Blueprint-facing UTerrainGenerationSubsystem APIs for Poisson samples, heightmap erosion and MPM particle steps.
+- GCC 14/Clang 17 strict Release builds, CTest, ASan/UBSan and static source/adapter checks pass.
+- Unreal runtime, GPU profiling, content passes and Windows packaging remain unverified.
+
 ## v2.5 — world visuals and physics budget
 - Added portable C++17 WorldSimulationPolicy for 16 visual/material and secondary-simulation feature requests.
 - Added Blueprint-facing UWorldSimulationQualitySubsystem for batched quality scheduling.

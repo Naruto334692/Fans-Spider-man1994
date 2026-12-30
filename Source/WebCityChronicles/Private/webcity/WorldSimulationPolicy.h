@@ -9,7 +9,9 @@ namespace webcity {
 enum class WorldFeature : std::uint8_t {
     InteriorMapping = 0, Cloth, Skin, Grass, Hair, Asphalt, Clouds, Leaves,
     Flowers, Scales, EnemyQuality, Aerodynamics, BallPhysics, ActionPhysics,
-    EnvironmentPhysics, ScreenSpaceReflections, Count
+    EnvironmentPhysics, ScreenSpaceReflections, CubeShadowMaps, MaterialPointMethod,
+    DepthOfField, HydraulicErosion, PoissonDiskSampling, GaitBlending,
+    ShellFur, SoftParticles, BehaviorTree, Count
 };
 enum class WorldQuality : std::uint8_t { Off = 0, Low, Medium, High, Ultra };
 enum class WorldActorClass : std::uint8_t {
@@ -39,7 +41,7 @@ struct WorldFeatureDecision {
     WorldFeature feature = WorldFeature::InteriorMapping;
     WorldQuality quality = WorldQuality::Off;
     std::uint16_t estimated_cost_units = 0;
-    std::uint16_t update_interval_ms = 0; // 0 = renderer/material-pass cadence
+    std::uint16_t update_interval_ms = 0; // 0 = renderer/procedural-job cadence (not Actor Tick)
     bool enabled = false;
 };
 struct WorldSimulationResult {
