@@ -64,8 +64,8 @@ std::uint16_t update_interval(const WorldFeatureRequest& r, WorldFeature f) noex
     if (f == WorldFeature::InteriorMapping || f == WorldFeature::Skin ||
         f == WorldFeature::Asphalt || f == WorldFeature::ScreenSpaceReflections ||
         f == WorldFeature::CubeShadowMaps || f == WorldFeature::DepthOfField ||
-        f == WorldFeature::PoissonDiskSampling || f == WorldFeature::ShellFur ||
-        f == WorldFeature::SoftParticles) return 0;
+        f == WorldFeature::PoissonDiskSampling || f == WorldFeature::HydraulicErosion ||
+        f == WorldFeature::ShellFur || f == WorldFeature::SoftParticles) return 0;
     if (f == WorldFeature::BehaviorTree) {
         if (r.distance_cm <= 1500u) return 33u;
         if (r.distance_cm <= 6000u) return 66u;
