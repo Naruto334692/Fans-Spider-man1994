@@ -1,5 +1,18 @@
 # CHANGELOG — Web City Chronicles
 
+## v2.8 — city life, skeletal animation and combat physics
+- Added portable C++17 CityLifeCombatPolicy for five-level wanted heat, police witness dispatch and faster decay while hidden.
+- Added skeleton locomotion blend, airborne pose and hit-reaction/full-body montage selection contracts.
+- Added pedestrian crowd update/animation LOD; retains existing v1.10 traffic/civilian route policy as the routing foundation.
+- Added deterministic facade material/damage variant selection by stable building ID.
+- Added golden-hour warm-light, sun elevation and shadow-length reference curve.
+- Added ballistic projectile kinematics and mass/speed/direction impact impulse.
+- Added explosion impulse with radius-based falloff.
+- Added strict C++17 CMake/CTest workflow and regression tests.
+- Portable test: 1/1 PASS locally with GCC 14.2, -Wall -Wextra -Wpedantic -Werror and -fno-exceptions.
+- Actual Unreal assets/runtime, police dispatch, vehicle traffic, collision traces, Chaos impulse application, UHT/UBT, PIE and Windows packaging remain unverified.
+
+
 ## v2.7 — advanced world simulation and rendering
 - Expanded the quality scheduler to 55 feature profiles, adding rigid bodies, Voronoi destruction, soft bodies, Verlet, ragdoll, time dilation, procedural terrain, triplanar textures, Gerstner waves, Fresnel reflections, GPU particles, atmospheric scattering, snow, micro-highlights, wind, suspension, aurora, heightmaps, splatting, impostors, IK, raymarching, GI, procedural instancing, PBR, planar reflections, bloom, volumetric light and color grading.
 - Added portable C++17 Gerstner-wave displacement, deterministic nearest-site Voronoi cell assignment for fracture planning, and analytic wind-field sampling.

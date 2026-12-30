@@ -1,5 +1,24 @@
 # Fans-Spider-man1994 — Web City Chronicles
 
+## Latest incremental update: v2.8 city life, animation and combat physics
+
+Added portable C++17 CityLifeCombatPolicy reference module:
+- Wanted level and heat decay policy (five levels).
+- Skeleton locomotion blend and hit-reaction selection.
+- Crowd animation/update LOD for pedestrians; existing v1.10 route decisions remain the traffic foundation.
+- Deterministic facade material/damage variant selection.
+- Golden-hour warm-light/sun/shadow reference curve.
+- Ballistic projectile trajectory and mass/speed impact impulse.
+- Explosion impulse with radius-based falloff.
+
+Build/test:
+    cmake -S PrototypeModules/CityLifeCombatPolicy -B build/v2.8 -DCMAKE_BUILD_TYPE=Release
+    cmake --build build/v2.8 --parallel
+    ctest --test-dir build/v2.8 --output-on-failure
+
+These are portable policy/reference algorithms, not complete Unreal assets or runtime systems. Police spawning, actual traffic/vehicles, skeletal meshes/Animation Blueprints, facade materials, collision traces, damage application and Chaos impulses still require UE integration and content. See Design/CityLifeAnimationCombat_v2.8_RU.md.
+
+
 Unofficial fan-made Unreal Engine 5.3 source prototype for PC. Not an official Marvel product; protected character models, voices and music are not included.
 
 ## Latest incremental update: v2.7 advanced world simulation and rendering
