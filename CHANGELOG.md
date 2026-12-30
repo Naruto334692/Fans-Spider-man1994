@@ -1,5 +1,16 @@
 # CHANGELOG — Web City Chronicles
 
+## v2.9 — Godot 4.8 migration foundation
+- Selected Godot 4.8 Stable as the only target engine for the game and city editor.
+- Added a Godot project, main scene, Forward+ rendering configuration and a starter environment.
+- Added a validated JSON city-map document loader with Y-up / XZ-plan coordinates in meters.
+- Added primitive blockout generation for road segments, modular building volumes, trees, props and up to 12 point lights.
+- Added a Godot Editor dock plugin to validate external city-map JSON documents.
+- Added the 135 × 135 m sample map with 2-, 3-, 5- and 11-floor building examples and tree LOD triangle targets.
+- Added a dependency-free Python data validator and a GitHub Actions validation workflow.
+- Godot editor import, GDScript parsing, runtime, native extension build and desktop export are not yet verified.
+
+
 ## v2.8 — city life, skeletal animation and combat physics
 - Added portable C++17 CityLifeCombatPolicy for five-level wanted heat, police witness dispatch and faster decay while hidden.
 - Added skeleton locomotion blend, airborne pose and hit-reaction/full-body montage selection contracts.
