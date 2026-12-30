@@ -54,6 +54,9 @@ def validate(data: dict[str, Any]) -> list[str]:
         if float(road.get("widthMeters", 0)) <= 0:
             errors.append(f"road {road.get('id')} has non-positive width")
 
+    seen_floors = {building.get("floors") for building in data.get("buildings", [])}
+    if not ALLOWED_FLOORS.issubset(seen_floors):
+        errors.append("sample must include 2-, 3-, 5- and 11-floor building variants")
     for building in data.get("buildings", []):
         if building.get("floors") not in ALLOWED_FLOORS:
             errors.append(f"building {building.get('id')} has unsupported floor count")
@@ -66,8 +69,8 @@ def validate(data: dict[str, Any]) -> list[str]:
 
     lighting = data.get("lighting", {})
     sources = lighting.get("sources", [])
-    if lighting.get("testSourceBudget") != 12 or len(sources) > 12:
-        errors.append("lighting budget must be 12 and source count cannot exceed it")
+    if lighting.get("testSourceBudget") != 12 or len(sources) != 12:
+        errors.append("the reference scene must define exactly 12 local light sources")
 
     if data.get("physics", {}).get("simulationZoneMeters") != [135, 135]:
         errors.append("physics simulation zone must be 135 x 135 meters")
@@ -77,6 +80,15 @@ def validate(data: dict[str, Any]) -> list[str]:
         errors.append("buildingCount metric does not match the buildings array")
     if metrics.get("streetCount") != len({r.get("streetId") for r in data.get("roads", [])}):
         errors.append("streetCount metric does not match unique road streetId values")
+    actual_road_length_km = 0.0
+    for road in data.get("roads", []):
+        points = road.get("polyline", [])
+        for start, finish in zip(points, points[1:]):
+            dx = float(finish[0]) - float(start[0])
+            dn = float(finish[1]) - float(start[1])
+            actual_road_length_km += (dx * dx + dn * dn) ** 0.5 / 1000.0
+    if abs(float(metrics.get("roadLengthKm", -1.0)) - actual_road_length_km) > 0.001:
+        errors.append("roadLengthKm metric does not match the road polylines")
     return errors
 
 
