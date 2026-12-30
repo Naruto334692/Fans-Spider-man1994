@@ -85,6 +85,30 @@ void invalid_and_duplicates_fail_closed() {
     CHECK(!r.configuration_valid); CHECK(r.active_features==0); CHECK(r.estimated_cost_units==0);
     CHECK(r.skipped_features==3); for (const auto& d:r.decisions) CHECK(!d.enabled && d.quality==WorldQuality::Off);
 }
+void advanced_feature_profiles() {
+    std::vector<WorldFeatureRequest> v{
+        req(60,WorldFeature::VoronoiDestruction), req(61,WorldFeature::GerstnerWaves),
+        req(62,WorldFeature::SnowAccumulation), req(63,WorldFeature::GlobalIllumination),
+        req(64,WorldFeature::InverseKinematics), req(65,WorldFeature::Ragdoll),
+        req(66,WorldFeature::TimeDilation), req(67,WorldFeature::GpuParticles)};
+    WorldSimulationBudget b; b.max_cost_units=5000; b.max_active_features=32;
+    b.quality_cap=WorldQuality::High;
+    const auto r=WorldSimulationPolicy{}.evaluate(v,b);
+    CHECK(r.configuration_valid); CHECK(r.active_features==8);
+    const auto* fracture=find(r,60,WorldFeature::VoronoiDestruction);
+    const auto* waves=find(r,61,WorldFeature::GerstnerWaves);
+    const auto* snow=find(r,62,WorldFeature::SnowAccumulation);
+    const auto* gi=find(r,63,WorldFeature::GlobalIllumination);
+    const auto* ik=find(r,64,WorldFeature::InverseKinematics);
+    const auto* ragdoll=find(r,65,WorldFeature::Ragdoll);
+    const auto* dilation=find(r,66,WorldFeature::TimeDilation);
+    const auto* gpu=find(r,67,WorldFeature::GpuParticles);
+    CHECK(fracture && fracture->enabled && fracture->update_interval_ms==0);
+    CHECK(waves && waves->enabled && waves->update_interval_ms==16);
+    CHECK(snow && snow->enabled && snow->update_interval_ms==16);
+    CHECK(gi && gi->enabled); CHECK(ik && ik->enabled); CHECK(ragdoll && ragdoll->enabled);
+    CHECK(dilation && dilation->enabled); CHECK(gpu && gpu->enabled);
+}
 void invalid_quality_fails_closed() {
     auto a=req(50,WorldFeature::Skin); WorldSimulationBudget b;
     b.quality_cap=static_cast<WorldQuality>(255);
@@ -94,7 +118,7 @@ void invalid_quality_fails_closed() {
 }
 int main() {
     catalog_and_renderer_cadence(); budget_caps(); critical_wins(); distance_visibility();
-    update_intervals(); invalid_and_duplicates_fail_closed(); invalid_quality_fails_closed();
+    update_intervals(); advanced_feature_profiles(); invalid_and_duplicates_fail_closed(); invalid_quality_fails_closed();
     if (failures) { std::cerr << failures << " test assertion(s) failed\n"; return EXIT_FAILURE; }
-    std::cout << "PASS: 7 world simulation policy test groups\n"; return EXIT_SUCCESS;
+    std::cout << "PASS: 8 world simulation policy test groups\n"; return EXIT_SUCCESS;
 }
