@@ -27,3 +27,5 @@ jobs:
         run: ctest --test-dir build/terrain --output-on-failure
       - name: Static Unreal source/adapter validation
         run: python3 Scripts/validate_v26_terrain.py
+
+# Re-run portable checks after the v2.6 hydraulic-erosion cadence fix.
