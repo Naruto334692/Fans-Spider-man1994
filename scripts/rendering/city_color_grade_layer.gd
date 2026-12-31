@@ -5,8 +5,8 @@ extends CanvasLayer
 @export_range(0.0, 1.0, 0.01) var grade_strength: float = 0.28
 @export var warm_highlight_tint: Color = Color(1.0, 0.82, 0.64)
 @export var cool_shadow_tint: Color = Color(0.68, 0.80, 1.0)
-@export_range(0.5, 1.8, 0.01) var contrast: float = 1.08
-@export_range(0.0, 2.0, 0.01) var saturation: float = 1.02
+@export_range(0.5, 1.8, 0.01) var contrast: float = 1.0
+@export_range(0.0, 2.0, 0.01) var saturation: float = 1.0
 
 var _grade_material: ShaderMaterial
 
