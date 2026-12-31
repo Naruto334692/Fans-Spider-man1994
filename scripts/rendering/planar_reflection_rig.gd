@@ -33,6 +33,7 @@ func _ready() -> void:
     _reflection_camera = Camera3D.new()
     _reflection_camera.name = "PlanarReflectionCamera"
     _reflection_viewport.add_child(_reflection_camera)
+    _reflection_camera.current = true
 
     var layer_bit := 1 << (clampi(excluded_surface_layer, 1, 20) - 1)
     reflection_surface.layers = reflection_surface.layers | layer_bit
