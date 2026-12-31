@@ -1,3 +1,16 @@
+## v2.9.10 — Tencent Hunyuan3D and Blender asset pipeline
+- Added a repeatable Tencent Hunyuan3D 3.1 → Blender 5.2 LTS → Godot 4.8 asset workflow.
+- Added Russian prompts for original city buildings, corner shops, unbranded late-1990s vehicles, street props, foliage and generic rig-ready NPCs.
+- Added Blender background processor for GLB/glTF/FBX/OBJ import, normal cleanup, optional hard-surface bevel, Weighted Normal, PBR texture wiring, separate static-mesh LOD GLBs, .blend source and JSON report.
+- Configured Cycles path tracing, optional hardware GPU backend selection and animation motion blur preview; GPU selection falls back to CPU when no supported device is detected.
+- Added Python syntax CI. No Tencent generation job or Blender scene/render test is claimed without account access, input references and Blender/GPU runtime.
+
+## v2.9.9 — Godot GDExtension bridge
+- Added the first C++ GDExtension-facing WCCSimulationBridge for bounded 120 Hz fixed-step advancement, light-driven local-time mapping and GPU capacity planning.
+- Pinned the godot-cpp binding to 10.0.1-stable and the Godot 4.8 API.
+- Added Windows/Linux GitHub Actions build matrix.
+- GPU RenderingDevice dispatch, simulation buffer ownership, platform artifact loading and target-GPU profiling remain pending until both native builds and headless Godot tests pass.
+
 # CHANGELOG — Web City Chronicles
 
 ## v2.8 — city life, skeletal animation and combat physics
