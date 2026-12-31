@@ -10,6 +10,7 @@
 - Вода: до 10,000,000 GPU частиц.
 - Объёмный огонь: поле 100×100×100 = 1,000,000 ячеек с плотностью, температурой, топливом и собственным локальным временем.
 - Песок: индивидуальные GPU grain states плюс отдельная heightfield-деформация.
+- Искры/отблески огня: FireSpark с собственным local age и временем жизни.
 - Листва: C++ wind-driven kinematic reference.
 - Твёрдые тела: C++ reference integrator; полный solver контактов/ограничений ещё не реализован.
 
@@ -31,6 +32,7 @@ local_dt = world_dt × local_scale
 Стартовые пределы: 0.25×–2.0×. Объект хранит собственное local age. Это художественная механика игры, а не физический закон. Поле освещённости использует пространственное приближение света/видимости; движок не бросает отдельный точный shadow ray на каждый элемент 120 раз в секунду.
 
 ## Состояние вычислительных проходов
+- Искры огня: отдельный GPU compute pass, индивидуальное локальное время, подъём/затухание.
 - Вода: GPU advection, gravity, drag и отскок от нижней границы. Это ещё не несжимаемый SPH solver: pressure, surface tension и neighbor search остаются следующими задачами.
 - Огонь: GPU перенос плотности/температуры/топлива с диффузией и выгоранием. Это coarse volume model, не CFD и не химическая модель горения.
 - Песок: GPU движение индивидуальных зерён и отдельное сглаживание/деформация heightfield. Контакты grain-to-grain и полноценный discrete element solver ещё не реализованы.
@@ -38,7 +40,7 @@ local_dt = world_dt × local_scale
 
 ## Hardware ray tracing и HDR
 Godot 4.8 RenderingDevice содержит низкоуровневые BLAS/TLAS, ray-tracing pipeline и dispatch API, но эти методы помечены Experimental. Доступность ray query / ray tracing pipeline нужно проверять на фактическом GPU и драйвере. Документация указывает Vulkan; не считать это универсальным для D3D12/Metal и особенно Apple/MoltenVK.
-Добавлен capability report для compute, ray query, ray-tracing pipeline и HDR output. Этот этап проверяет возможность устройства, а не создаёт готовый ray-traced reflection/refraction pass. Полноценные RT отражения/преломления требуют отдельной интеграции BLAS/TLAS, raygen/miss/hit shaders, материалов и композитинга.
+Добавлен capability report для compute, ray query, ray-tracing pipeline и HDR output. Добавлен opt-in HDR output controller, по умолчанию запрос HDR дисплея выключен. Для воды добавлен обычный screen-space refraction fallback; это не аппаратный RT. Этот этап проверяет возможность устройства, а не создаёт готовый ray-traced reflection/refraction pass. Полноценные RT отражения/преломления требуют отдельной интеграции BLAS/TLAS, raygen/miss/hit shaders, материалов и композитинга.
 HDR rendering, tone mapping и HDR monitor output — разные вещи. SUPPORTS_HDR_OUTPUT только сообщает capability; вывод в HDR требует также настройки окна/монитора и проверки export/runtime.
 
 ## Проверка C++
