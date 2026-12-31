@@ -4,7 +4,7 @@ extends Resource
 
 @export var building_id: String = ""
 @export var footprint_m: Vector2 = Vector2(12.0, 18.0)
-@export_enum("2", "3", "5", "11") var floor_count: int = 5
+@export_range(2, 11, 1) var floor_count: int = 5
 @export_range(2.4, 5.0, 0.1) var floor_height_m: float = 3.0
 @export var facade_material: Material
 @export var roof_material: Material
