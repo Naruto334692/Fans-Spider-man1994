@@ -19,8 +19,8 @@ func _ready() -> void:
     _grade_material = ShaderMaterial.new()
     _grade_material.shader = load("res://shaders/post/warm_highlights_cool_shadows.gdshader")
     _grade_material.set_shader_parameter("grade_strength", grade_strength)
-    _grade_material.set_shader_parameter("warm_highlight_tint", warm_highlight_tint)
-    _grade_material.set_shader_parameter("cool_shadow_tint", cool_shadow_tint)
+    _grade_material.set_shader_parameter("warm_highlight_tint", Vector3(warm_highlight_tint.r, warm_highlight_tint.g, warm_highlight_tint.b))
+    _grade_material.set_shader_parameter("cool_shadow_tint", Vector3(cool_shadow_tint.r, cool_shadow_tint.g, cool_shadow_tint.b))
     _grade_material.set_shader_parameter("contrast", contrast)
     _grade_material.set_shader_parameter("saturation", saturation)
     overlay.material = _grade_material
