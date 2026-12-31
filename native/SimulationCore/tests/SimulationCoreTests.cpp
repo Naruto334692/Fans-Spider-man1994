@@ -36,6 +36,7 @@ int main() {
     assert(sand.samples()[center] < 0.0F);
     sand.relax(1.0F / 120.0F);
 
+    static_assert(sizeof(SandGrain) == 32U);
     const auto plan = plan_capacity(512ULL * 1024ULL * 1024ULL, 64ULL * 1024ULL * 1024ULL);
     assert(plan.water_bytes == 320'000'000ULL);
     assert(plan.fire_ping_pong_bytes == 32'000'000ULL);
