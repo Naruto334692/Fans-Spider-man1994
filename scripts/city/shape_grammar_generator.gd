@@ -20,7 +20,7 @@ static func expand(
             var candidates: Array[CityShapeRule] = []
             var total_weight := 0.0
             for rule in rules:
-                if rule != null and rule.symbol == symbol and rule.weight > 0.0:
+                if rule != null and rule.symbol == symbol and rule.weight > 0.0 and _pass < rule.max_depth:
                     candidates.append(rule)
                     total_weight += rule.weight
             if candidates.is_empty():
