@@ -1,0 +1,25 @@
+name: v2.9.10 Blender asset pipeline syntax
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "ArtPipeline/Blender/**"
+      - "ArtPipeline/TencentHunyuan3D/**"
+      - ".github/workflows/v2.9.10-blender-pipeline.yml"
+  push:
+    branches: [feature/v2.9-city-world-spec]
+    paths:
+      - "ArtPipeline/Blender/**"
+      - "ArtPipeline/TencentHunyuan3D/**"
+      - ".github/workflows/v2.9.10-blender-pipeline.yml"
+
+jobs:
+  python-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Blender automation script syntax
+        run: python -m py_compile ArtPipeline/Blender/process_tencent_asset.py
+      - name: Validate prompt package UTF-8
+        run: python -c "from pathlib import Path; p=Path('ArtPipeline/TencentHunyuan3D/prompts_city_assets_RU.md'); s=p.read_text(encoding='utf-8'); assert len(s) > 500"
