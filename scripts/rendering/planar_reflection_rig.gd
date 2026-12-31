@@ -20,6 +20,7 @@ func _ready() -> void:
         set_process(false)
         return
 
+    reflection_material = reflection_material.duplicate() as ShaderMaterial
     _reflection_viewport = SubViewport.new()
     _reflection_viewport.name = "PlanarReflectionViewport"
     _reflection_viewport.size = Vector2i(
