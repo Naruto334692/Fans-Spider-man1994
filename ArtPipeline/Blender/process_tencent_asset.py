@@ -154,13 +154,14 @@ def configure_material_pbr(material, texture_dir):
         tex.image = load_image(metal_path, True)
         links.new(tex.outputs["Color"], principled.inputs["Metallic"])
 
+    normal_output = None
     if normal_path:
         tex = nodes.new("ShaderNodeTexImage")
         tex.name = "WCC_Normal"
         tex.image = load_image(normal_path, True)
         normal = nodes.new("ShaderNodeNormalMap")
         links.new(tex.outputs["Color"], normal.inputs["Color"])
-        links.new(normal.outputs["Normal"], principled.inputs["Normal"])
+        normal_output = normal.outputs["Normal"]
 
     if height_path:
         tex = nodes.new("ShaderNodeTexImage")
@@ -169,8 +170,12 @@ def configure_material_pbr(material, texture_dir):
         bump = nodes.new("ShaderNodeBump")
         bump.inputs["Strength"].default_value = 0.18
         bump.inputs["Distance"].default_value = 0.015
+        if normal_output is not None:
+            links.new(normal_output, bump.inputs["Normal"])
         links.new(tex.outputs["Color"], bump.inputs["Height"])
         links.new(bump.outputs["Normal"], principled.inputs["Normal"])
+    elif normal_output is not None:
+        links.new(normal_output, principled.inputs["Normal"])
 
 
 def apply_small_bevel(obj):
