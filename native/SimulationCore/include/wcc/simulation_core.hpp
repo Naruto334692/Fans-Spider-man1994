@@ -49,6 +49,13 @@ struct alignas(16) WaterParticle {
 };
 static_assert(sizeof(WaterParticle) == 32U, "WaterParticle must match std430 GPU layout");
 
+// Same compact std430 layout for independently timed sand grains.
+struct alignas(16) SandGrain {
+    std::array<float, 4> position_age{};
+    std::array<float, 4> velocity_mass{};
+};
+static_assert(sizeof(SandGrain) == 32U, "SandGrain must match std430 GPU layout");
+
 // GPU std430: one vec4 per volumetric fire cell, 16 bytes.
 struct alignas(16) FireCell {
     float density{0.0F};
