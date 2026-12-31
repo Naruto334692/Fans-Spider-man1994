@@ -65,6 +65,13 @@ struct alignas(16) FireCell {
 };
 static_assert(sizeof(FireCell) == 16U, "FireCell must match std430 GPU layout");
 
+// Ember / flame-glint particle: 32 bytes, each keeps an independent local age.
+struct alignas(16) FireSpark {
+    std::array<float, 4> position_age{};
+    std::array<float, 4> velocity_intensity{};
+};
+static_assert(sizeof(FireSpark) == 32U, "FireSpark must match std430 GPU layout");
+
 struct RigidBodyState {
     Vec3 position{};
     Vec3 velocity{};
