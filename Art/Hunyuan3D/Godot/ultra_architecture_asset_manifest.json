@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "project": "WEB CITY CHRONICLES",
+  "generator": "Tencent Hunyuan3D 2.1",
+  "status": "generation_pending",
+  "units": "meters",
+  "up_axis": "Y",
+  "assets": [
+    {"id":"residential_block_5f","category":"building","prompt_id":"A","source_mesh":null,"blender_source":null,"godot_glb":null,"lods":[],"collision":null,"pbr_maps":{},"generation_state":"not_generated","review_state":"not_reviewed"},
+    {"id":"facade_module_plaster_brick","category":"facade","prompt_id":"B","source_mesh":null,"blender_source":null,"godot_glb":null,"lods":[],"collision":null,"pbr_maps":{},"generation_state":"not_generated","review_state":"not_reviewed"},
+    {"id":"flat_roof_module","category":"roof","prompt_id":"C","source_mesh":null,"blender_source":null,"godot_glb":null,"lods":[],"collision":null,"pbr_maps":{},"generation_state":"not_generated","review_state":"not_reviewed"},
+    {"id":"courtyard_architecture_kit","category":"courtyard","prompt_id":"D","source_mesh":null,"blender_source":null,"godot_glb":null,"lods":[],"collision":null,"pbr_maps":{},"generation_state":"not_generated","review_state":"not_reviewed"}
+  ]
+}
