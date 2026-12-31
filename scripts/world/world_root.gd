@@ -5,6 +5,7 @@ const CITY_PROFILE_SCRIPT = preload("res://resources/rendering/city_visual_profi
 const LIGHTING_DIRECTOR_SCRIPT = preload("res://scripts/rendering/city_lighting_director.gd")
 const COLOR_GRADE_LAYER_SCRIPT = preload("res://scripts/rendering/city_color_grade_layer.gd")
 const DEVICE_REPORT_SCRIPT = preload("res://scripts/rendering/rendering_device_capability_report.gd")
+const HDR_OUTPUT_CONTROLLER_SCRIPT = preload("res://scripts/rendering/hdr_output_controller.gd")
 
 @export var district_size_m: Vector2 = Vector2(135.0, 135.0)
 @export var enable_cinematic_color_grade: bool = true
@@ -38,6 +39,12 @@ func _ready() -> void:
     add_child(lighting_director)
 
     print("WCC RenderingDevice capabilities: ", DEVICE_REPORT_SCRIPT.collect())
+
+    if get_node_or_null("HDROutputController") == null:
+        var hdr_controller = HDR_OUTPUT_CONTROLLER_SCRIPT.new()
+        hdr_controller.name = "HDROutputController"
+        hdr_controller.request_hdr_output = false
+        add_child(hdr_controller)
 
     if enable_cinematic_color_grade and get_node_or_null("CityColorGradeLayer") == null:
         var grade_layer = COLOR_GRADE_LAYER_SCRIPT.new()
