@@ -8,8 +8,8 @@ uniform float shadow_start : hint_range(0.0, 1.0) = 0.08;
 uniform float shadow_end : hint_range(0.0, 1.0) = 0.48;
 uniform float highlight_start : hint_range(0.0, 1.0) = 0.52;
 uniform float highlight_end : hint_range(0.0, 1.0) = 0.92;
-uniform float contrast : hint_range(0.5, 1.8) = 1.08;
-uniform float saturation : hint_range(0.0, 2.0) = 1.02;
+uniform float contrast : hint_range(0.5, 1.8) = 1.0;
+uniform float saturation : hint_range(0.0, 2.0) = 1.0;
 
 void fragment() {
     vec3 source = texture(screen_texture, SCREEN_UV).rgb;
