@@ -1,0 +1,26 @@
+name: v2.9.8 Native Simulation Core
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "native/SimulationCore/**"
+      - ".github/workflows/v2.9.8-native-simulation-core.yml"
+  push:
+    branches: [feature/v2.9-city-world-spec]
+    paths:
+      - "native/SimulationCore/**"
+      - ".github/workflows/v2.9.8-native-simulation-core.yml"
+
+jobs:
+  native-core:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S native/SimulationCore -B build/native-simulation -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON
+      - name: Build
+        run: cmake --build build/native-simulation --parallel 2
+      - name: Test
+        run: ctest --test-dir build/native-simulation --output-on-failure
