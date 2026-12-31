@@ -1,3 +1,18 @@
+## Текущий статус проекта — 31 декабря 2026
+
+**Основной движок: Godot 4.8-stable (PC / Forward+).** Миграция игры и встроенного редактора карты уже объединена в PR #10. Unreal-материалы из старых этапов — историческая справка, они не считаются перенесёнными в Godot.
+
+Текущая ветка разработки: [PR #9 — Godot, C++ Simulation Core и GPU](https://github.com/Naruto334692/Fans-Spider-man1994/pull/9), остаётся черновиком до проверки расширения на платформах и реального GPU.
+
+Последние этапы:
+- v2.9.8 — переносимое C++17 Simulation Core и compute shader исходники; C++ Configure/Build/CTest проходят в GitHub Actions. Полная GPU-симуляция и бенчмарки не подтверждены.
+- v2.9.9 — первый Godot GDExtension bridge и Windows/Linux CI-сборка; сборочные задачи запущены, готовые бинарные библиотеки и загрузка в Godot пока не подтверждены.
+- v2.9.10 — конвейер Tencent Hunyuan3D → Blender → GLB для Godot, набор промптов городских ассетов и Blender script syntax CI. Реальные задания Tencent и Blender GPU/render тесты не выполнены без доступа к аккаунту и целевому оборудованию.
+
+Документация производственного конвейера: `ArtPipeline/TencentHunyuan3D/README_RU.md`.
+
+---
+
 # Fans-Spider-man1994 — Web City Chronicles
 
 ## Latest incremental update: v2.8 city life, animation and combat physics
