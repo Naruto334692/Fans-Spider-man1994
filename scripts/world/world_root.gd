@@ -1,9 +1,10 @@
 extends Node3D
-## Runtime entry point. Sets up a safe Compatibility baseline for the visual pipeline.
+## Runtime entry point. Configures the PC-first Forward+ visual and compute baseline.
 
 const CITY_PROFILE_SCRIPT = preload("res://resources/rendering/city_visual_profile.gd")
 const LIGHTING_DIRECTOR_SCRIPT = preload("res://scripts/rendering/city_lighting_director.gd")
 const COLOR_GRADE_LAYER_SCRIPT = preload("res://scripts/rendering/city_color_grade_layer.gd")
+const DEVICE_REPORT_SCRIPT = preload("res://scripts/rendering/rendering_device_capability_report.gd")
 
 @export var district_size_m: Vector2 = Vector2(135.0, 135.0)
 @export var enable_cinematic_color_grade: bool = true
@@ -27,14 +28,16 @@ func _ready() -> void:
         world_environment.environment = environment
 
     var visual_profile = CITY_PROFILE_SCRIPT.new()
-    visual_profile.apply_to_environment(world_environment.environment, false)
+    visual_profile.apply_to_environment(world_environment.environment, true)
 
     var lighting_director = LIGHTING_DIRECTOR_SCRIPT.new()
     lighting_director.name = "CityLightingDirector"
     lighting_director.world_environment = world_environment
     lighting_director.visual_profile = visual_profile
-    lighting_director.allow_forward_plus = false
+    lighting_director.allow_forward_plus = true
     add_child(lighting_director)
+
+    print("WCC RenderingDevice capabilities: ", DEVICE_REPORT_SCRIPT.collect())
 
     if enable_cinematic_color_grade and get_node_or_null("CityColorGradeLayer") == null:
         var grade_layer = COLOR_GRADE_LAYER_SCRIPT.new()
