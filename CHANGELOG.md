@@ -1,3 +1,10 @@
+## v2.9.13 — T3 Code first-run checklist
+
+- Added Windows desktop + Codex CLI + GitHub + Android/T3 Connect setup steps.
+- Added safe first-run test, Supervised permission mode, approval for new devices and acceptance checklist.
+- Updated the v2.9.12 workflow guide with current upstream install, remote-access and source-control instructions.
+- Documentation only: no user device installation, provider authorization, Android pairing or agent run was performed.
+
 ## v2.9.12 — T3 Code agent workflow
 
 - Added Russian integration guide for using T3 Code as an external coding-agent control plane with this Godot 4.8 project.
