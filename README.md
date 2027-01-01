@@ -1,3 +1,15 @@
+## 3D toolchain update — 1 January 2027
+
+**NPC / reconstruction / generation toolchain added to the Godot 4.8 project branch.**
+- Blender: added a basic humanoid armature + automatic-weight helper for fictional NPC meshes. It is a rig starter; weights and deformation must be reviewed.
+- Nerfstudio: added city capture → Nerfacto/Splatfacto reconstruction instructions. Use the result as reference/backdrop; rebuild collision-ready geometry in Blender.
+- Microsoft TRELLIS family: added integration notes for TRELLIS, TRELLIS.2 and TRELLIS.3. TRELLIS.3 remains experimental while pretrained checkpoint availability is approval-gated.
+- Added a unified Russian pipeline document and a Python syntax CI workflow.
+
+No external model repositories or multi-GB weights were copied into the game repo. No training, asset generation, Blender rig execution or Godot import test is claimed yet.
+
+---
+
 ## Текущий статус проекта — 31 декабря 2026
 
 **Основной движок: Godot 4.8-stable (PC / Forward+).** Миграция игры и встроенного редактора карты уже объединена в PR #10. Unreal-материалы из старых этапов — историческая справка, они не считаются перенесёнными в Godot.
