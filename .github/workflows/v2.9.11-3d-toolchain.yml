@@ -1,0 +1,27 @@
+name: v2.9.11 NPC and 3D toolchain syntax
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "ArtPipeline/Blender/**"
+      - "ArtPipeline/Nerfstudio/**"
+      - "ArtPipeline/TRELLIS/**"
+      - ".github/workflows/v2.9.11-3d-toolchain.yml"
+  push:
+    branches: [feature/v2.9-city-world-spec]
+    paths:
+      - "ArtPipeline/Blender/**"
+      - "ArtPipeline/Nerfstudio/**"
+      - "ArtPipeline/TRELLIS/**"
+      - ".github/workflows/v2.9.11-3d-toolchain.yml"
+
+jobs:
+  python-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Blender scripts
+        run: python -m py_compile ArtPipeline/Blender/process_tencent_asset.py ArtPipeline/Blender/wcc_npc_rig.py
+      - name: Validate toolchain docs
+        run: python -c "from pathlib import Path; files=['ArtPipeline/Nerfstudio/README_RU.md','ArtPipeline/TRELLIS/README_RU.md']; assert all(Path(f).read_text(encoding='utf-8').strip() for f in files)"
