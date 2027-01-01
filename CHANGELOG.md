@@ -1,3 +1,10 @@
+## v2.9.11 — Blender NPC, Nerfstudio and TRELLIS
+- Added Blender humanoid NPC rig helper with a starter skeleton and automatic weights.
+- Added Nerfstudio city capture/reconstruction instructions using Nerfacto and Splatfacto; documented the distinction between Gaussian Splat/NeRF output and collision-ready game geometry.
+- Added Microsoft TRELLIS family integration guidance for classic TRELLIS, TRELLIS.2 PBR asset generation and experimental TRELLIS.3 geometry refinement.
+- Added unified Russian production pipeline and CI syntax/doc validation.
+- No upstream repositories or model weights vendored; no GPU training, generation job, rig execution or Godot runtime import claimed.
+
 ## v2.9.10 — Tencent Hunyuan3D and Blender asset pipeline
 - Added a repeatable Tencent Hunyuan3D 3.1 → Blender 5.2 LTS → Godot 4.8 asset workflow.
 - Added Russian prompts for original city buildings, corner shops, unbranded late-1990s vehicles, street props, foliage and generic rig-ready NPCs.
