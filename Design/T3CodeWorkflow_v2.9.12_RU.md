@@ -32,10 +32,35 @@ Upstream: https://github.com/4biddencode/t3code
 
 ## 3. Установка T3 Code
 
-Использовать инструкции и проверенные релизы upstream:
-https://github.com/4biddencode/t3code
+Официальные инструкции upstream:
+- Репозиторий: https://github.com/4biddencode/t3code
+- Загрузка desktop: https://t3.codes/download
+- Документация установки: https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md
 
-Не выполнять установочные скрипты с повышенными правами без проверки содержимого. Не хранить токены, пароли и приватные ключи в репозитории, промптах, логах или скриншотах.
+Для Windows можно установить desktop-приложение через PowerShell:
+
+```powershell
+winget install T3Tools.T3Code
+```
+
+Или использовать официальный CLI installer (перед запуском скачанного скрипта сначала проверь его содержимое и источник):
+
+```powershell
+irm https://t3.codes/install.ps1 | iex
+```
+
+После установки открой T3 Code. В настройках **Providers** подключи Codex; отдельно установи и авторизуй Codex CLI по официальной инструкции OpenAI. Не вставляй API-ключи в файлы проекта.
+
+Для Windows + Android:
+1. На ПК установи T3 Code и Git.
+2. Установи Codex CLI и выполни `codex login` в той же среде, где будет работать T3 Code.
+3. Запусти T3 Code и открой каталог проекта командой `t3 app "ПУТЬ_К_РЕПОЗИТОРИЮ"` (desktop-приложение должно быть запущено).
+4. В T3 Code открой **Settings → Source control & issues → GitHub**. Можно использовать GitHub CLI: `gh auth login`, затем **Rescan**. Документация T3 Code указывает GitHub CLI 2.81.0+ как один из способов авторизации.
+5. Для доступа с Android установи приложение T3 Code из Google Play: https://play.google.com/store/apps/details?id=com.t3tools.t3code
+6. На ПК выполни `t3 up --connect` и следуй процедуре входа/подтверждения устройства. На Android войди в тот же T3 Connect account и выбери подключённый компьютер.
+7. Включи **Require approval for new devices**. Для новых задач выбери режим **Supervised**, а не Full access.
+
+Не открывай порт сервера в публичный интернет вручную. Не выполняй установочные скрипты с повышенными правами без проверки источника. Не храни токены, пароли и приватные ключи в репозитории, промптах, логах или скриншотах.
 
 ## 4. Подключение проекта
 
