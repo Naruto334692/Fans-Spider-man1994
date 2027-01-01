@@ -1,3 +1,10 @@
+## v2.9.12 — T3 Code agent workflow
+
+- Added Russian integration guide for using T3 Code as an external coding-agent control plane with this Godot 4.8 project.
+- Documented isolated Git worktrees, agent role separation, local verification commands, approval-first security and acceptance criteria.
+- T3 Code source is not copied into the game repository and is not a runtime dependency.
+- Documentation only: local T3 Code installation, provider authorization, agent execution and Godot import/build were not run or verified.
+
 ## v2.9.11 — Blender NPC, Nerfstudio and TRELLIS
 - Added Blender humanoid NPC rig helper with a starter skeleton and automatic weights.
 - Added Nerfstudio city capture/reconstruction instructions using Nerfacto and Splatfacto; documented the distinction between Gaussian Splat/NeRF output and collision-ready game geometry.
