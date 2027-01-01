@@ -1,3 +1,13 @@
+## T3 Code — agent workflow (v2.9.12)
+
+T3 Code is documented as an optional external control plane for local coding agents. It is not a Godot runtime dependency and its source is not vendored into this game repository. See [Design/T3CodeWorkflow_v2.9.12_RU.md](Design/T3CodeWorkflow_v2.9.12_RU.md) for setup, isolated worktrees, security rules and verification criteria.
+
+Upstream: https://github.com/4biddencode/t3code
+
+**Status:** integration documentation committed; local installation, provider sign-in, agent execution and Godot 4.8 import/build have not been verified.
+
+---
+
 ## 3D toolchain update — 1 January 2027
 
 **NPC / reconstruction / generation toolchain added to the Godot 4.8 project branch.**
