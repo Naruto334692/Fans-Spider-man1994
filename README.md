@@ -1,3 +1,15 @@
+## T3 Code — Windows + Android first-run (v2.9.13)
+
+Added a practical first-run checklist for T3 Code desktop, Codex CLI, GitHub authentication and Android remote access through T3 Connect. It uses Supervised permissions and device approval by default. This is external developer tooling, not a game runtime dependency.
+
+- [First-run checklist](Design/T3CodeFirstRun_v2.9.13_RU.md)
+- [Agent workflow and security](Design/T3CodeWorkflow_v2.9.12_RU.md)
+- [T3 Code upstream](https://github.com/4biddencode/t3code)
+
+**Status:** documentation only. The user's PC, Codex login, GitHub connection and Android pairing have not been tested.
+
+---
+
 ## T3 Code — agent workflow (v2.9.12)
 
 T3 Code is documented as an optional external control plane for local coding agents. It is not a Godot runtime dependency and its source is not vendored into this game repository. See [Design/T3CodeWorkflow_v2.9.12_RU.md](Design/T3CodeWorkflow_v2.9.12_RU.md) for setup, isolated worktrees, security rules and verification criteria.
