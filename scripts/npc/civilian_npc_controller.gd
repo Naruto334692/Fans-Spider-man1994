@@ -24,6 +24,7 @@ var _gravity: float = 9.8
 var _patrol_index: int = 0
 var _pause_remaining: float = 0.0
 var _reaction_remaining: float = 0.0
+var _dialogue_gesture_remaining: float = 0.0
 var _lod_refresh_remaining: float = 0.0
 var _gait_phase: float = 0.0
 var _last_horizontal_speed: float = 0.0
@@ -92,6 +93,7 @@ func _physics_process(delta: float) -> void:
     move_and_slide()
     _handle_side_collisions()
     _reaction_remaining = maxf(0.0, _reaction_remaining - delta)
+    _dialogue_gesture_remaining = maxf(0.0, _dialogue_gesture_remaining - delta)
 
     _last_horizontal_speed = Vector2(velocity.x, velocity.z).length()
     _update_locomotion_animation()
@@ -206,7 +208,7 @@ func _find_animation_player(root: Node) -> AnimationPlayer:
 
 
 func _update_locomotion_animation() -> void:
-    if _active_animation_player == null or profile == null:
+    if _active_animation_player == null or profile == null or _dialogue_gesture_remaining > 0.0:
         return
     var requested_animation: StringName = profile.animation_idle
     if _reaction_remaining > 0.0:
@@ -266,6 +268,8 @@ func _yarn_command_gesture(gesture: String) -> void:
 
     if _active_animation_player != null and profile != null:
         if _active_animation_player.has_animation(profile.animation_wave):
+            var wave_clip: Animation = _active_animation_player.get_animation(profile.animation_wave)
+            _dialogue_gesture_remaining = maxf(0.1, wave_clip.length)
             _active_animation_player.play(profile.animation_wave)
             return
 
@@ -275,6 +279,7 @@ func _yarn_command_gesture(gesture: String) -> void:
         return
 
     var rest_z: float = _right_arm.rotation.z
+    _dialogue_gesture_remaining = 1.1
     var tween: Tween = create_tween()
     tween.set_loops(2)
     tween.tween_property(_right_arm, "rotation:z", rest_z - deg_to_rad(55.0), 0.18)
