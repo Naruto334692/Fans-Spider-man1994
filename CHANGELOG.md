@@ -1,3 +1,10 @@
+## v2.9.17 — Civilian NPC runtime prototype
+- Added a data-driven civilian archetype resource with movement, animation, model and LOD configuration validation.
+- Added a CharacterBody3D pedestrian controller with waypoint patrol, direct fallback for navmesh-free preview, NavigationAgent3D path support, acceleration, turning, animation-name mapping, side-collision reaction timing and four-scene LOD switching.
+- Added a greybox NPC scene with procedural placeholder gait and a separate preview level; the main game scene is unchanged.
+- Added six profile checks and a Godot 4.8 headless CI workflow.
+- Real Crayon exports, imported animation clips, cloth/skin deformation, navmesh routing and crowd avoidance are not verified by this prototype.
+
 ## v2.9.16 — Crayon Humans GLB preflight and Godot handoff
 - Added a standard-library Python validator for GLB v2 structure, buffer/accessor references, meshes, skin references, animations, morph target counts and LOD triangle-count ordering.
 - Added six synthetic unit tests, including malformed-header rejection, skinned/animated fixture checks, 52 morph-target gating and LOD ordering.
