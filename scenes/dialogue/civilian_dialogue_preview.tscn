@@ -1,0 +1,58 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/npc/civilian_npc_preview.tscn" id="1_world"]
+[ext_resource type="Script" path="res://scripts/dialogue/civilian_dialogue_preview.gd" id="2_preview"]
+[ext_resource type="Script" path="res://addons/yarn_spinner/dialogue_runner.gd" id="3_runner"]
+[ext_resource type="Script" path="res://addons/yarn_spinner/ui/line_presenter.gd" id="4_line"]
+[ext_resource type="Script" path="res://addons/yarn_spinner/ui/options_presenter.gd" id="5_options"]
+[ext_resource type="Resource" path="res://dialogue/Civilians/CivilianFirstMeeting.yarnproject" id="6_yarn"]
+
+[node name="CivilianDialoguePreview" type="Node3D"]
+script = ExtResource("2_preview")
+
+[node name="NPCWorld" parent="." instance=ExtResource("1_world")]
+
+[node name="YarnDialogueRunner" type="Node" parent="."]
+script = ExtResource("3_runner")
+yarn_project = ExtResource("6_yarn")
+start_node = "Start"
+auto_start = false
+auto_discover_commands = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="LinePresenter" type="PanelContainer" parent="CanvasLayer"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+offset_top = -190.0
+grow_horizontal = 2
+script = ExtResource("4_line")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/LinePresenter"]
+layout_mode = 2
+
+[node name="CharacterLabel" type="Label" parent="CanvasLayer/LinePresenter/VBoxContainer"]
+layout_mode = 2
+text = "Горожанин"
+
+[node name="TextLabel" type="RichTextLabel" parent="CanvasLayer/LinePresenter/VBoxContainer"]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+fit_content = true
+scroll_active = false
+
+[node name="ContinueIndicator" type="Label" parent="CanvasLayer/LinePresenter/VBoxContainer"]
+layout_mode = 2
+text = "Нажмите E или левую кнопку мыши"
+
+[node name="OptionsPresenter" type="PanelContainer" parent="CanvasLayer"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+offset_top = -360.0
+grow_horizontal = 2
+script = ExtResource("5_options")
+
+[node name="OptionsContainer" type="VBoxContainer" parent="CanvasLayer/OptionsPresenter"]
+layout_mode = 2
