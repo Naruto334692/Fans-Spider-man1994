@@ -1,3 +1,13 @@
+## v2.9.18 — Unity agent tools, GameDev Skills and Yarn Spinner
+- Added root `AGENTS.md` instructing Codex/T3 Code to use the GameDev Skills router and preserve Godot 4.8.
+- Added a PowerShell installer that obtains the official Yarn Spinner Godot GDScript add-on at a pinned upstream commit, copies only `addons/yarn_spinner`, and installs the YSPL licence.
+- Added a Russian branching civilian conversation, Yarn Project resource, standalone preview scene and GDScript startup bridge.
+- Added the NPC's Yarn auto-discovered `gesture` command with imported `Wave` animation support and greybox fallback.
+- Enabled Yarn Spinner in `project.godot`; clean checkouts must run the setup script before opening the project.
+- Updated GitHub Actions to temporarily fetch the pinned Yarn dependency and run Godot 4.8 headless import plus NPC/Yarn resource tests.
+- Documented Unity Agent Plugin as an optional Unity 6-only coding-agent extension, not an NPC runtime or a Godot add-on.
+- Third-party licence, attribution and AI-training restrictions are recorded. No Unity Editor installation, user workstation installation, real Crayon NPC model or visual scene playtest is claimed.
+
 ## v2.9.17 — Civilian NPC runtime prototype
 - Added a data-driven civilian archetype resource with movement, animation, model and LOD configuration validation.
 - Added a CharacterBody3D pedestrian controller with waypoint patrol, direct fallback for navmesh-free preview, NavigationAgent3D path support, acceleration, turning, animation-name mapping, side-collision reaction timing and four-scene LOD switching.
