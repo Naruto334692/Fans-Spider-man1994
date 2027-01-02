@@ -255,3 +255,28 @@ func _update_placeholder_gait(delta: float, horizontal_speed: float) -> void:
         _torso.position.y = 1.02 + (absf(sin(_gait_phase * 2.0)) * 0.025 if moving else sin(_gait_phase) * 0.008)
     if _head != null:
         _head.rotation.x = 0.025 * sin(_gait_phase * 0.5)
+
+
+## Yarn Spinner auto-discovered command.
+## In Yarn: <<gesture CivilianNPC wave>>
+func _yarn_command_gesture(gesture: String) -> void:
+    if gesture != "wave":
+        push_warning("Unsupported civilian dialogue gesture: %s" % gesture)
+        return
+
+    if _active_animation_player != null and profile != null:
+        if _active_animation_player.has_animation(profile.animation_wave):
+            _active_animation_player.play(profile.animation_wave)
+            return
+
+    # The greybox preview has no imported rig; animate the arm pivot instead.
+    if _right_arm == null or _debug_placeholder == null or not _debug_placeholder.visible:
+        push_warning("Civilian NPC has no Wave clip and no visible placeholder rig.")
+        return
+
+    var rest_z: float = _right_arm.rotation.z
+    var tween: Tween = create_tween()
+    tween.set_loops(2)
+    tween.tween_property(_right_arm, "rotation:z", rest_z - deg_to_rad(55.0), 0.18)
+    tween.tween_property(_right_arm, "rotation:z", rest_z + deg_to_rad(12.0), 0.18)
+    tween.tween_property(_right_arm, "rotation:z", rest_z, 0.18)
