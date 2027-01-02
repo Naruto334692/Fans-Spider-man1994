@@ -55,7 +55,7 @@ https://github.com/YarnSpinnerTool/YarnSpinner-Godot-GDScript
 
 Закреплённый upstream commit:
 `a89f451983ba4087432a3ac30548c0704c31997a`.
-В этом commit plugin manifest сообщает Yarn Spinner **3.3.2**. Официальный минимум — Godot 4.6+, поэтому версия проекта Godot 4.8 попадает в заявленный диапазон. Это GDScript add-on, .NET Godot не требуется.
+В этом commit plugin manifest сообщает Yarn Spinner **3.3.2**. Для CI на Linux x86_64 официальный Yarn Spinner docs рекомендует fallback `ysc` версии **3.3.3**; workflow устанавливает этот compiler через .NET SDK 8. Официальный минимум — Godot 4.6+, поэтому версия проекта Godot 4.8 попадает в заявленный диапазон. Это GDScript add-on, .NET Godot не требуется.
 
 ### Установка на Windows
 
@@ -101,7 +101,7 @@ Workflow `.github/workflows/godot-npc-validation.yml` временно полу�
 - импорт Yarn project;
 - загрузку диалоговой preview-сцены.
 
-Сам Yarn Spinner source не хранится в этом игровом GitHub-репозитории. CI использует отдельную копию только на время проверки.
+Сам Yarn Spinner source не хранится в этом игровом GitHub-репозитории. CI временно клонирует только add-on за пределы каталога Godot project, копирует только `addons/yarn_spinner`, LICENSE и использует ysc 3.3.3 как fallback compiler.
 
 ## 5. Границы текущего этапа
 
