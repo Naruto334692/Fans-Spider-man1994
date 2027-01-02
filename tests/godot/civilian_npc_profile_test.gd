@@ -38,11 +38,17 @@ func _run_tests() -> void:
     var preview_scene := load("res://scenes/npc/civilian_npc_preview.tscn") as PackedScene
     _expect(preview_scene != null, "civilian NPC preview scene should load")
 
+    var yarn_project := load("res://dialogue/Civilians/CivilianFirstMeeting.yarnproject")
+    _expect(yarn_project != null, "Yarn civilian conversation project should import")
+
+    var dialogue_scene := load("res://scenes/dialogue/civilian_dialogue_preview.tscn") as PackedScene
+    _expect(dialogue_scene != null, "Yarn civilian dialogue preview scene should load")
+
     if _failed:
         push_error("NPC profile tests failed: %d" % _failed)
         quit(1)
     else:
-        print("NPC profile and scene tests: PASS (8 checks)")
+        print("NPC, scene and Yarn dialogue tests: PASS (10 checks)")
         quit(0)
 
 
