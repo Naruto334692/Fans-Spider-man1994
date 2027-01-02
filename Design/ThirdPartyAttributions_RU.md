@@ -1,6 +1,6 @@
-# Third-party attributions
+# Атрибуция сторонних компонентов
 
-This file tracks third-party components that must be acknowledged by the game.
+Этот документ фиксирует сторонние компоненты, которые необходимо указать в титрах игры.
 
 ## Yarn Spinner
 
