@@ -1,0 +1,106 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/civilian_npc_controller.gd" id="1_controller"]
+[ext_resource type="Resource" path="res://resources/npc/civilian_basic.tres" id="2_profile"]
+
+[sub_resource type="CapsuleShape3D" id="NpcCollision"]
+radius = 0.28
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="TorsoMesh"]
+radius = 0.23
+height = 0.78
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="HeadMesh"]
+radius = 0.16
+height = 0.32
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CapsuleMesh" id="ArmMesh"]
+radius = 0.075
+height = 0.58
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="LegMesh"]
+radius = 0.095
+height = 0.72
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="ClothesMaterial"]
+albedo_color = Color(0.12, 0.32, 0.48, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="SkinMaterial"]
+albedo_color = Color(0.72, 0.53, 0.4, 1)
+roughness = 0.92
+
+[node name="CivilianNPC" type="CharacterBody3D"]
+script = ExtResource("1_controller")
+profile = ExtResource("2_profile")
+patrol_points = PackedVector3Array(Vector3(3, 0, -3), Vector3(3, 0, 3), Vector3(-3, 0, 3), Vector3(-3, 0, -3))
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("NpcCollision")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.35
+target_desired_distance = 0.55
+avoidance_enabled = true
+radius = 0.32
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="DebugPlaceholder" type="Node3D" parent="VisualRoot"]
+
+[node name="TorsoPivot" type="Node3D" parent="VisualRoot/DebugPlaceholder"]
+position = Vector3(0, 1.02, 0)
+
+[node name="Torso" type="MeshInstance3D" parent="VisualRoot/DebugPlaceholder/TorsoPivot"]
+mesh = SubResource("TorsoMesh")
+material_override = SubResource("ClothesMaterial")
+
+[node name="HeadPivot" type="Node3D" parent="VisualRoot/DebugPlaceholder"]
+position = Vector3(0, 1.62, 0)
+
+[node name="Head" type="MeshInstance3D" parent="VisualRoot/DebugPlaceholder/HeadPivot"]
+position = Vector3(0, 0.12, 0)
+mesh = SubResource("HeadMesh")
+material_override = SubResource("SkinMaterial")
+
+[node name="ArmLeftPivot" type="Node3D" parent="VisualRoot/DebugPlaceholder"]
+position = Vector3(0.29, 1.34, 0)
+
+[node name="ArmLeft" type="MeshInstance3D" parent="VisualRoot/DebugPlaceholder/ArmLeftPivot"]
+position = Vector3(0, -0.23, 0)
+mesh = SubResource("ArmMesh")
+material_override = SubResource("SkinMaterial")
+
+[node name="ArmRightPivot" type="Node3D" parent="VisualRoot/DebugPlaceholder"]
+position = Vector3(-0.29, 1.34, 0)
+
+[node name="ArmRight" type="MeshInstance3D" parent="VisualRoot/DebugPlaceholder/ArmRightPivot"]
+position = Vector3(0, -0.23, 0)
+mesh = SubResource("ArmMesh")
+material_override = SubResource("SkinMaterial")
+
+[node name="LegLeftPivot" type="Node3D" parent="VisualRoot/DebugPlaceholder"]
+position = Vector3(0.12, 0.69, 0)
+
+[node name="LegLeft" type="MeshInstance3D" parent="VisualRoot/DebugPlaceholder/LegLeftPivot"]
+position = Vector3(0, -0.22, 0)
+mesh = SubResource("LegMesh")
+material_override = SubResource("ClothesMaterial")
+
+[node name="LegRightPivot" type="Node3D" parent="VisualRoot/DebugPlaceholder"]
+position = Vector3(-0.12, 0.69, 0)
+
+[node name="LegRight" type="MeshInstance3D" parent="VisualRoot/DebugPlaceholder/LegRightPivot"]
+position = Vector3(0, -0.22, 0)
+mesh = SubResource("LegMesh")
+material_override = SubResource("ClothesMaterial")
