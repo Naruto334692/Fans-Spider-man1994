@@ -20,6 +20,11 @@ on:
       - "scripts/npc/**"
       - "scenes/npc/**"
       - "tests/godot/**"
+      - "dialogue/**"
+      - "scripts/dialogue/**"
+      - "scenes/dialogue/**"
+      - "Tools/Install-YarnSpinnerGodot.ps1"
+      - "AGENTS.md"
       - ".github/workflows/godot-npc-validation.yml"
   workflow_dispatch:
 
