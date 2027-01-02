@@ -2,7 +2,7 @@
 - Added a data-driven civilian archetype resource with movement, animation, model and LOD configuration validation.
 - Added a CharacterBody3D pedestrian controller with waypoint patrol, direct fallback for navmesh-free preview, NavigationAgent3D path support, acceleration, turning, animation-name mapping, side-collision reaction timing and four-scene LOD switching.
 - Added a greybox NPC scene with procedural placeholder gait and a separate preview level; the main game scene is unchanged.
-- Added six profile checks and a Godot 4.8 headless CI workflow.
+- Added six initial profile checks and a Godot 4.8 headless CI workflow; expanded the suite to eight checks by loading both NPC scenes. The extended run is pending.
 - Real Crayon exports, imported animation clips, cloth/skin deformation, navmesh routing and crowd avoidance are not verified by this prototype.
 
 ## v2.9.16 — Crayon Humans GLB preflight and Godot handoff
