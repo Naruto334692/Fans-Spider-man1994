@@ -17,6 +17,7 @@ extends CharacterBody3D
 @onready var _torso: Node3D = get_node_or_null("VisualRoot/DebugPlaceholder/TorsoPivot") as Node3D
 @onready var _head: Node3D = get_node_or_null("VisualRoot/DebugPlaceholder/HeadPivot") as Node3D
 
+var last_dialogue_gesture: StringName = &""
 var _active_model: Node3D
 var _active_animation_player: AnimationPlayer
 var _active_lod: int = -1
@@ -265,6 +266,8 @@ func _yarn_command_gesture(gesture: String) -> void:
     if gesture != "wave":
         push_warning("Unsupported civilian dialogue gesture: %s" % gesture)
         return
+
+    last_dialogue_gesture = StringName(gesture)
 
     if _active_animation_player != null and profile != null:
         if _active_animation_player.has_animation(profile.animation_wave):
