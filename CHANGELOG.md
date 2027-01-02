@@ -1,3 +1,8 @@
+## v2.9.18 — Yarn command discovery ordering
+- Deferred the civilian dialogue preview start until after YarnDialogueRunner's own deferred auto-discovery, preventing the first `gesture` command from racing the discovery pass.
+- Kept the preview's explicit `discovery_root = ".."` and the headless runtime test's `current_scene` assignment.
+- The integration test must pass on the latest commit before this NPC dialogue interaction is marked verified.
+
 ## v2.9.18 — Yarn runtime command verification
 - Added `last_dialogue_gesture` diagnostic state to the civilian NPC controller so the instance command can be tested without depending on animation playback.
 - Added `tests/godot/civilian_dialogue_runtime_test.gd`: instantiates the dialogue preview and verifies the NPC is present and receives Yarn's `gesture` command.
