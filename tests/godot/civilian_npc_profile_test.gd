@@ -5,7 +5,7 @@ const PROFILE_RESOURCE = preload("res://resources/npc/civilian_basic.tres")
 
 
 func _initialize() -> void:
-    call_deferred("_run_tests")
+    _run_tests()
 
 
 func _run_tests() -> void:
@@ -54,4 +54,4 @@ func _expect(condition: bool, message: String) -> void:
         print("PASS: ", message)
     else:
         _failed += 1
-        push_error("FAIL: ", message)
+        push_error("FAIL: " + message)
