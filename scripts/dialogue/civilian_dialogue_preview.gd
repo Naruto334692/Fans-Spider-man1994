@@ -12,4 +12,10 @@ func _ready() -> void:
         _options_presenter
     ]
     _dialogue_runner.presenters = presenters
-    _dialogue_runner.start_dialogue("Start")
+    # Let YarnDialogueRunner finish its deferred command-discovery pass first.
+    call_deferred("_start_dialogue")
+
+
+func _start_dialogue() -> void:
+    if is_instance_valid(_dialogue_runner):
+        _dialogue_runner.start_dialogue("Start")
