@@ -39,31 +39,48 @@ concurrency:
 jobs:
   godot-headless:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Checkout .NET SDK for Yarn compiler
-        uses: actions/setup-dotnet@v4
+      - name: Install .NET SDK for Yarn NativeAOT compiler
+        uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 8.0.x
-      - name: Fetch pinned Yarn add-on outside the Godot project
+          dotnet-version: 10.0.x
+      - name: Install NativeAOT Linux prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang zlib1g-dev
+      - name: Fetch pinned Yarn compiler sources outside the Godot project
         shell: bash
         run: |
           set -euo pipefail
-          YARN_DIR="$RUNNER_TEMP/yarn-spinner"
-          git clone --filter=blob:none --no-checkout https://github.com/YarnSpinnerTool/YarnSpinner-Godot-GDScript.git "$YARN_DIR"
-          git -C "$YARN_DIR" sparse-checkout init --no-cone
-          git -C "$YARN_DIR" sparse-checkout set "/addons/yarn_spinner/" "/LICENSE.md"
-          git -C "$YARN_DIR" checkout --detach a89f451983ba4087432a3ac30548c0704c31997a
-          test -f "$YARN_DIR/addons/yarn_spinner/plugin.cfg"
-          mkdir -p addons licenses
-          cp -R "$YARN_DIR/addons/yarn_spinner" addons/yarn_spinner
-          cp "$YARN_DIR/LICENSE.md" licenses/YarnSpinner-Godot-GDScript-LICENSE.md
-      - name: Install Yarn Spinner Console fallback compiler
+          YARN_DIR="$RUNNER_TEMP/YarnSpinner"
+          ADDON_DIR="$RUNNER_TEMP/YarnSpinner-Godot-GDScript"
+
+          git clone --filter=blob:none https://github.com/YarnSpinnerTool/YarnSpinner.git "$YARN_DIR"
+          git -C "$YARN_DIR" checkout --detach be40c83ca03812590194fde354d216a44311c0c9
+
+          git clone --filter=blob:none --no-checkout https://github.com/YarnSpinnerTool/YarnSpinner-Godot-GDScript.git "$ADDON_DIR"
+          git -C "$ADDON_DIR" sparse-checkout init --no-cone
+          git -C "$ADDON_DIR" sparse-checkout set "/addons/yarn_spinner/" "/native/" "/LICENSE.md"
+          git -C "$ADDON_DIR" checkout --detach a89f451983ba4087432a3ac30548c0704c31997a
+
+          test -f "$ADDON_DIR/native/build.sh"
+          test -f "$ADDON_DIR/addons/yarn_spinner/plugin.cfg"
+      - name: Build official Linux native Yarn compiler
+        shell: bash
         run: |
-          dotnet tool install --global YarnSpinner.Console --version 3.3.3
-          echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
-          "$HOME/.dotnet/tools/ysc" --version
+          set -euo pipefail
+          ADDON_DIR="$RUNNER_TEMP/YarnSpinner-Godot-GDScript"
+          cd "$ADDON_DIR/native"
+          chmod +x build.sh
+          ./build.sh linux
+          NATIVE_COMPILER="$ADDON_DIR/addons/yarn_spinner/native/bin/ysc-native-linux-x64"
+          test -x "$NATIVE_COMPILER"
+          "$NATIVE_COMPILER" --version
+          mkdir -p "$GITHUB_WORKSPACE/addons" "$GITHUB_WORKSPACE/licenses"
+          cp -R "$ADDON_DIR/addons/yarn_spinner" "$GITHUB_WORKSPACE/addons/yarn_spinner"
+          cp "$ADDON_DIR/LICENSE.md" "$GITHUB_WORKSPACE/licenses/YarnSpinner-Godot-GDScript-LICENSE.md"
       - name: Install Godot 4.8
         uses: chickensoft-games/setup-godot@v1
         with:
