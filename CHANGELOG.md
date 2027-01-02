@@ -1,3 +1,9 @@
+## v2.9.18 CI fixes
+- Corrected the packed waypoint data in `scenes/npc/civilian_npc.tscn` to Godot's serialized flat-component `PackedVector3Array` representation.
+- Moved the temporary Yarn checkout outside the Godot project root. This prevents Yarn's editor YSLS scanner from trying to parse the upstream repository's GUT test scripts without the GUT dependency.
+- Added .NET SDK 8 and official `ysc` 3.3.3 fallback compiler to GitHub Actions for Linux x86_64. The Yarn project file uses format version 5 and therefore needs a Yarn 3.3-compatible compiler; official docs currently recommend ysc 3.3.3.
+- Updated the CI to compile Yarn projects during Godot import before running the 10 NPC/dialogue checks.
+
 ## v2.9.18 — Unity agent tools, GameDev Skills and Yarn Spinner
 - Added root `AGENTS.md` instructing Codex/T3 Code to use the GameDev Skills router and preserve Godot 4.8.
 - Added a PowerShell installer that obtains the official Yarn Spinner Godot GDScript add-on at a pinned upstream commit, copies only `addons/yarn_spinner`, and installs the YSPL licence.
