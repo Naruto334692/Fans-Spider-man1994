@@ -1,3 +1,10 @@
+## v2.9.18 — Yarn Spinner CI final verification
+- GitHub Actions run `53312312139` completed successfully on the explicit NPC command binding commit.
+- NativeAOT Linux compiler build, Godot 4.8 import and Yarn dialogue compilation passed.
+- NPC/dialogue resources and compiled Yarn bytecode: **12/12 PASS**.
+- Runtime preview command dispatch to civilian NPC: **3/3 PASS**; the selected NPC receives `wave`.
+- Remaining: Windows installer not executed on the user's PC; no real Crayon GLB, Editor visual review or packaged Windows build.
+
 ## v2.9.18 — Explicit Yarn NPC command binding
 - Replaced discovery-dependent instance command registration with an explicit `DialogueRunner.add_command("gesture", Callable(civilian, "play_dialogue_gesture"))` binding to the active NPC.
 - Simplified the Yarn command to `<<gesture wave>>`; the controller records the gesture and plays the imported Wave clip or greybox fallback.
