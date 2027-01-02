@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Godot 4.8
-        uses: chickensoft-games/setup-godot-action@v1
+        uses: chickensoft-games/setup-godot@v1
         with:
           version: 4.8.0
           use-dotnet: false
