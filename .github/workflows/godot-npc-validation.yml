@@ -91,3 +91,5 @@ jobs:
         run: godot --headless --path . --editor --quit
       - name: Run NPC and dialogue resource tests
         run: timeout 120s godot --headless --path . --script res://tests/godot/civilian_npc_profile_test.gd
+      - name: Run Yarn dialogue command integration test
+        run: timeout 120s godot --headless --path . --script res://tests/godot/civilian_dialogue_runtime_test.gd
