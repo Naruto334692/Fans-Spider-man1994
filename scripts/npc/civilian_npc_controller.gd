@@ -102,14 +102,15 @@ func _get_route_direction(offset: Vector3) -> Vector3:
     if _navigation_agent != null:
         var navigation_map := _navigation_agent.get_navigation_map()
         if navigation_map.is_valid() and NavigationServer3D.map_get_iteration_id(navigation_map) > 0:
-            if not _navigation_agent.is_navigation_finished():
-                var next_position := _navigation_agent.get_next_path_position()
-                var direction := next_position - global_position
-                direction.y = 0.0
-                if direction.length_squared() > 0.0001:
-                    return direction.normalized()
-    # Open preview scenes may not contain a baked NavigationRegion3D.
-    # In the game map, a ready NavigationServer map takes precedence.
+            if _navigation_agent.is_navigation_finished():
+                return Vector3.ZERO
+            var next_position := _navigation_agent.get_next_path_position()
+            var direction := next_position - global_position
+            direction.y = 0.0
+            if direction.length_squared() > 0.0001:
+                return direction.normalized()
+            return Vector3.ZERO
+    # Direct waypoint fallback is allowed only when no navigation map is ready.
     return offset.normalized()
 
 
