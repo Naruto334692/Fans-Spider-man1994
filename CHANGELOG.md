@@ -1,3 +1,8 @@
+## v2.9.18 — Explicit Yarn NPC command binding
+- Replaced discovery-dependent instance command registration with an explicit `DialogueRunner.add_command("gesture", Callable(civilian, "play_dialogue_gesture"))` binding to the active NPC.
+- Simplified the Yarn command to `<<gesture wave>>`; the controller records the gesture and plays the imported Wave clip or greybox fallback.
+- The runtime integration test remains enabled and must pass on the latest commit before the gesture pipeline is considered verified.
+
 ## v2.9.18 — Yarn command discovery ordering
 - Deferred the civilian dialogue preview start until after YarnDialogueRunner's own deferred auto-discovery, preventing the first `gesture` command from racing the discovery pass.
 - Kept the preview's explicit `discovery_root = ".."` and the headless runtime test's `current_scene` assignment.
