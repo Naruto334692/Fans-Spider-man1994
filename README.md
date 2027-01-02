@@ -156,3 +156,15 @@ For public/commercial release involving protected Marvel IP, obtain the appropri
 ## v2.9.17 — Civilian NPC runtime prototype
 
 Added a Godot 4.8 civilian pedestrian profile and runtime controller with waypoint patrol, smoothed walk/run movement, turn response, side-collision reaction hooks, imported Crayon scene support and distance-based switching across four separately exported LOD scenes. Added an isolated greybox preview scene and a Godot headless CI workflow with profile validation tests. The placeholder is not a final character model; real Crayon GLBs, animation names, deformation, navmesh and crowd avoidance still require in-engine validation. See `Design/CivilianNpcRuntime_v2.9.17_RU.md`.
+
+
+## v2.9.18 — Unity agent tools, GameDev Skills and Yarn Spinner
+
+- Added `AGENTS.md` with engine lock and GameDev router instructions for Godot 4.8.
+- Added a pinned Yarn Spinner for Godot (GDScript) installer and a Russian civilian first-meeting conversation with a separate preview scene.
+- Connected Yarn's `gesture` command to the civilian NPC controller; an imported model may provide a `Wave` clip, otherwise the greybox uses a procedural arm wave.
+- Added a third-party attribution register.
+- Unity Agent Plugin is documented as an optional Unity 6 agent tool only; it is not a Godot runtime dependency.
+- GitHub Actions temporarily checks out the pinned Yarn add-on and runs Godot headless import and scene/dialogue tests. Upstream add-on source is not vendored in this game repository.
+
+See `Design/AgentToolchain_Unity_GamedevSkills_YarnSpinner_v2.9.18_RU.md`.
