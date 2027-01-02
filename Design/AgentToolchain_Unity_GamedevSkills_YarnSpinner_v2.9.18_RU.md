@@ -101,7 +101,7 @@ Workflow `.github/workflows/godot-npc-validation.yml` временно полу�
 - профиль NPC;
 - импорт обеих NPC preview-сцен;
 - импорт и компиляцию Yarn project с непустым `compiled_program` и наличием node `Start`;
-- runtime dispatch команды `gesture` на NPC по форме `<<gesture CivilianNPC wave>>`;
+- runtime dispatch команды `gesture` к выбранному NPC через явную `DialogueRunner.add_command()` привязку; Yarn-команда имеет форму `<<gesture wave>>`;
 - загрузку диалоговой preview-сцены.
 
 Сам Yarn Spinner source не хранится в этом игровом GitHub-репозитории. CI временно клонирует Yarn Spinner compiler source и Godot add-on за пределы папки проекта, собирает `ysc-native-linux-x64` из закреплённых исходников с .NET 10, затем копирует add-on + compiler + LICENSE в runner.
@@ -126,4 +126,8 @@ Workflow `.github/workflows/godot-npc-validation.yml` временно полу�
 
 ### Runtime command ordering fix
 
-The dialogue preview now starts Yarn with `call_deferred("_start_dialogue")`. This is deliberate: `YarnDialogueRunner._ready()` schedules instance-command discovery with `call_deferred`; the parent preview must not start the Yarn node before that scan has registered `CivilianNPC`'s `_yarn_command_gesture` method. The preview explicitly sets `discovery_root = ".."`, and the runtime test sets its instantiated preview as `SceneTree.current_scene` to reproduce normal game-scene discovery in headless mode.
+The dialogue preview now starts Yarn with `call_deferred("_start_dialogue")`. This is deliberate: `YarnDialogueRunner._ready()` schedules instance-command discovery with `call_deferred`; the parent preview must not start the Yarn node before that scan has registered `CivilianNPC`'s `_yarn_command_gesture` method. The preview explicitly binds `gesture` to the active NPC with `DialogueRunner.add_command()`, so the command does not depend on global script auto-discovery. Yarn calls `<<gesture wave>>`, and the bound NPC method receives the string `wave`.
+
+
+### Explicit NPC command binding
+The preview resolves `NPCWorld/CivilianNPC` and binds the Yarn command `gesture` directly to that instance's `play_dialogue_gesture` method. This is the intended runtime model for conversations: the dialogue runner binds commands to the current speaker NPC, rather than relying on node-name auto-discovery across an arbitrary scene tree.
