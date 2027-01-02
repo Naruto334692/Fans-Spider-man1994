@@ -55,7 +55,7 @@ https://github.com/YarnSpinnerTool/YarnSpinner-Godot-GDScript
 
 Закреплённый upstream commit:
 `a89f451983ba4087432a3ac30548c0704c31997a`.
-В этом commit plugin manifest сообщает Yarn Spinner **3.3.2**. Для CI на Linux x86_64 официальный Yarn Spinner docs рекомендует fallback `ysc` версии **3.3.3**; workflow собирает официальный NativeAOT-компилятор из закреплённого исходника, вместо использования устаревшего CLI. Официальный минимум — Godot 4.6+, поэтому версия проекта Godot 4.8 попадает в заявленный диапазон. Это GDScript add-on, .NET Godot не требуется.
+В этом commit manifest add-on сообщает версию Yarn Spinner **3.3.2**. На Linux x86_64 и Windows x64 проект собирает официальный NativeAOT-компилятор из исходников Yarn Spinner; CLI NuGet не используем, так как пакет 3.3.3 на проверке сообщал внутреннюю версию 3.3.2, а importer требует ysc 3.3.4+. Минимум add-on — Godot 4.6+, поэтому Godot 4.8 попадает в заявленный диапазон. Runtime написан на GDScript, .NET Godot не требуется.
 
 ### Установка на Windows
 
@@ -70,6 +70,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Tools\Install-YarnSpinnerG
 - собирает `ysc-native-windows-x64.exe` через официальный `native/build.sh windows` и NativeAOT;
 - копирует только `addons/yarn_spinner` в основной проект;
 - копирует upstream `LICENSE.md` в `licenses/`;
+- требует Git for Windows (Git Bash), .NET 10 SDK и Visual Studio 2022 Build Tools с workload **Desktop development with C++** и Windows SDK для NativeAOT сборки;
 - не копирует тесты, README, примеры или весь upstream-репозиторий;
 - не заменяет существующий add-on без явного параметра `-Force`.
 
@@ -99,7 +100,8 @@ Godot GDScript add-on использует **Yarn Spinner Public Licence (YSPL)*
 Workflow `.github/workflows/godot-npc-validation.yml` временно получает Yarn Spinner из официального репозитория на закреплённом commit, копирует add-on в runner и выполняет headless import Godot 4.8. Затем тестирует:
 - профиль NPC;
 - импорт обеих NPC preview-сцен;
-- импорт Yarn project;
+- импорт и компиляцию Yarn project с непустым `compiled_program` и наличием node `Start`;
+- runtime dispatch команды `gesture` на NPC по форме `<<gesture CivilianNPC wave>>`;
 - загрузку диалоговой preview-сцены.
 
 Сам Yarn Spinner source не хранится в этом игровом GitHub-репозитории. CI временно клонирует Yarn Spinner compiler source и Godot add-on за пределы папки проекта, собирает `ysc-native-linux-x64` из закреплённых исходников с .NET 10, затем копирует add-on + compiler + LICENSE в runner.
@@ -109,7 +111,7 @@ Workflow `.github/workflows/godot-npc-validation.yml` временно полу�
 - Unity Agent Plugin не устанавливался в пользовательский Codex и не использовался для создания runtime кода.
 - GameDev Skills не устанавливались на пользовательский компьютер; в проект добавлен `AGENTS.md` для router после установки коллекции.
 - Yarn Spinner add-on не скопирован в GitHub branch; он устанавливается закреплённым скриптом на рабочем ПК и временно в GitHub Actions.
-- Диалог и scene wiring добавлены, но фактический import/compile и запуск сцены должны быть подтверждены GitHub Actions и последующим открытием в Godot Editor.
+- GitHub Actions подтвердил headless импорт и компиляцию Yarn на Linux; отдельный runtime dispatch test проверяет выполнение instance command. Визуальный просмотр preview сцены и проверка установщика на пользовательской Windows пока не выполнены.
 - Не заявляются готовый Unity NPC, Unity sandbox, финальный 3D человек, локализация всего игрового сценария или озвучка.
 
 ## Официальные источники
