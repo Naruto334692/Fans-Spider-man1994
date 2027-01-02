@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/npc/civilian_npc.tscn" id="1_npc"]
+[ext_resource type="Script" path="res://scenes/npc/civilian_npc_preview.gd" id="2_preview"]
+
+[sub_resource type="PlaneMesh" id="GroundMesh"]
+size = Vector2(16, 16)
+
+[sub_resource type="BoxShape3D" id="GroundShape"]
+size = Vector3(16, 0.2, 16)
+
+[sub_resource type="StandardMaterial3D" id="GroundMaterial"]
+albedo_color = Color(0.27, 0.3, 0.31, 1)
+roughness = 1.0
+
+[node name="CivilianNpcPreview" type="Node3D"]
+script = ExtResource("2_preview")
+
+[node name="Ground" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("GroundShape")
+
+[node name="GroundVisual" type="MeshInstance3D" parent="Ground"]
+position = Vector3(0, 0.01, 0)
+mesh = SubResource("GroundMesh")
+material_override = SubResource("GroundMaterial")
+
+[node name="CivilianNPC" parent="." instance=ExtResource("1_npc")]
+position = Vector3(-3, 0, -3)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48, -32, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(9, 8, 11)
+current = true
