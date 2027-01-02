@@ -36,4 +36,4 @@ jobs:
       - name: Import project and parse scenes/scripts
         run: godot --headless --path . --editor --quit
       - name: Run NPC profile tests
-        run: godot --headless --path . --script res://tests/godot/civilian_npc_profile_test.gd
+        run: timeout 120s godot --headless --path . --script res://tests/godot/civilian_npc_profile_test.gd
