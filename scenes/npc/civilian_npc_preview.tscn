@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/npc/civilian_npc.tscn" id="1_npc"]
 [ext_resource type="Script" path="res://scenes/npc/civilian_npc_preview.gd" id="2_preview"]
