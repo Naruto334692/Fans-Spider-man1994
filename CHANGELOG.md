@@ -1,3 +1,9 @@
+## v2.9.15 — Crayon Humans NPC authoring pipeline
+- Added `ArtPipeline/CrayonHumans/README_RU.md` with the Crayon Humans → Blender → Godot 4.8 NPC workflow.
+- Documented GLB and LOD 0–3 export, skeleton/skin-weight/face-shape checks, animation validation, and attribution/licence handling.
+- Kept Crayon Humans as a separate upstream dependency; no third-party source, generated character assets, or successful runtime import is claimed.
+- Runtime verification pending: no Crayon character has yet been generated/imported into Blender or Godot in this environment.
+
 ## v2.9.13 — T3 Code first-run checklist
 
 - Added Windows desktop + Codex CLI + GitHub + Android/T3 Connect setup steps.
