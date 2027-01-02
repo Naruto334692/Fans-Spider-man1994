@@ -1,3 +1,10 @@
+## v2.9.16 — Crayon Humans GLB preflight and Godot handoff
+- Added a standard-library Python validator for GLB v2 structure, buffer/accessor references, meshes, skin references, animations, morph target counts and LOD triangle-count ordering.
+- Added six synthetic unit tests, including malformed-header rejection, skinned/animated fixture checks, 52 morph-target gating and LOD ordering.
+- Added GitHub Actions workflow using Python 3.11 for py_compile and unittest discovery.
+- Expanded the Russian Crayon Humans guide with the upstream Godot add-on install flow, In place vs root motion, GLB axis/unit conventions, official rig-check command and explicit Godot 4.8 verification gap.
+- No production character asset was generated or imported; the validator is not a substitute for deformation, cloth, animation-quality or Godot runtime tests.
+
 ## v2.9.15 — Crayon Humans NPC authoring pipeline
 - Added `ArtPipeline/CrayonHumans/README_RU.md` with the Crayon Humans → Blender → Godot 4.8 NPC workflow.
 - Documented GLB and LOD 0–3 export, skeleton/skin-weight/face-shape checks, animation validation, and attribution/licence handling.
