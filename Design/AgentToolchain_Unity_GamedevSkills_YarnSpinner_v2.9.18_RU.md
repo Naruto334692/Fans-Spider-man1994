@@ -131,3 +131,16 @@ The dialogue preview now starts Yarn with `call_deferred("_start_dialogue")`. Th
 
 ### Explicit NPC command binding
 The preview resolves `NPCWorld/CivilianNPC` and binds the Yarn command `gesture` directly to that instance's `play_dialogue_gesture` method. This is the intended runtime model for conversations: the dialogue runner binds commands to the current speaker NPC, rather than relying on node-name auto-discovery across an arbitrary scene tree.
+
+
+## CI verification for the Yarn/NPC dialogue path
+
+GitHub Actions run **53312312139** completed with conclusion `success` on Godot 4.8. Confirmed steps:
+- Linux NativeAOT Yarn compiler built from the pinned upstream sources.
+- Godot 4.8 headless project import and Yarn project compilation completed.
+- NPC/dialogue resource tests: **12/12 PASS**, including non-empty compiled program and `Start` node.
+- Yarn runtime command integration: **3/3 PASS**, including the `gesture wave` command reaching the active civilian NPC through an explicit callable binding.
+
+Run: https://github.com/Naruto334692/Fans-Spider-man1994/actions/runs/53312312139
+
+The headless log contains one Dummy Renderer RID allocation leak at process shutdown; GitHub Actions still reports the job as successful. This is not a visual Editor or GPU validation. The Windows installer, real Crayon model, and on-device/editor playback still require separate checks.
