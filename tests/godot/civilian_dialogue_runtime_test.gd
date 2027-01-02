@@ -18,6 +18,7 @@ func _run_test() -> void:
         return
 
     root.add_child(dialogue_instance)
+    current_scene = dialogue_instance
     await process_frame
     await create_timer(0.35).timeout
 
