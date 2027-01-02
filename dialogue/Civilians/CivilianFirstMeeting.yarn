@@ -2,7 +2,7 @@ title: Start
 ---
 <<declare $asked_directions = false>>
 <<declare $asked_about_city = false>>
-<<gesture CivilianNPC wave>>
+<<gesture wave>>
 Горожанин: Добрый день! Вы впервые в этом районе?
 
 -> Как пройти к набережной?
