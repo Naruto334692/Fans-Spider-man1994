@@ -18,6 +18,7 @@ yarn_project = ExtResource("6_yarn")
 start_node = "Start"
 auto_start = false
 auto_discover_commands = true
+discovery_root = NodePath("..")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
