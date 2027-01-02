@@ -122,3 +122,8 @@ Workflow `.github/workflows/godot-npc-validation.yml` временно полу�
 - Yarn Spinner Godot: https://github.com/YarnSpinnerTool/YarnSpinner-Godot-GDScript
 - Yarn Spinner Godot install: https://www.yarnspinner.dev/docs/godot/gdscript/01-installation/
 - Yarn Spinner license: https://www.yarnspinner.dev/license/
+
+
+### Runtime command ordering fix
+
+The dialogue preview now starts Yarn with `call_deferred("_start_dialogue")`. This is deliberate: `YarnDialogueRunner._ready()` schedules instance-command discovery with `call_deferred`; the parent preview must not start the Yarn node before that scan has registered `CivilianNPC`'s `_yarn_command_gesture` method. The preview explicitly sets `discovery_root = ".."`, and the runtime test sets its instantiated preview as `SceneTree.current_scene` to reproduce normal game-scene discovery in headless mode.
