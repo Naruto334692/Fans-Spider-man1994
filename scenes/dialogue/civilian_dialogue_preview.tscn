@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/npc/civilian_npc_preview.tscn" id="1_world"]
 [ext_resource type="Script" path="res://scripts/dialogue/civilian_dialogue_preview.gd" id="2_preview"]
@@ -44,7 +44,7 @@ scroll_active = false
 
 [node name="ContinueIndicator" type="Label" parent="CanvasLayer/LinePresenter/VBoxContainer"]
 layout_mode = 2
-text = "Нажмите E или левую кнопку мыши"
+text = "Нажмите Enter/Space или левую кнопку мыши"
 
 [node name="OptionsPresenter" type="PanelContainer" parent="CanvasLayer"]
 anchors_preset = 12
