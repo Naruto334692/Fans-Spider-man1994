@@ -139,3 +139,15 @@ For public/commercial release involving protected Marvel IP, obtain the appropri
 ## v2.9.15 — Crayon Humans NPC pipeline
 
 Добавлена инструкция по использованию внешнего Crayon Humans для создания человекоподобных NPC и экспорта GLB/LOD в Blender и Godot 4.8. Описаны проверка гуманоидного скелета, skin weights, 52 лицевых shape keys, анимаций, одежды, LOD и лицензий CC BY 4.0. Внешний инструмент остаётся отдельным upstream-проектом; его исходники и игровые NPC-модели в этот коммит не включены. См. `ArtPipeline/CrayonHumans/README_RU.md`.
+
+
+## v2.9.16 — Crayon Humans GLB preflight
+
+Добавлены read-only валидатор экспортированных GLB, шесть unit-тестов и GitHub Actions workflow. Валидатор проверяет контейнер glTF 2.0, целостность ссылок на buffers/accessors/meshes/skins/animations, наличие скелета и 52 лицевых morph targets по запрошенным флагам, а также порядок LOD по приблизительному количеству треугольников. Обновлена русская инструкция по реальному пути Godot add-on, In place/root motion и проверке `crayon-rig.mjs check`.
+
+- Инструкция: `ArtPipeline/CrayonHumans/README_RU.md`
+- Валидатор: `ArtPipeline/CrayonHumans/validate_crayon_glb.py`
+- Тесты: `ArtPipeline/CrayonHumans/tests/test_validate_crayon_glb.py`
+- CI: `.github/workflows/crayon-glb-preflight.yml`
+
+Это preflight, а не замена Blender review/Godot import test. Проверка на реальных Crayon-экспортах и Godot 4.8 ещё не выполнена.
