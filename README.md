@@ -165,7 +165,7 @@ Added a Godot 4.8 civilian pedestrian profile and runtime controller with waypoi
 - Connected Yarn's `gesture` command to the civilian NPC controller; an imported model may provide a `Wave` clip, otherwise the greybox uses a procedural arm wave.
 - Added a third-party attribution register.
 - Unity Agent Plugin is documented as an optional Unity 6 agent tool only; it is not a Godot runtime dependency.
-- Yarn NPC runtime gesture is covered by a separate Godot SceneTree integration test; local Windows add-on installation still requires the documented .NET 10 / C++ toolchain.
+- Yarn NPC runtime gesture is covered by a separate Godot SceneTree integration test; GitHub Actions run 53312312139 passed 12/12 resource/bytecode checks and 3/3 runtime gesture checks on Godot 4.8. Local Windows add-on installation still requires the documented .NET 10 / C++ toolchain.
 - GitHub Actions temporarily builds the pinned Yarn NativeAOT compiler outside the project and then runs Godot headless import and scene/dialogue tests. The Windows setup script requires .NET 10 and Visual Studio C++ Build Tools. Upstream add-on source is not vendored in this game repository.
 
 See `Design/AgentToolchain_Unity_GamedevSkills_YarnSpinner_v2.9.18_RU.md`.
