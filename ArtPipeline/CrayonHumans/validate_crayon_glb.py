@@ -136,7 +136,7 @@ def validate_file(path: Path, require_skin: bool, require_animations: bool,
             report.errors.append(f"bufferViews[{i}].byteOffset must be non-negative")
         if isinstance(length, bool) or not isinstance(length, int) or length < 0:
             report.errors.append(f"bufferViews[{i}].byteLength must be non-negative")
-        elif buf is not None and isinstance(start, int) and start >= 0:
+        elif isinstance(buf, dict) and isinstance(start, int) and start >= 0:
             if start + length > buf.get("byteLength", -1):
                 report.errors.append(f"bufferViews[{i}] exceeds its buffer")
 
