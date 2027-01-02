@@ -23,6 +23,7 @@ extends Resource
 @export var animation_walk: StringName = &"Walk"
 @export var animation_run: StringName = &"Run"
 @export var animation_reaction: StringName = &"HitReact"
+@export var animation_wave: StringName = &"Wave"
 @export var animation_face_smile_left: StringName = &"mouthSmileLeft"
 @export var animation_face_smile_right: StringName = &"mouthSmileRight"
 @export_range(0.0, 1.0, 0.05) var idle_smile_weight: float = 0.0
