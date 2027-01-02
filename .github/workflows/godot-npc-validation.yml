@@ -22,9 +22,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: godot-npc-validation-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   godot-headless:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - name: Install Godot 4.8
