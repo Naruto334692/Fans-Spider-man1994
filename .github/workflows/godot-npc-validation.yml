@@ -12,6 +12,7 @@ on:
       - "scripts/dialogue/**"
       - "scenes/dialogue/**"
       - "Tools/Install-YarnSpinnerGodot.ps1"
+      - "AGENTS.md"
       - ".github/workflows/godot-npc-validation.yml"
   pull_request:
     paths:
@@ -41,24 +42,35 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Checkout pinned Yarn Spinner for Godot
-        uses: actions/checkout@v4
+      - name: Checkout .NET SDK for Yarn compiler
+        uses: actions/setup-dotnet@v4
         with:
-          repository: YarnSpinnerTool/YarnSpinner-Godot-GDScript
-          ref: a89f451983ba4087432a3ac30548c0704c31997a
-          path: vendor/YarnSpinner-Godot-GDScript
-      - name: Install Yarn Spinner add-on for CI
+          dotnet-version: 8.0.x
+      - name: Fetch pinned Yarn add-on outside the Godot project
+        shell: bash
         run: |
+          set -euo pipefail
+          YARN_DIR="$RUNNER_TEMP/yarn-spinner"
+          git clone --filter=blob:none --no-checkout https://github.com/YarnSpinnerTool/YarnSpinner-Godot-GDScript.git "$YARN_DIR"
+          git -C "$YARN_DIR" sparse-checkout init --no-cone
+          git -C "$YARN_DIR" sparse-checkout set "/addons/yarn_spinner/" "/LICENSE.md"
+          git -C "$YARN_DIR" checkout --detach a89f451983ba4087432a3ac30548c0704c31997a
+          test -f "$YARN_DIR/addons/yarn_spinner/plugin.cfg"
           mkdir -p addons licenses
-          cp -R vendor/YarnSpinner-Godot-GDScript/addons/yarn_spinner addons/yarn_spinner
-          cp vendor/YarnSpinner-Godot-GDScript/LICENSE.md licenses/YarnSpinner-Godot-GDScript-LICENSE.md
+          cp -R "$YARN_DIR/addons/yarn_spinner" addons/yarn_spinner
+          cp "$YARN_DIR/LICENSE.md" licenses/YarnSpinner-Godot-GDScript-LICENSE.md
+      - name: Install Yarn Spinner Console fallback compiler
+        run: |
+          dotnet tool install --global YarnSpinner.Console --version 3.3.3
+          echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
+          "$HOME/.dotnet/tools/ysc" --version
       - name: Install Godot 4.8
         uses: chickensoft-games/setup-godot@v1
         with:
           version: 4.8.0
           use-dotnet: false
           include-templates: false
-      - name: Import project and parse scenes/scripts
+      - name: Import project and compile Yarn projects
         run: godot --headless --path . --editor --quit
-      - name: Run NPC profile tests
+      - name: Run NPC and dialogue resource tests
         run: timeout 120s godot --headless --path . --script res://tests/godot/civilian_npc_profile_test.gd
