@@ -55,7 +55,7 @@ https://github.com/YarnSpinnerTool/YarnSpinner-Godot-GDScript
 
 Закреплённый upstream commit:
 `a89f451983ba4087432a3ac30548c0704c31997a`.
-В этом commit plugin manifest сообщает Yarn Spinner **3.3.2**. Для CI на Linux x86_64 официальный Yarn Spinner docs рекомендует fallback `ysc` версии **3.3.3**; workflow устанавливает этот compiler через .NET SDK 8. Официальный минимум — Godot 4.6+, поэтому версия проекта Godot 4.8 попадает в заявленный диапазон. Это GDScript add-on, .NET Godot не требуется.
+В этом commit plugin manifest сообщает Yarn Spinner **3.3.2**. Для CI на Linux x86_64 официальный Yarn Spinner docs рекомендует fallback `ysc` версии **3.3.3**; workflow собирает официальный NativeAOT-компилятор из закреплённого исходника, вместо использования устаревшего CLI. Официальный минимум — Godot 4.6+, поэтому версия проекта Godot 4.8 попадает в заявленный диапазон. Это GDScript add-on, .NET Godot не требуется.
 
 ### Установка на Windows
 
@@ -66,7 +66,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Tools\Install-YarnSpinnerG
 ```
 
 Установщик:
-- получает исходники по закреплённому commit через Git sparse-checkout;
+- получает исходники Yarn Spinner и Godot add-on по закреплённым commit;
+- собирает `ysc-native-windows-x64.exe` через официальный `native/build.sh windows` и NativeAOT;
 - копирует только `addons/yarn_spinner` в основной проект;
 - копирует upstream `LICENSE.md` в `licenses/`;
 - не копирует тесты, README, примеры или весь upstream-репозиторий;
@@ -101,7 +102,7 @@ Workflow `.github/workflows/godot-npc-validation.yml` временно полу�
 - импорт Yarn project;
 - загрузку диалоговой preview-сцены.
 
-Сам Yarn Spinner source не хранится в этом игровом GitHub-репозитории. CI временно клонирует только add-on за пределы каталога Godot project, копирует только `addons/yarn_spinner`, LICENSE и использует ysc 3.3.3 как fallback compiler.
+Сам Yarn Spinner source не хранится в этом игровом GitHub-репозитории. CI временно клонирует Yarn Spinner compiler source и Godot add-on за пределы папки проекта, собирает `ysc-native-linux-x64` из закреплённых исходников с .NET 10, затем копирует add-on + compiler + LICENSE в runner.
 
 ## 5. Границы текущего этапа
 
