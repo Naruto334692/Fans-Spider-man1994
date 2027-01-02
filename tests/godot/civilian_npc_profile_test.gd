@@ -25,7 +25,8 @@ func _run_tests() -> void:
     _expect(_has_issue(profile.validate(), "lod_distances_m"), "non-monotonic LOD distances should be rejected")
 
     profile.lod_distances_m = Vector3(18.0, 40.0, 70.0)
-    profile.model_lod_scenes = [PackedScene.new()]
+    profile.model_lod_scenes.clear()
+    profile.model_lod_scenes.append(PackedScene.new())
     _expect(_has_issue(profile.validate(), "exactly four"), "partial LOD scene set should be rejected")
 
     var loaded_profile := PROFILE_RESOURCE as Resource
