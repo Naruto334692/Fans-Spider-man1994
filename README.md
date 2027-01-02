@@ -134,3 +134,8 @@ The v2.0 patch adds portable C++17 CombatHitPolicy, UHeroCombatHitWindowNotifySt
 Portable CMake/CTest, strict-warning, no-exceptions and ASan/UBSan checks have been run for the incremental modules. Actual UHT/UBT compilation, Blueprint compilation, Editor/PIE, montage playback, enemy health integration, multiplayer RPC/replication and packaged Windows build have not been performed. The repository snapshot lacks root .uproject, Target.cs and Build.cs scaffolding; this repository is source code, not a verified executable.
 
 For public/commercial release involving protected Marvel IP, obtain the appropriate licence or replace those elements with original IP.
+
+
+## v2.9.15 — Crayon Humans NPC pipeline
+
+Добавлена инструкция по использованию внешнего Crayon Humans для создания человекоподобных NPC и экспорта GLB/LOD в Blender и Godot 4.8. Описаны проверка гуманоидного скелета, skin weights, 52 лицевых shape keys, анимаций, одежды, LOD и лицензий CC BY 4.0. Внешний инструмент остаётся отдельным upstream-проектом; его исходники и игровые NPC-модели в этот коммит не включены. См. `ArtPipeline/CrayonHumans/README_RU.md`.
