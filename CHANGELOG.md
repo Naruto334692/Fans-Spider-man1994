@@ -1,3 +1,10 @@
+## v2.9.18 NativeAOT compiler and dialogue verification update
+- Replaced the mismatched `ysc` NuGet fallback: package 3.3.3 reported internal compiler 3.3.2 while the pinned add-on explicitly requires ysc 3.3.4+.
+- GitHub Actions now builds the add-on's official NativeAOT compiler using its `native/build.sh linux` and pinned Yarn Spinner source commit, then imports the dialogue project with the native compiler.
+- Windows installer now builds `ysc-native-windows-x64.exe` with the official `native/build.sh windows`; requires .NET 10 SDK, Git Bash and Visual Studio C++ Build Tools.
+- Expanded Godot tests to check that the Yarn compiled bytecode is non-empty and that the compiled graph contains the `Start` node, so an importer warning can no longer pass silently.
+- The previous run completed with a successful Godot process but logged a compiler version error; it is not counted as a successful Yarn compile.
+
 ## v2.9.18 CI fixes
 - Corrected the packed waypoint data in `scenes/npc/civilian_npc.tscn` to Godot's serialized flat-component `PackedVector3Array` representation.
 - Moved the temporary Yarn checkout outside the Godot project root. This prevents Yarn's editor YSLS scanner from trying to parse the upstream repository's GUT test scripts without the GUT dependency.
