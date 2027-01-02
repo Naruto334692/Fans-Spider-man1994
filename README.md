@@ -151,3 +151,8 @@ For public/commercial release involving protected Marvel IP, obtain the appropri
 - CI: `.github/workflows/crayon-glb-preflight.yml`
 
 Это preflight, а не замена Blender review/Godot import test. Проверка на реальных Crayon-экспортах и Godot 4.8 ещё не выполнена.
+
+
+## v2.9.17 — Civilian NPC runtime prototype
+
+Added a Godot 4.8 civilian pedestrian profile and runtime controller with waypoint patrol, smoothed walk/run movement, turn response, side-collision reaction hooks, imported Crayon scene support and distance-based switching across four separately exported LOD scenes. Added an isolated greybox preview scene and a Godot headless CI workflow with profile validation tests. The placeholder is not a final character model; real Crayon GLBs, animation names, deformation, navmesh and crowd avoidance still require in-engine validation. See `Design/CivilianNpcRuntime_v2.9.17_RU.md`.
