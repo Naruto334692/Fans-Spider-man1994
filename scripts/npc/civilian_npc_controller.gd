@@ -91,6 +91,7 @@ func _physics_process(delta: float) -> void:
 
     move_and_slide()
     _handle_side_collisions()
+    _reaction_remaining = maxf(0.0, _reaction_remaining - delta)
 
     _last_horizontal_speed = Vector2(velocity.x, velocity.z).length()
     _update_locomotion_animation()
@@ -209,7 +210,6 @@ func _update_locomotion_animation() -> void:
     var requested_animation: StringName = profile.animation_idle
     if _reaction_remaining > 0.0:
         requested_animation = profile.animation_reaction
-        _reaction_remaining = maxf(0.0, _reaction_remaining - get_physics_process_delta_time())
     elif _last_horizontal_speed > 0.08:
         requested_animation = profile.animation_walk
         if run_between_points and _last_horizontal_speed > profile.walk_speed_mps * 1.35:
