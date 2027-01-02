@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/npc/civilian_npc_controller.gd" id="1_controller"]
 [ext_resource type="Resource" path="res://resources/npc/civilian_basic.tres" id="2_profile"]
@@ -51,7 +51,6 @@ shape = SubResource("NpcCollision")
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
 path_desired_distance = 0.35
 target_desired_distance = 0.55
-avoidance_enabled = true
 radius = 0.32
 
 [node name="VisualRoot" type="Node3D" parent="."]
