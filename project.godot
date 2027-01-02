@@ -1,0 +1,21 @@
+; WEB CITY CHRONICLES — Godot 4 project bootstrap
+; PC-first renderer: Forward+ enables RenderingDevice compute and volumetric effects.
+; Hardware ray tracing is optional and must pass runtime capability checks.
+config_version=5
+
+[application]
+config/name="WEB CITY CHRONICLES"
+run/main_scene="res://scenes/world/world_root.tscn"
+
+[display]
+window/size/viewport_width=1600
+window/size/viewport_height=900
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+
+[editor_plugins]
+enabled=PackedStringArray("res://addons/city_map_editor/plugin.cfg", "res://addons/yarn_spinner/plugin.cfg")

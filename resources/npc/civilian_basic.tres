@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CivilianNpcProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/npc/civilian_npc_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+npc_id = &"civilian_basic"
+display_name = "Горожанин — прохожий"
+role = &"pedestrian"
+lod_distances_m = Vector3(18, 40, 70)
+walk_speed_mps = 1.35
+run_speed_mps = 3.8
+acceleration_mps2 = 5.0
+turn_speed_deg_s = 540.0
+arrival_radius_m = 0.55
+animation_idle = &"Idle"
+animation_walk = &"Walk"
+animation_run = &"Run"
+animation_reaction = &"HitReact"
+animation_wave = &"Wave"

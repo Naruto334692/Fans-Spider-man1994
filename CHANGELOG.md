@@ -1,3 +1,103 @@
+## v2.9.18 — Yarn Spinner CI final verification
+- GitHub Actions run `53312312139` completed successfully on the explicit NPC command binding commit.
+- NativeAOT Linux compiler build, Godot 4.8 import and Yarn dialogue compilation passed.
+- NPC/dialogue resources and compiled Yarn bytecode: **12/12 PASS**.
+- Runtime preview command dispatch to civilian NPC: **3/3 PASS**; the selected NPC receives `wave`.
+- Remaining: Windows installer not executed on the user's PC; no real Crayon GLB, Editor visual review or packaged Windows build.
+
+## v2.9.18 — Explicit Yarn NPC command binding
+- Replaced discovery-dependent instance command registration with an explicit `DialogueRunner.add_command("gesture", Callable(civilian, "play_dialogue_gesture"))` binding to the active NPC.
+- Simplified the Yarn command to `<<gesture wave>>`; the controller records the gesture and plays the imported Wave clip or greybox fallback.
+- The runtime integration test remains enabled and must pass on the latest commit before the gesture pipeline is considered verified.
+
+## v2.9.18 — Yarn command discovery ordering
+- Deferred the civilian dialogue preview start until after YarnDialogueRunner's own deferred auto-discovery, preventing the first `gesture` command from racing the discovery pass.
+- Kept the preview's explicit `discovery_root = ".."` and the headless runtime test's `current_scene` assignment.
+- The integration test must pass on the latest commit before this NPC dialogue interaction is marked verified.
+
+## v2.9.18 — Yarn runtime command verification
+- Added `last_dialogue_gesture` diagnostic state to the civilian NPC controller so the instance command can be tested without depending on animation playback.
+- Added `tests/godot/civilian_dialogue_runtime_test.gd`: instantiates the dialogue preview and verifies the NPC is present and receives Yarn's `gesture` command.
+- Extended Godot NPC validation workflow to run the dialogue runtime integration test after the 12 profile/import/bytecode checks.
+- Confirmed from upstream Yarn source: non-static `_yarn_command_*` methods are registered as instance commands; first Yarn argument resolves a node by name and remaining arguments go to the method. `<<gesture CivilianNPC wave>>` matches `_yarn_command_gesture(gesture: String)`.
+
+## v2.9.18 NativeAOT compiler and dialogue verification update
+- Replaced the mismatched `ysc` NuGet fallback: package 3.3.3 reported internal compiler 3.3.2 while the pinned add-on explicitly requires ysc 3.3.4+.
+- GitHub Actions now builds the add-on's official NativeAOT compiler using its `native/build.sh linux` and pinned Yarn Spinner source commit, then imports the dialogue project with the native compiler.
+- Windows installer now builds `ysc-native-windows-x64.exe` with the official `native/build.sh windows`; requires .NET 10 SDK, Git Bash and Visual Studio C++ Build Tools.
+- Expanded Godot tests to check that the Yarn compiled bytecode is non-empty and that the compiled graph contains the `Start` node, so an importer warning can no longer pass silently.
+- The previous run completed with a successful Godot process but logged a compiler version error; it is not counted as a successful Yarn compile.
+
+## v2.9.18 CI fixes
+- Corrected the packed waypoint data in `scenes/npc/civilian_npc.tscn` to Godot's serialized flat-component `PackedVector3Array` representation.
+- Moved the temporary Yarn checkout outside the Godot project root. This prevents Yarn's editor YSLS scanner from trying to parse the upstream repository's GUT test scripts without the GUT dependency.
+- Added .NET SDK 8 and official `ysc` 3.3.3 fallback compiler to GitHub Actions for Linux x86_64. The Yarn project file uses format version 5 and therefore needs a Yarn 3.3-compatible compiler; official docs currently recommend ysc 3.3.3.
+- Updated the CI to compile Yarn projects during Godot import before running the 10 NPC/dialogue checks.
+
+## v2.9.18 — Unity agent tools, GameDev Skills and Yarn Spinner
+- Added root `AGENTS.md` instructing Codex/T3 Code to use the GameDev Skills router and preserve Godot 4.8.
+- Added a PowerShell installer that obtains the official Yarn Spinner Godot GDScript add-on at a pinned upstream commit, copies only `addons/yarn_spinner`, and installs the YSPL licence.
+- Added a Russian branching civilian conversation, Yarn Project resource, standalone preview scene and GDScript startup bridge.
+- Added the NPC's Yarn auto-discovered `gesture` command with imported `Wave` animation support and greybox fallback.
+- Enabled Yarn Spinner in `project.godot`; clean checkouts must run the setup script before opening the project.
+- Updated GitHub Actions to temporarily fetch the pinned Yarn dependency and run Godot 4.8 headless import plus NPC/Yarn resource tests.
+- Documented Unity Agent Plugin as an optional Unity 6-only coding-agent extension, not an NPC runtime or a Godot add-on.
+- Third-party licence, attribution and AI-training restrictions are recorded. No Unity Editor installation, user workstation installation, real Crayon NPC model or visual scene playtest is claimed.
+
+## v2.9.17 — Civilian NPC runtime prototype
+- Added a data-driven civilian archetype resource with movement, animation, model and LOD configuration validation.
+- Added a CharacterBody3D pedestrian controller with waypoint patrol, direct fallback for navmesh-free preview, NavigationAgent3D path support, acceleration, turning, animation-name mapping, side-collision reaction timing and four-scene LOD switching.
+- Added a greybox NPC scene with procedural placeholder gait and a separate preview level; the main game scene is unchanged.
+- Added six initial profile checks and a Godot 4.8 headless CI workflow; expanded the suite to eight checks by loading both NPC scenes. The extended run is pending.
+- Real Crayon exports, imported animation clips, cloth/skin deformation, navmesh routing and crowd avoidance are not verified by this prototype.
+
+## v2.9.16 — Crayon Humans GLB preflight and Godot handoff
+- Added a standard-library Python validator for GLB v2 structure, buffer/accessor references, meshes, skin references, animations, morph target counts and LOD triangle-count ordering.
+- Added six synthetic unit tests, including malformed-header rejection, skinned/animated fixture checks, 52 morph-target gating and LOD ordering.
+- Added GitHub Actions workflow using Python 3.11 for py_compile and unittest discovery.
+- Expanded the Russian Crayon Humans guide with the upstream Godot add-on install flow, In place vs root motion, GLB axis/unit conventions, official rig-check command and explicit Godot 4.8 verification gap.
+- No production character asset was generated or imported; the validator is not a substitute for deformation, cloth, animation-quality or Godot runtime tests.
+
+## v2.9.15 — Crayon Humans NPC authoring pipeline
+- Added `ArtPipeline/CrayonHumans/README_RU.md` with the Crayon Humans → Blender → Godot 4.8 NPC workflow.
+- Documented GLB and LOD 0–3 export, skeleton/skin-weight/face-shape checks, animation validation, and attribution/licence handling.
+- Kept Crayon Humans as a separate upstream dependency; no third-party source, generated character assets, or successful runtime import is claimed.
+- Runtime verification pending: no Crayon character has yet been generated/imported into Blender or Godot in this environment.
+
+## v2.9.13 — T3 Code first-run checklist
+
+- Added Windows desktop + Codex CLI + GitHub + Android/T3 Connect setup steps.
+- Added safe first-run test, Supervised permission mode, approval for new devices and acceptance checklist.
+- Updated the v2.9.12 workflow guide with current upstream install, remote-access and source-control instructions.
+- Documentation only: no user device installation, provider authorization, Android pairing or agent run was performed.
+
+## v2.9.12 — T3 Code agent workflow
+
+- Added Russian integration guide for using T3 Code as an external coding-agent control plane with this Godot 4.8 project.
+- Documented isolated Git worktrees, agent role separation, local verification commands, approval-first security and acceptance criteria.
+- T3 Code source is not copied into the game repository and is not a runtime dependency.
+- Documentation only: local T3 Code installation, provider authorization, agent execution and Godot import/build were not run or verified.
+
+## v2.9.11 — Blender NPC, Nerfstudio and TRELLIS
+- Added Blender humanoid NPC rig helper with a starter skeleton and automatic weights.
+- Added Nerfstudio city capture/reconstruction instructions using Nerfacto and Splatfacto; documented the distinction between Gaussian Splat/NeRF output and collision-ready game geometry.
+- Added Microsoft TRELLIS family integration guidance for classic TRELLIS, TRELLIS.2 PBR asset generation and experimental TRELLIS.3 geometry refinement.
+- Added unified Russian production pipeline and CI syntax/doc validation.
+- No upstream repositories or model weights vendored; no GPU training, generation job, rig execution or Godot runtime import claimed.
+
+## v2.9.10 — Tencent Hunyuan3D and Blender asset pipeline
+- Added a repeatable Tencent Hunyuan3D 3.1 → Blender 5.2 LTS → Godot 4.8 asset workflow.
+- Added Russian prompts for original city buildings, corner shops, unbranded late-1990s vehicles, street props, foliage and generic rig-ready NPCs.
+- Added Blender background processor for GLB/glTF/FBX/OBJ import, normal cleanup, optional hard-surface bevel, Weighted Normal, PBR texture wiring, separate static-mesh LOD GLBs, .blend source and JSON report.
+- Configured Cycles path tracing, optional hardware GPU backend selection and animation motion blur preview; GPU selection falls back to CPU when no supported device is detected.
+- Added Python syntax CI. No Tencent generation job or Blender scene/render test is claimed without account access, input references and Blender/GPU runtime.
+
+## v2.9.9 — Godot GDExtension bridge
+- Added the first C++ GDExtension-facing WCCSimulationBridge for bounded 120 Hz fixed-step advancement, light-driven local-time mapping and GPU capacity planning.
+- Pinned the godot-cpp binding to 10.0.1-stable and the Godot 4.8 API.
+- Added Windows/Linux GitHub Actions build matrix.
+- GPU RenderingDevice dispatch, simulation buffer ownership, platform artifact loading and target-GPU profiling remain pending until both native builds and headless Godot tests pass.
+
 # CHANGELOG — Web City Chronicles
 
 ## v2.9 — Godot 4.8 migration foundation

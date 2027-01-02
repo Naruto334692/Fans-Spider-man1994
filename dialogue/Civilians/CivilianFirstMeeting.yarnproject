@@ -1,0 +1,7 @@
+{
+  "projectFileVersion": 5,
+  "sourceFiles": [
+    "**/*.yarn"
+  ],
+  "baseLanguage": "ru"
+}

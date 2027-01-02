@@ -1,0 +1,47 @@
+name: v2.9.9 Godot GDExtension build
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "native/SimulationCore/**"
+      - ".github/workflows/v2.9.9-gdextension-build.yml"
+  push:
+    branches: [feature/v2.9-city-world-spec]
+    paths:
+      - "native/SimulationCore/**"
+      - ".github/workflows/v2.9.9-gdextension-build.yml"
+
+jobs:
+  build-extension:
+    name: Build ${{ matrix.os }} GDExtension
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configure GDExtension
+        run: >-
+          cmake -S native/SimulationCore/GDExtension
+          -B build/gdextension
+          -DGODOTCPP_API_VERSION=4.8
+          -DGODOTCPP_TARGET=template_debug
+          -DGODOTCPP_PRECISION=single
+          -DCMAKE_BUILD_TYPE=Debug
+      - name: Build GDExtension
+        run: cmake --build build/gdextension --config Debug --parallel 2
+      - name: Verify native library exists
+        shell: bash
+        run: |
+          test -d build/gdextension/out
+          find build/gdextension/out -maxdepth 1 -type f
+      - name: Upload platform library
+        uses: actions/upload-artifact@v4
+        with:
+          name: wcc-simulation-gdextension-${{ matrix.os }}
+          path: build/gdextension/out/*
+          if-no-files-found: error
+          retention-days: 30

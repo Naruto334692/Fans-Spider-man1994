@@ -1,0 +1,30 @@
+name: Crayon Humans GLB preflight
+
+on:
+  push:
+    paths:
+      - "ArtPipeline/CrayonHumans/**"
+      - ".github/workflows/crayon-glb-preflight.yml"
+  pull_request:
+    paths:
+      - "ArtPipeline/CrayonHumans/**"
+      - ".github/workflows/crayon-glb-preflight.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validator-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile validator and tests
+        run: |
+          python -m py_compile ArtPipeline/CrayonHumans/validate_crayon_glb.py
+          python -m py_compile ArtPipeline/CrayonHumans/tests/test_validate_crayon_glb.py
+      - name: Run unit tests
+        run: python -m unittest discover -s ArtPipeline/CrayonHumans/tests -v
