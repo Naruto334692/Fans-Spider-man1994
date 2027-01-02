@@ -1,3 +1,9 @@
+## v2.9.18 — Yarn runtime command verification
+- Added `last_dialogue_gesture` diagnostic state to the civilian NPC controller so the instance command can be tested without depending on animation playback.
+- Added `tests/godot/civilian_dialogue_runtime_test.gd`: instantiates the dialogue preview and verifies the NPC is present and receives Yarn's `gesture` command.
+- Extended Godot NPC validation workflow to run the dialogue runtime integration test after the 12 profile/import/bytecode checks.
+- Confirmed from upstream Yarn source: non-static `_yarn_command_*` methods are registered as instance commands; first Yarn argument resolves a node by name and remaining arguments go to the method. `<<gesture CivilianNPC wave>>` matches `_yarn_command_gesture(gesture: String)`.
+
 ## v2.9.18 NativeAOT compiler and dialogue verification update
 - Replaced the mismatched `ysc` NuGet fallback: package 3.3.3 reported internal compiler 3.3.2 while the pinned add-on explicitly requires ysc 3.3.4+.
 - GitHub Actions now builds the add-on's official NativeAOT compiler using its `native/build.sh linux` and pinned Yarn Spinner source commit, then imports the dialogue project with the native compiler.
