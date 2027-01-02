@@ -262,7 +262,7 @@ func _update_placeholder_gait(delta: float, horizontal_speed: float) -> void:
 
 ## Yarn Spinner auto-discovered command.
 ## In Yarn: <<gesture CivilianNPC wave>>
-func _yarn_command_gesture(gesture: String) -> void:
+func play_dialogue_gesture(gesture: String) -> void:
     if gesture != "wave":
         push_warning("Unsupported civilian dialogue gesture: %s" % gesture)
         return
