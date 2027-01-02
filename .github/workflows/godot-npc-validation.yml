@@ -8,6 +8,10 @@ on:
       - "scripts/npc/**"
       - "scenes/npc/**"
       - "tests/godot/**"
+      - "dialogue/**"
+      - "scripts/dialogue/**"
+      - "scenes/dialogue/**"
+      - "Tools/Install-YarnSpinnerGodot.ps1"
       - ".github/workflows/godot-npc-validation.yml"
   pull_request:
     paths:
@@ -32,6 +36,17 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Checkout pinned Yarn Spinner for Godot
+        uses: actions/checkout@v4
+        with:
+          repository: YarnSpinnerTool/YarnSpinner-Godot-GDScript
+          ref: a89f451983ba4087432a3ac30548c0704c31997a
+          path: vendor/YarnSpinner-Godot-GDScript
+      - name: Install Yarn Spinner add-on for CI
+        run: |
+          mkdir -p addons licenses
+          cp -R vendor/YarnSpinner-Godot-GDScript/addons/yarn_spinner addons/yarn_spinner
+          cp vendor/YarnSpinner-Godot-GDScript/LICENSE.md licenses/YarnSpinner-Godot-GDScript-LICENSE.md
       - name: Install Godot 4.8
         uses: chickensoft-games/setup-godot@v1
         with:
